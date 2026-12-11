@@ -452,6 +452,19 @@
         .card{ left:24px; right:auto; }
         .feats{ right:24px; left:auto; width:min(380px,38vw); }
       }
+      /* Desktop / large landscape: the base camera's -9% top overscan
+         pushed the Petronas spire needles up behind the fixed nav
+         (at 1920×1080 the tips sat ~55px from the top, under the
+         ~61px nav bar, so the tower heads looked cut off). Pull the
+         camera down to a -3% top overscan and bias the plates toward
+         their top edge, so the full spires — needles included — sit
+         clear below the nav on the first screen, day and night.
+         Short landscape phones (height ≤600px) keep the 56px anchoring
+         above; the canvas frames get the same 10% top bias in JS. */
+      @media (min-width:821px) and (min-height:601px){
+        .cam{ inset:-3% -3% -3%; }
+        .cam .plate{ object-position:50% 10%; }
+      }
       @media (max-width:420px){
         nav{ padding:10px 12px; gap:8px; }
         .logo{ font-size:17px; }
@@ -718,13 +731,18 @@ THE SIX AI ASSISTANTS</pre>
       var grab = document.createElement("canvas"); grab.width = 1600; grab.height = 900;
       var gtx = grab.getContext("2d");
       var want = 0, shown = -1, busy = false;
-      /* Vertical crop bias for the video frames: centred everywhere,
-         except short landscape screens where the frames anchor to the
-         top (matching the plates' object-position there) so the twin
-         towers are never cropped off the first screen */
+      /* Vertical crop bias for the video frames, matching the plates'
+         object-position in each layout so the plate-to-video hand-off
+         never jumps: centred on portrait phones, top-anchored on short
+         landscape screens, and a 10% top bias on desktop / large
+         landscape — where the camera also sits lower (see CSS) so the
+         Petronas spire needles clear the fixed nav instead of hiding
+         behind it */
       var fitY = .5;
       function updateFit(){
-        fitY = window.matchMedia("(orientation: landscape) and (max-height: 900px)").matches ? 0 : .5;
+        if(window.matchMedia("(min-width: 821px) and (min-height: 601px)").matches) fitY = .1;
+        else if(window.matchMedia("(orientation: landscape) and (max-height: 900px)").matches) fitY = 0;
+        else fitY = .5;
       }
 
       function storeFrame(i, q){
