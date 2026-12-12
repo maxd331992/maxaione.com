@@ -211,7 +211,7 @@
         text-shadow:0 0 24px rgba(255,255,255,.8); visibility:hidden; will-change:transform,filter,opacity; }
       .cred .tag{ display:flex; width:max-content; background:var(--lime); color:var(--ink); font-family:var(--mono);
         font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; padding:4px 8px; border-radius:3px; margin-bottom:14px; }
-      .card{ position:absolute; left:38%; top:38vh; width:250px; padding:18px; border-radius:12px; color:#fff;
+      .card{ position:absolute; left:38%; top:38vh; width:250px; padding:18px; border-radius:12px; color:#fff; overflow:hidden;
         background:rgba(26,42,32,.48); border:1px solid rgba(255,255,255,.45);
         box-shadow:0 16px 36px rgba(10,26,16,.22), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(255,255,255,.14);
         visibility:hidden; will-change:transform,opacity; }
@@ -221,7 +221,10 @@
       .card .big small{ font-family:var(--mono); font-size:10px; letter-spacing:.1em; margin-left:4px; }
       .card .plus{ position:absolute; right:16px; top:96px; background:var(--lime); color:var(--ink); border-radius:3px;
         font-family:var(--mono); font-size:10px; letter-spacing:.1em; padding:3px 7px; }
-      .card svg{ display:block; margin-top:12px; }
+      /* The sparkline always fits the card's inner width — its fixed
+         220px attribute width used to spill past the right edge on
+         narrow cards (phones/tablets), taking the line out of the box */
+      .card svg{ display:block; width:100%; max-width:100%; height:auto; margin-top:12px; overflow:hidden; }
       .card .foot{ font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; opacity:.75; margin-top:8px;
         display:flex; justify-content:space-between; }
       .feats{ position:absolute; right:34px; top:30vh; width:min(400px,36vw); padding:6px 16px; border-radius:12px;
@@ -467,6 +470,41 @@
         .cam{ inset:-3% -3% -3%; }
         .cam .plate{ object-position:50% 10%; }
       }
+      /* Portrait phones: the 210px focus card (bottom-left) and the
+         46vw 01–05 panel (right, top:33vh) overlapped in the middle
+         of the stage, hiding the 05 row behind the card. Separate
+         them vertically instead — panel higher and wider (rows wrap
+         less, so it is shorter), card lower — with a clear gap at
+         every phone height, parallax included. dvh units match the
+         100dvh stage when the browser chrome is showing. */
+      @media (max-width:560px) and (orientation:portrait){
+        .cred{ top:10dvh; max-width:86vw; }
+        .feats{ right:18px; top:28dvh; width:min(320px,62vw); padding:6px 16px;
+          background:rgba(246,248,245,.74); }
+        body.night .feats{ background:rgba(11,20,32,.62); }
+        .feats .row{ padding:8px 0; line-height:1.35; }
+        .card{ left:18px; bottom:5dvh; width:min(240px,58vw); padding:16px; }
+        .card svg{ width:100%; height:auto; }
+      }
+      /* Short portrait viewports (browser bars showing): compact both
+         panels so the vertical gap between them survives */
+      @media (max-width:560px) and (orientation:portrait) and (max-height:700px){
+        .cred{ top:9dvh; font-size:20px; }
+        .feats{ top:27dvh; padding:4px 14px; }
+        .feats .row{ padding:6px 0; }
+        .card{ bottom:30px; padding:13px 14px; }
+        .card h4{ font-size:14px; }
+        .card .big{ font-size:32px; margin-top:6px; }
+        .card svg{ width:84%; margin-top:8px; }
+      }
+      @media (max-width:560px) and (orientation:portrait) and (max-height:580px){
+        .cred{ top:8dvh; font-size:18px; }
+        .feats{ top:25dvh; }
+        .feats .row{ padding:4.5px 0; font-size:9px; }
+        .card{ bottom:28px; padding:11px 13px; }
+        .card .big{ font-size:28px; }
+        .card svg{ width:72%; }
+      }
       @media (max-width:420px){
         nav{ padding:10px 12px; gap:8px; }
         .logo{ font-size:17px; }
@@ -577,9 +615,9 @@ AI TRAINING</pre>
               <p class="note">What MaxAI One does</p>
               <p class="big"><span id="cardNum">0</span><small>FOCUS AREAS</small></p>
               <svg width="220" height="70" viewBox="0 0 220 70" aria-hidden="true">
-                <polyline id="spark" points="0,60 30,55 60,57 90,44 120,46 150,30 180,24 214,10" fill="none" stroke="#c6f35c" stroke-width="1.6" />
+                <polyline id="spark" points="2,60 30,55 60,57 90,44 120,46 150,30 180,24 210,10" fill="none" stroke="#c6f35c" stroke-width="1.6" />
                 <circle cx="90" cy="44" r="2.4" fill="#fff" /><circle cx="150" cy="30" r="2.4" fill="#fff" />
-                <circle cx="214" cy="10" r="3.4" fill="#c6f35c" />
+                <circle cx="210" cy="10" r="3.4" fill="#c6f35c" />
               </svg>
               <p class="foot"><span>DESIGN</span><span>BUILD</span><span>TRAIN</span><span>CREATE</span></p>
             </div>
