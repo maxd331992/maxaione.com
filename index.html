@@ -34,6 +34,21 @@
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    
+      /* Desktop scroll push-in (2026-12-13, Max approved) */
+      @media (min-width:1024px){
+        .acct{ transform-origin:0 0; will-change:transform; }
+        .hot .lab{ transition:background .4s; }
+        /* Max 2026-12-13: labels toward centre (desktop only) */
+        .layer .h1{ left:15%; } .layer .h2{ left:31%; top:53%; }
+        .layer .h3{ left:53%; top:47%; } .layer .h5{ left:63%; }
+        @media (max-width:1400px){
+          .layer .h1{ left:12%; } .layer .h2{ left:29%; }
+          .layer .h3{ left:53%; } .layer .h5{ left:62%; }
+        }
+        .hot.on .lab{ background:rgba(246,248,245,.94); box-shadow:0 6px 28px rgba(20,60,30,.25), 0 0 0 1px rgba(198,243,92,.65); }
+        body.night .hot.on .lab{ background:rgba(11,20,32,.94); }
+      }
     </style>
     <style>
       :root{
@@ -1416,8 +1431,12 @@ PLATFORMS · CONTENT</pre>
         if(night && sp > .02) ensurePlate(plateVisionNight);
         if(night && sp > .38) ensurePlate(plateEndNight);
 
+        /* Desktop push: extra desktop camera push through acct act, returns by act end */
+        var deskPush = (window.innerWidth>=1024 && !reduced)
+          ? ease(seg(sp,.45,.62))*(1-seg(sp,.63,.68)) : 0;
+        setS(camBack, "transformOrigin", "50% "+q(50-deskPush*18,10)+"%");
         setS(camBack, "transform",
-          "translate3d("+q(-sx*18,10)+"px, "+q(-sy*12 + (1-vp)*window.innerHeight*.06,10)+"px, 0) scale("+q(1+.02*(1-vp),10000)+")");
+          "translate3d("+q(-sx*18,10)+"px, "+q(-sy*12 + (1-vp)*window.innerHeight*.06 - deskPush*window.innerHeight*.012,10)+"px, 0) scale("+q((1+.02*(1-vp))*(1+deskPush*.11),10000)+")");
 
         /* Hand-off: plate dissolves into video frame 0 (day only) */
         var ho = shown<0 ? 0 : (shown===0 ? seg(sp,.06,.105) : 1);
@@ -1511,11 +1530,29 @@ PLATFORMS · CONTENT</pre>
             setO(aWords[j], (.15+.85*ak)*(1-aOut));
             setBlur(aWords[j], (1-ak)*6 + aOut*10);
           }
+          /* Desktop push: acct grows with act progress (desktop only) */
+          var desk = window.innerWidth>=1024;
+          if(desk && !reduced){
+            var grow = ease(seg(sp,.45,.60))*(1-aOut);
+            var baseFs = (window.innerHeight<=900) ? 17 : Math.min(29, Math.max(20, window.innerWidth*.019));
+            var wantFs = Math.min(44, window.innerWidth*.023);
+            var aScale = Math.min(1 + (wantFs/baseFs - 1)*grow, window.innerWidth*.62/560);
+            setS(acct, "transform", "scale("+q(aScale,1000)+")");
+          } else {
+            setS(acct, "transform", "none");
+          }
           var tx = sx*-30, ty = sy*-20;
           var hsList = [];
+          var litTotal = 0;
           hots.forEach(function(ht, idx){
             var hk = seg(sp, .49+idx*.02, .53+idx*.02);
             var hs = hk*(1-aOut);
+            /* Desktop push: labels enlarge/light one by one (desktop only) */
+            var lit = desk ? ease(seg(sp, .495+idx*.032, .523+idx*.032)) : 0;
+            litTotal += lit;
+            hs = hs*(1+(window.innerWidth>1400?.65:.45)*lit);
+            var wantOn = desk && lit>.5 && aOut<1;
+            if(ht.classList.contains("on") !== wantOn) ht.classList.toggle("on", wantOn);
             hsList.push(hs);
             setS(ht, "transform",
               "translate3d("+q(tx,10)+"px, "+q(ty,10)+"px, 0) scale("+q(hs,1000)+")");
@@ -1530,6 +1567,12 @@ PLATFORMS · CONTENT</pre>
           var cAmt = seg(sp,.50,.58)*(1-aOut);
           setS(chain, "visibility", cAmt>0 ? "visible" : "hidden");
           setO(chain, cAmt);
+          /* Desktop push: chain glow strengthens as labels light */
+          if(desk){
+            chainGlow.style.strokeWidth = q(7 + litTotal*1.1,10);
+            chainGlow.style.stroke = "rgba(198,243,92,"+q(.30+litTotal*.07,100)+")";
+            chainLine.style.strokeWidth = q(2 + litTotal*.35,100);
+          }
           if(cAmt>0 && hotGeo.length === hots.length){
             var pts = hots.map(function(ht, idx){
               var g = hotGeo[idx], hs = hsList[idx];
