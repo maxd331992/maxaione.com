@@ -722,11 +722,6 @@
       @keyframes seamCloud{ from{ transform:translateX(-2.5%);} to{ transform:translateX(2.5%);} }
       @media (prefers-reduced-motion: reduce){ .stage::before{ animation:none; } }
 
-      /* Tablet landscape fix (2026-12-14, Max approved): next section
-         rises slower so its heading never covers the station card */
-      @media (orientation:landscape) and (max-width:1500px) and (max-height:950px){
-        #sol{ margin-top:-6vh; padding-top:72px; }
-      }
 </style>
   </head>
   <body>
@@ -1621,12 +1616,12 @@ PLATFORMS · CONTENT</pre>
 
         /* Station */
         if(sp > .69 || prevSp > .69){
-          var sIn = seg(sp,.72,.82);
+          var sIn = seg(sp,.72,.82)*(1-seg(sp,.925,.985));
           setS(cred, "visibility", sIn>0 ? "visible" : "hidden");
           setO(cred, sIn);
           setS(cred, "transform", "translateY("+q((1-sIn)*30,10)+"px)");
           setBlur(cred, (1-sIn)*8);
-          var cIn = ease(seg(sp,.74,.86));
+          var cIn = ease(seg(sp,.74,.86))*(1-seg(sp,.925,.985));
           setS(card, "visibility", cIn>0 ? "visible" : "hidden");
           setO(card, cIn);
           setS(card, "transform",
@@ -1636,7 +1631,7 @@ PLATFORMS · CONTENT</pre>
           var dash = q(sparkLen*(1-seg(sp,.77,.92)),10);
           if(spark._dash !== dash){ spark._dash = dash; spark.style.strokeDashoffset = dash; }
           featRows.forEach(function(row, idx){
-            var fk = ease(seg(sp, .76+idx*.025, .82+idx*.025));
+            var fk = ease(seg(sp, .76+idx*.025, .82+idx*.025))*(1-seg(sp,.925,.985));
             setO(row, fk);
             setS(row, "transform", "translateX("+q((1-fk)*40,10)+"px)");
           });
