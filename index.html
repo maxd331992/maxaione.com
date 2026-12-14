@@ -721,6 +721,12 @@
           radial-gradient(ellipse 36% 60% at 80% 60%, rgba(150,175,205,.32), rgba(150,175,205,0) 70%); }
       @keyframes seamCloud{ from{ transform:translateX(-2.5%);} to{ transform:translateX(2.5%);} }
       @media (prefers-reduced-motion: reduce){ .stage::before{ animation:none; } }
+
+      /* Tablet landscape fix (2026-12-14, Max approved): next section
+         rises slower so its heading never covers the station card */
+      @media (orientation:landscape) and (max-width:1500px) and (max-height:950px){
+        #sol{ margin-top:-6vh; padding-top:72px; }
+      }
 </style>
   </head>
   <body>
