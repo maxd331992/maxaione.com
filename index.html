@@ -153,7 +153,10 @@
         from{ transform:translate3d(-58vw,0,0); }
         50%{ transform:translate3d(28vw,-1.6vh,0); }
         to{ transform:translate3d(114vw,0,0); } }
-      #push{ position:absolute; width:2px; height:2px; opacity:0; pointer-events:none; }
+      /* Decoder-friendly size, parked behind the camera layer (z-index:1):
+         a 2x2 opacity:0 video can be throttled / never decoded by iOS
+         Safari & WKWebView, which starves the frame cache below */
+      #push{ position:absolute; left:0; bottom:0; width:320px; height:180px; opacity:.01; z-index:0; pointer-events:none; }
       .layer{ position:absolute; inset:0; pointer-events:none; z-index:8; }
       .layer > *{ pointer-events:auto; }
 
@@ -432,14 +435,17 @@
          crossfaded over the video's last frames (which still show it) */
       .plate-end{ opacity:0; visibility:hidden; }
       body.night .plate-end{ filter:brightness(.62) saturate(.72) hue-rotate(14deg) contrast(1.08); }
-      /* True night plates for the middle and final pages — real night
-         renders in the first page's deep-blue night, not darkened day frames */
+      /* True night plate for the final page only. The middle (vision)
+         act has NO plate day or night: the push.mp4 canvas scrub itself
+         is the effect, night-graded by the canvas filter + night wash.
+         A static vision-night plate here covered the canvas and killed
+         the island push at night (Max, 2026-12-15) — do not re-add it. */
       .plate-vision-night, .plate-end-night{ opacity:0; visibility:hidden; }
       body.night .plate-night{ filter:brightness(1.14) saturate(1.14) contrast(1.06); }
       body{ transition:background-color .6s; }
       body.night{ background:#0a1420; }
       body.night .stage{ background:#0a1420; transition:background-color .6s; }
-      body.night .cam canvas{ filter:brightness(.60) saturate(.72) hue-rotate(14deg) contrast(1.08); }
+      body.night .cam canvas{ filter:brightness(.46) saturate(.82) hue-rotate(18deg) contrast(1.12); }
       body.night .cloud{ opacity:.28; filter:blur(20px) brightness(.6); }
       body.night .mist{ opacity:.45; }
       body.night .rock img{ filter:brightness(.68) saturate(.85); }
@@ -768,7 +774,7 @@
             </div>
           </div>
 
-          <video id="push" data-src="assets/push.mp4" data-poster="assets/push-poster.webp" muted playsinline preload="none" aria-hidden="true"></video>
+          <video id="push" data-src="assets/push.mp4" data-poster="assets/push-poster.webp" muted playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
 
           <div class="fog" id="fog"><div class="f0"></div><div class="f1"></div><div class="f2"></div></div>
 
@@ -1133,7 +1139,7 @@ PLATFORMS · CONTENT</pre>
         if(navigator.connection && navigator.connection.saveData) return;
         var run = function(){
           ensurePlate(plateNight); ensurePlate(plateEnd);
-          ensurePlate(plateVisionNight); ensurePlate(plateEndNight);
+          if(night){ ensurePlate(plateEndNight); }
           loadAllBgs();
           loadVideo();
         };
@@ -1268,51 +1274,149 @@ PLATFORMS · CONTENT</pre>
         }
         return -1;
       }
-      function drawWant(){
-        /* No createImageBitmap (older Safari): leave the canvas empty —
-           the still plate then stays up for the whole scroll instead
-           of the loop dying on a throw and freezing every act */
-        if(busy || !NF || typeof createImageBitmap !== "function") return;
-        var n = nearest(want);
-        if(n<0 || n===shown) return;
-        busy = true;
-        createImageBitmap(frames[n]).then(function(bm){
-          var cw = cv.width, ch = cv.height;
-          var s = Math.max(cw/bm.width, ch/bm.height);
-          var dw = bm.width*s, dh = bm.height*s;
-          ctx.drawImage(bm, (cw-dw)/2, (ch-dh)*fitY, dw, dh);
-          bm.close(); shown = n; busy = false;
-          wake(); /* plate hand-off opacity depends on `shown` */
-          if(nearest(want)!==shown) drawWant();
-        }).catch(function(){ busy = false; });
+      /* Seek-stepping fallback (iOS Safari / WKWebView): if autoplay
+         is refused, requestVideoFrameCallback never delivers, or the
+         frame cache / createImageBitmap path fails, the canvas is
+         scrubbed by seeking the video itself to the scroll position
+         and drawing that frame directly. One seek in flight at a
+         time; the target coalesces to the latest scroll position, so
+         scrolling down pushes in and scrolling up pulls back even
+         with no cached frames at all. Frames landed on are stored,
+         so revisiting a position gets faster. */
+      var seekMode = false, seekBusy = false, seekTarget = -1, seekTimer = null;
+      var bitmapOK = typeof createImageBitmap === "function";
+      function drawVideoFrame(i){
+        if(!video.videoWidth) return;
+        var cw = cv.width, ch = cv.height;
+        var s = Math.max(cw/video.videoWidth, ch/video.videoHeight);
+        var dw = video.videoWidth*s, dh = video.videoHeight*s;
+        try{ ctx.drawImage(video, (cw-dw)/2, (ch-dh)*fitY, dw, dh); }catch(e){ return; }
+        shown = i;
+        storeFrame(i, .82);
+        wake(); /* plate hand-off opacity depends on `shown` */
       }
+      function requestSeek(){
+        if(!seekMode || seekBusy || !NF) return;
+        if(Math.abs(want-shown) <= 1 && shown >= 0) return;
+        /* Step in 2-frame increments: half the seeks on a 2-keyframe
+           file, no visible loss in a photographic push-in */
+        var target = want >= NF-1 ? NF-1 : want - (want % 2);
+        if(target === shown) return;
+        var t = Math.min(target/FPS, Math.max(0, video.duration-.04));
+        if(Math.abs(video.currentTime - t) < .02 && video.readyState >= 2){
+          drawVideoFrame(target);
+          return;
+        }
+        seekBusy = true; seekTarget = target;
+        clearTimeout(seekTimer);
+        seekTimer = setTimeout(function(){
+          /* `seeked` never fired (stalled decoder): release the gate
+             and retry against the current scroll position */
+          if(seekBusy){ seekBusy = false; seekTarget = -1; requestSeek(); }
+        }, 1400);
+        try{ video.currentTime = t; }
+        catch(e){ seekBusy = false; seekTarget = -1; }
+      }
+      video.addEventListener("seeked", function(){
+        if(!seekMode) return;
+        clearTimeout(seekTimer);
+        seekBusy = false;
+        var i = seekTarget >= 0 ? seekTarget : Math.round(video.currentTime*FPS);
+        seekTarget = -1;
+        drawVideoFrame(Math.min(NF-1, Math.max(0, i)));
+        if(Math.abs(want-shown) > 1) requestSeek();
+      });
+      function enterSeekMode(){
+        if(seekMode || !NF) return;
+        if(cached >= NF*.9 && bitmapOK) return; /* cache is effectively complete */
+        seekMode = true;
+        try{ video.pause(); }catch(e){}
+        drawWant();
+      }
+      function drawWant(){
+        if(busy || !NF) return;
+        var n = nearest(want);
+        /* A cached frame at (or next to) the target always wins —
+           it is instant in both modes */
+        if(n >= 0 && n !== shown && bitmapOK && (!seekMode || Math.abs(n-want) <= 2)){
+          busy = true;
+          createImageBitmap(frames[n]).then(function(bm){
+            var cw = cv.width, ch = cv.height;
+            var s = Math.max(cw/bm.width, ch/bm.height);
+            var dw = bm.width*s, dh = bm.height*s;
+            ctx.drawImage(bm, (cw-dw)/2, (ch-dh)*fitY, dw, dh);
+            bm.close(); shown = n; busy = false;
+            wake(); /* plate hand-off opacity depends on `shown` */
+            if(Math.abs(want-shown) > 1) drawWant();
+          }).catch(function(){
+            busy = false; bitmapOK = false; enterSeekMode();
+          });
+          return;
+        }
+        if(seekMode) requestSeek();
+        else if(!bitmapOK) enterSeekMode();
+      }
+      var videoInited = false;
       function initVideo(){
-        if(!video.duration) return;
+        if(videoInited || !video.duration) return;
+        videoInited = true;
         NF = Math.max(2, Math.round(video.duration*FPS));
         frames = new Array(NF);
-        storeFrame(0, .86);
+        if(video.readyState >= 2) storeFrame(0, .86);
         if(video.requestVideoFrameCallback){
           var cb = function(now, meta){
             var i = Math.min(NF-1, Math.round(meta.mediaTime*FPS));
             if(i>0 && !frames[i]) storeFrame(i, .82);
             if(i===want) drawWant();
-            if(!video.ended) video.requestVideoFrameCallback(cb);
+            if(!video.ended && !seekMode) video.requestVideoFrameCallback(cb);
           };
           video.requestVideoFrameCallback(cb);
-          var pr = video.play(); if(pr && pr.catch) pr.catch(function(){});
-        } else {
-          var i = 0;
-          video.addEventListener("seeked", function(){
-            storeFrame(i, .82);
-            i++;
-            if(i<NF){ try{ video.currentTime = Math.min(i/FPS, video.duration-.01); }catch(e){} }
+          video.addEventListener("ended", function(){
+            if(cached < NF*.9) enterSeekMode(); else drawWant();
           });
-          try{ video.currentTime = 0.01; }catch(e){}
+          var pr = video.play();
+          if(pr && pr.catch) pr.catch(function(){ enterSeekMode(); });
+          /* Watchdog: autoplay silently refused / decoder throttled
+             (hidden video in WKWebView) leaves `cached` near zero
+             with no error — fall back to seek-stepping instead of
+             freezing on frame 0 */
+          var checks = 0;
+          var watch = function(){
+            if(seekMode || cached >= NF*.9) return;
+            checks++;
+            if((video.paused || video.ended) && cached < NF*.9){ enterSeekMode(); return; }
+            if(checks >= 3 && cached < NF*.5){ enterSeekMode(); return; }
+            if(checks < 6) setTimeout(watch, 2500);
+          };
+          setTimeout(watch, 2500);
+        } else {
+          /* No requestVideoFrameCallback: seek-step from the start */
+          enterSeekMode();
         }
+        drawWant();
       }
       if(video.readyState >= 2) initVideo();
       else video.addEventListener("loadeddata", initVideo);
       video.addEventListener("error", function(){ NF = 0; });
+      /* iOS unlock: the first touch/pointer primes the decoder with a
+         muted play-then-pause inside the gesture, so seek-stepping
+         can actually decode frames afterwards */
+      var primed = false;
+      function primeVideo(){
+        if(primed) return;
+        loadVideo();
+        if(!seekMode) return; /* don't consume the prime before it's needed */
+        primed = true;
+        var pr;
+        try{ pr = video.play(); }catch(e){ return; }
+        if(pr && pr.then) pr.then(function(){
+          try{ video.pause(); }catch(e){}
+          requestSeek();
+        }).catch(function(){ requestSeek(); });
+        else requestSeek();
+      }
+      window.addEventListener("touchstart", primeVideo, { passive:true });
+      window.addEventListener("pointerdown", primeVideo, { passive:true });
 
       /* ---------- Canvas size ---------- */
       function sizeCanvas(){
@@ -1368,7 +1472,9 @@ PLATFORMS · CONTENT</pre>
         night = mode === "night" || (mode === "auto" && isNightTime());
         document.body.classList.toggle("night", night);
         document.documentElement.classList.toggle("night", night);
-        if(night){ ensurePlate(plateNight); ensurePlate(plateVisionNight); ensurePlate(plateEndNight); }
+        /* No vision plate in either mode — the canvas scrub pushes
+           the island into the moss day and night alike */
+        if(night){ ensurePlate(plateNight); ensurePlate(plateEndNight); }
         modeBtn.setAttribute("data-mode", mode);
         modeBtn.setAttribute("aria-pressed", night ? "true" : "false");
         if(modeLabel) modeLabel.textContent = mode === "auto" ? "Auto" : (mode === "night" ? "Night" : "Day");
@@ -1458,7 +1564,6 @@ PLATFORMS · CONTENT</pre>
 
         /* Deferred plates, fetched just before their act */
         if(sp > .38) ensurePlate(plateEnd);
-        if(night && sp > .02) ensurePlate(plateVisionNight);
         if(night && sp > .38) ensurePlate(plateEndNight);
 
         /* Desktop push: extra desktop camera push through acct act, returns by act end */
@@ -1479,19 +1584,22 @@ PLATFORMS · CONTENT</pre>
         setO(plateEnd, night ? 0 : eO);
         setS(plateEnd, "visibility", (!night && eO>0) ? "visible" : "hidden");
 
-        /* Night: true night renders cover the WHOLE scroll, crossfading
-           plate to plate — hero night → island night → station night — so
-           no scroll position ever falls back to a darkened daytime frame.
-           Each incoming plate sits later in the DOM (painted on top) and
-           reaches full opacity before the plate beneath starts to fade,
-           so the daytime canvas never shows through mid-crossfade. */
-        var hnO = night ? 1-seg(sp,.22,.30) : 0;
+        /* Night: hero and end keep their true night plates; between
+           them the SAME push.mp4 canvas scrub as daytime carries the
+           island into the moss and back, night-graded by the canvas
+           filter (brightness .46, blue hue shift) plus the night wash.
+           No static plate may cover the canvas mid-scroll. */
+        var hnO = night ? plateO : 0;
         setO(plateNight, hnO);
         setS(plateNight, "visibility", hnO>0 ? "visible" : "hidden");
-        var vnO = night ? seg(sp,.10,.22)*(1-seg(sp,.68,.76)) : 0;
+        /* Vision overlay plate: never shown, day or night. The canvas
+           scrub itself is the effect — the island pushes into the moss
+           close-up scrolling down and pulls back scrolling up, at
+           night exactly as in daytime. */
+        var vnO = 0;
         setO(plateVisionNight, vnO);
         setS(plateVisionNight, "visibility", vnO>0 ? "visible" : "hidden");
-        var enO = night ? seg(sp,.56,.68) : 0;
+        var enO = night ? seg(sp,.64,.76) : 0;
         setO(plateEndNight, enO);
         setS(plateEndNight, "visibility", enO>0 ? "visible" : "hidden");
 
