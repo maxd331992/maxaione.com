@@ -40,8 +40,8 @@
         .acct{ transform-origin:0 0; will-change:transform; }
         .hot .lab{ transition:background .4s; }
         /* Max 2026-12-13: labels toward centre (desktop only) */
-        .layer .h1{ left:19%; } .layer .h2{ left:35%; top:53%; }
-        .layer .h3{ left:57%; top:47%; } .layer .h5{ left:67%; }
+        .layer .h1{ left:19%; top:61%; } .layer .h2{ left:35%; top:53%; }
+        .layer .h3{ left:57%; top:47%; } .layer .h5{ left:67%; top:62%; }
         @media (max-width:1400px){
           .layer .h1{ left:15%; } .layer .h2{ left:32%; }
           .layer .h3{ left:56%; } .layer .h5{ left:65%; }
@@ -78,7 +78,7 @@
       /* ---------- Nav ---------- */
       nav{ position:fixed; top:0; left:0; right:0; z-index:50; display:flex;
         justify-content:space-between; align-items:center; gap:16px; padding:14px 34px;
-        background:rgba(231,235,232,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+        background:rgba(231,235,232,.88); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
         border-bottom:1px solid rgba(16,41,26,.10); box-shadow:0 10px 30px rgba(16,41,26,.08); }
       body.night nav{ background:rgba(10,20,32,.88); border-bottom-color:rgba(255,255,255,.14);
         box-shadow:0 10px 30px rgba(0,0,0,.35); }
@@ -161,7 +161,7 @@
       .layer > *{ pointer-events:auto; }
 
       /* Fog bank */
-      .fog{ position:absolute; left:-8vw; top:-6vh; width:56vw; height:60vh; visibility:hidden; opacity:0; pointer-events:none; z-index:3;
+       .fog{ will-change:transform,opacity; position:absolute; left:-8vw; top:-6vh; width:56vw; height:60vh; visibility:hidden; opacity:0; pointer-events:none; z-index:3;
         -webkit-mask-image:radial-gradient(ellipse 52% 48% at 46% 46%, #000 44%, rgba(0,0,0,.7) 64%, transparent 100%);
         mask-image:radial-gradient(ellipse 52% 48% at 46% 46%, #000 44%, rgba(0,0,0,.7) 64%, transparent 100%); }
       .fog div{ position:absolute; inset:0; }
@@ -174,7 +174,7 @@
       @keyframes fogB{ to{ transform:translate3d(-7%,-2%,0) scale(1.12); } }
 
       /* Floating rocks */
-      .rock{ position:absolute; overflow:hidden; pointer-events:none; z-index:3; }
+      .rock{ position:absolute; overflow:hidden; pointer-events:none; z-index:3; will-change:transform; }
       .rock .bob{ position:absolute; inset:0; will-change:transform; animation:bob 7s ease-in-out infinite alternate; }
       /* Each rock is its own transparent PNG cutout (no sprite sheet, no
          WebP alpha) so phones can never paint a black box behind it */
@@ -245,13 +245,22 @@
       .hot .wire{ width:18px; height:2px; flex:none; border-radius:2px;
         background:linear-gradient(90deg,#f0f7ef,#c6f35c); box-shadow:0 0 7px rgba(235,250,238,.9); }
       .hot.flip .wire{ background:linear-gradient(90deg,#c6f35c,#f0f7ef); }
+      .hot{ width:max-content; max-width:calc(100vw - 16px); }
       .hot .lab{ background:rgba(246,248,245,.72); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
         border-radius:4px; padding:6px 9px; min-height:30px; display:flex; flex-direction:column; justify-content:center;
+        width:max-content; flex:none;
         font-family:var(--mono); font-size:10.5px; letter-spacing:.14em;
         text-transform:uppercase; color:var(--ink); overflow:hidden; white-space:nowrap; }
       .hot.flip{ flex-direction:row-reverse; }
-      .hot .lab em{ display:block; font-style:normal; color:#4f8a12; max-height:0; overflow:hidden; transition:max-height .45s; white-space:nowrap; }
-      .hot:hover .lab em, .hot.on .lab em{ max-height:20px; }
+      /* Sublabel collapsed in BOTH dimensions: with only max-height:0 its
+         long nowrap text still set the label width, stretching every label
+         into a wide empty bar that overlapped its neighbour (Max phone
+         screenshot 2026-12-15). Collapsed = title-width only. */
+      .hot .lab em{ display:block; font-style:normal; color:#4f8a12; max-height:0; max-width:0; opacity:0;
+        overflow:hidden; transition:max-height .45s, max-width .45s, opacity .3s; white-space:nowrap; }
+      @media (min-width:1024px){
+        .hot:hover .lab em, .hot.on .lab em{ max-height:20px; max-width:260px; opacity:1; }
+      }
 
       /* Station */
       .cred{ position:absolute; left:34px; top:13vh; max-width:380px; color:var(--ink);
@@ -435,20 +444,41 @@
          crossfaded over the video's last frames (which still show it) */
       .plate-end{ opacity:0; visibility:hidden; }
       body.night .plate-end{ filter:brightness(.62) saturate(.72) hue-rotate(14deg) contrast(1.08); }
-      /* True night plate for the final page only. The middle (vision)
-         act has NO plate day or night: the push.mp4 canvas scrub itself
-         is the effect, night-graded by the canvas filter + night wash.
-         A static vision-night plate here covered the canvas and killed
-         the island push at night (Max, 2026-12-15) — do not re-add it. */
+      /* SAMPLE 1422 — ONE change on the clean 1145+1215 base.
+         Max 2026-12-15: night is the SAME daytime site changed to
+         night, no generated video. So night page 2 scrubs the same
+         push.mp4 camera dolly as daytime, night-graded by us:
+         deep-blue grade on the canvas (below) + deep-blue night
+         wash, moss greens kept alive with saturation/contrast —
+         NOT the old grey brightness(.46) wash, NOT a still plate
+         scaled (1356 moss close-up). Foreground rocks + fog pass
+         through page 2 like daytime. Day unchanged. */
       .plate-vision-night, .plate-end-night{ opacity:0; visibility:hidden; }
+      body.night .rk1{ right:auto; left:5%; top:20%; width:17vw; }
+      body.night .rk3{ left:66%; top:60%; width:25vw; }
+      @media (min-width:821px){
+        body.night .rk1{ left:9%; top:16%; width:9vw; }
+        body.night .rk3{ left:74%; top:58%; width:15vw; }
+      }
+      body.night .fog{ top:50vh; left:-24vw; width:92vw; height:46vh; }
+      body.night .night-wash{ opacity:.72;
+        background:
+          radial-gradient(130% 95% at 50% 0%, rgba(10,30,80,.40), rgba(10,30,80,0) 62%),
+          linear-gradient(180deg, rgba(3,9,28,.58), rgba(5,15,42,.30) 42%, rgba(2,5,18,.62)); }
       body.night .plate-night{ filter:brightness(1.14) saturate(1.14) contrast(1.06); }
       body{ transition:background-color .6s; }
       body.night{ background:#0a1420; }
       body.night .stage{ background:#0a1420; transition:background-color .6s; }
-      body.night .cam canvas{ filter:brightness(.46) saturate(.82) hue-rotate(18deg) contrast(1.12); }
+      /* SAMPLE 1422 perf: NO filter on the canvas in either mode.
+         The night grade is baked into push-night.mp4 offline
+         (same curves as 1405's SVG grade), so night scrub cost
+         equals daytime. 1405's per-frame SVG filter was the lag. */
+      body.night .cloud{ opacity:.10 !important; }
+      body.night .mist{ opacity:.18; }
+      body.night .stage .fog{ filter:brightness(.40) saturate(.75) hue-rotate(18deg); }
       body.night .cloud{ opacity:.28; filter:blur(20px) brightness(.6); }
       body.night .mist{ opacity:.45; }
-      body.night .rock img{ filter:brightness(.68) saturate(.85); }
+      body.night .rock img{ filter:brightness(.62) saturate(1.25) hue-rotate(11deg) contrast(1.12); }
       body.night .logo{ color:#eef4fb; }
       body.night .logo .thin{ color:#9db4c8; }
       body.night .menu a, body.night .talk{ color:#dbe7f2; }
@@ -550,7 +580,7 @@
            opacity the look is the same, but the fixed nav no longer
            re-blurs the whole moving stage at full radius every frame */
         nav{ padding:12px 14px; gap:10px; background:rgba(231,235,232,.92);
-          backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+          backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
         body.night nav{ background:rgba(10,20,32,.92); }
         .hot .lab{ background:rgba(246,248,245,.8);
           backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
@@ -574,8 +604,8 @@
         .caption{ left:18px; right:18px; bottom:76px; }
         .hint{ right:18px; bottom:44px; }
         .acct{ left:18px; top:11vh; font-size:19px; line-height:1.22; width:88vw; }
-        .h1{ left:6%; top:59%; } .h2{ left:26%; top:53%; } .h3{ left:48%; top:50%; }
-        .h4{ left:40%; top:78%; } .h5{ left:44%; top:65%; }
+        .h1{ left:7%; top:60%; } .h2{ left:30%; top:53%; } .h3{ left:57%; top:47%; }
+        .h4{ left:40%; top:78%; } .h5{ left:44%; top:66%; }
         .hot .lab{ font-size:9.5px; min-height:26px; padding:4px 8px; letter-spacing:.1em; }
         .hot .wire{ width:12px; }
         .cred{ left:18px; top:11vh; max-width:80vw; }
@@ -701,6 +731,12 @@
       body.story-off .cloud, body.story-off .mist, body.story-off .fog div,
       body.story-off .rock .bob, body.story-off .hot .dot,
       body.story-off .hint .circ i{ animation-play-state:paused; }
+      /* 1422: ambient drift pauses while the scroll loop is actively
+         scrubbing (both modes) — the compositor budget goes to the
+         canvas push; drift resumes the moment scrolling settles. */
+      body.scrubbing .cloud, body.scrubbing .mist, body.scrubbing .fog div,
+      body.scrubbing .rock .bob, body.scrubbing .hot .dot,
+      body.scrubbing .hint .circ i{ animation-play-state:paused; }
       @media (prefers-reduced-motion: reduce){
         .mist, .fog .f1, .fog .f2, .rock .bob, .hot .dot, .hint .circ i, .cloud{ animation:none !important; }
         .hero-copy h1 .line > span{ animation:none; transform:none; }
@@ -733,6 +769,23 @@
 @media (min-width:821px){ .sol-head{ display:grid; grid-template-columns:1.15fr .85fr; align-items:end; } .sol-head p{ max-width:none; } }
 @media (min-width:821px){ .sol-head{ align-items:start; } .sol-head p{ font-size:16px; line-height:1.65; padding-left:22px; border-left:2px solid #a9dd3a; margin-top:34px; } }
 @media (min-width:1024px) and (max-width:1400px){ .layer .h1{ left:4%; top:64%; } .layer .h2{ left:27%; top:50%; } .layer .h3{ left:52%; top:63%; } .layer .h5{ left:64%; top:50%; } }
+/* Phone + tablet labels = desktop layout, exact (Max 2026-12-15:
+   "手机和平板不可以跟电脑一样吗？你这已经拉高去放了"). Dot centres and
+   tops identical to the measured desktop percentages — dot x
+   19/34/56/85%, tops 61/53/47/62% — no shift up or down. The -11px
+   (half the 22px dot) puts the dot centre, not the container edge, on
+   the percentage; h5 is flip (dot at the container's right end), so it
+   is right-anchored at 15% - 11px to land its dot centre on 85% with
+   the compact label in screen. Compact label + short wire keep all
+   four labels clear of each other down to 360px wide. */
+@media (max-width:1023px){
+  .layer .h1{ left:calc(19% - 11px); top:61%; }
+  .layer .h2{ left:calc(34% - 11px); top:53%; }
+  .layer .h3{ left:calc(56% - 11px); top:47%; }
+  .layer .h5{ left:auto; right:calc(15% - 11px); top:62%; }
+  .hot .lab{ font-size:9.5px; min-height:26px; padding:4px 7px; letter-spacing:.1em; }
+  .hot .wire{ width:10px; }
+}
 </style>
   </head>
   <body>
@@ -774,7 +827,7 @@
             </div>
           </div>
 
-          <video id="push" data-src="assets/push.mp4" data-poster="assets/push-poster.webp" muted playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+          <video id="push" data-src-day="assets/push-day.mp4" data-src-night="assets/push-night.mp4" data-src-fallback="assets/push.mp4" data-poster="assets/push-poster.webp" muted playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
 
           <div class="fog" id="fog"><div class="f0"></div><div class="f1"></div><div class="f2"></div></div>
 
@@ -1024,7 +1077,7 @@ PLATFORMS · CONTENT</pre>
           <span style="text-transform:none;letter-spacing:.08em">MaxAI One · UEN 53537291D</span>
           <span>Singapore · Malaysia</span>
           <span>maxaione.com</span>
-          <span style="text-transform:none;letter-spacing:.08em"><a href="privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy &amp; Terms</a></span>
+          <span style="text-transform:none;letter-spacing:.08em"><a href="../privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy &amp; Terms</a></span>
         </footer>
       </section>
     </main>
@@ -1046,7 +1099,7 @@ PLATFORMS · CONTENT</pre>
       };
       var setO = function(el, v){ setS(el, "opacity", q(v,500)); };
       var setBlur = function(el, v){
-        var b = q(v,2);
+        var b = q(window.innerWidth <= 820 ? Math.min(v,4) : v,1); /* 1422: 1px steps; phone blur capped 4px (rest state identical) */
         setS(el, "filter", b <= 0 ? "none" : "blur("+b+"px)");
       };
       var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1120,13 +1173,26 @@ PLATFORMS · CONTENT</pre>
         }, { rootMargin:"1000px" });
         cardBgs.forEach(function(el){ bgIO.observe(el); });
       } else { loadAllBgs(); }
-      var videoLoaded = false;
+      /* SAMPLE 1422: day and night each scrub their own pre-graded
+         push video (dense keyframes, every 12 frames, for smooth
+         iOS seek-stepping; night grade baked in offline, no canvas
+         filter). Only the active mode's video is fetched — the
+         other loads lazily if/when the visitor switches. Videos
+         are binary mp4 assets (assets/push-day.mp4 /
+         assets/push-night.mp4). */
+      var videoMode = null, videoBlobUrl = null;
       function loadVideo(){
-        if(videoLoaded || !video) return;
-        videoLoaded = true;
+        if(!video) return;
+        var wantMode = night ? "night" : "day";
+        if(videoMode === wantMode) return;
+        videoMode = wantMode;
+        frames = []; cached = 0; NF = 0; shown = -1; busy = false;
+        seekMode = false; seekBusy = false; seekTarget = -1;
+        videoInited = false; primed = false;
         if(video.getAttribute("data-poster")) video.poster = video.getAttribute("data-poster");
         video.preload = "auto";
-        video.src = video.getAttribute("data-src");
+        var url = video.getAttribute(wantMode === "night" ? "data-src-night" : "data-src-day");
+        video.src = url;
         try{ video.load(); }catch(e){}
       }
       ["pointerdown","touchstart","wheel","keydown"].forEach(function(ev){
@@ -1239,7 +1305,7 @@ PLATFORMS · CONTENT</pre>
       /* Frame-cache resolution: full size on desktop; slightly smaller on
          phones, where the portrait crop throws most of the width away and
          every scroll step pays a JPEG decode of the cached frame */
-      var GW = window.innerWidth <= 820 ? 1440 : 1600, GH = GW*9/16;
+      var GW = window.innerWidth <= 820 ? 1280 : 1600, GH = GW*9/16;
       var grab = document.createElement("canvas"); grab.width = GW; grab.height = GH;
       var gtx = grab.getContext("2d");
       var want = 0, shown = -1, busy = false;
@@ -1424,7 +1490,7 @@ PLATFORMS · CONTENT</pre>
         /* Cap the backing store: past ~1.35x on a phone the extra pixels
            are invisible in a photographic background but every scrubbed
            frame pays to fill them */
-        var cap = window.innerWidth <= 820 ? 1.35 : 1.5;
+        var cap = window.innerWidth <= 820 ? 1.15 : 1.3; /* 1422 */
         var dpr = Math.min(window.devicePixelRatio||1, cap);
         cv.width = Math.max(1, Math.round(cv.clientWidth*dpr));
         cv.height = Math.max(1, Math.round(cv.clientHeight*dpr));
@@ -1475,6 +1541,7 @@ PLATFORMS · CONTENT</pre>
         /* No vision plate in either mode — the canvas scrub pushes
            the island into the moss day and night alike */
         if(night){ ensurePlate(plateNight); ensurePlate(plateEndNight); }
+        if(videoMode && videoMode !== (night ? "night" : "day")) loadVideo();
         modeBtn.setAttribute("data-mode", mode);
         modeBtn.setAttribute("aria-pressed", night ? "true" : "false");
         if(modeLabel) modeLabel.textContent = mode === "auto" ? "Auto" : (mode === "night" ? "Night" : "Day");
@@ -1490,6 +1557,7 @@ PLATFORMS · CONTENT</pre>
       modeBtn.addEventListener("click", function(){
         mode = mode === "auto" ? "night" : (mode === "night" ? "day" : "auto");
         applyMode();
+        loadVideo(); /* fetch the newly chosen mode's push video */
       });
       applyMode();
       setInterval(function(){ if(mode === "auto") applyMode(); }, 30000);
@@ -1557,6 +1625,8 @@ PLATFORMS · CONTENT</pre>
         if(Math.abs(mx-sx) < .0004) sx = mx;
         if(Math.abs(my-sy) < .0004) sy = my;
         var settled = sp === p && sx === mx && sy === my;
+        if(document.body.classList.contains("scrubbing") === settled)
+          document.body.classList.toggle("scrubbing", !settled);
         updateAmbient();
 
         var vp = ease(seg(sp,.05,.70));
@@ -1584,21 +1654,19 @@ PLATFORMS · CONTENT</pre>
         setO(plateEnd, night ? 0 : eO);
         setS(plateEnd, "visibility", (!night && eO>0) ? "visible" : "hidden");
 
-        /* Night: hero and end keep their true night plates; between
-           them the SAME push.mp4 canvas scrub as daytime carries the
-           island into the moss and back, night-graded by the canvas
-           filter (brightness .46, blue hue shift) plus the night wash.
-           No static plate may cover the canvas mid-scroll. */
+        /* Night page 2 (SAMPLE 1422): the SAME push.mp4 canvas
+           scrub as daytime carries the camera into the island and
+           back — identical movement, grade baked into push-night
+           + deep-blue wash above. Hero-night plate hands
+           off to the canvas exactly like the day plate (plateO).
+           No still plate covers the canvas mid-scroll. */
         var hnO = night ? plateO : 0;
         setO(plateNight, hnO);
         setS(plateNight, "visibility", hnO>0 ? "visible" : "hidden");
-        /* Vision overlay plate: never shown, day or night. The canvas
-           scrub itself is the effect — the island pushes into the moss
-           close-up scrolling down and pulls back scrolling up, at
-           night exactly as in daytime. */
         var vnO = 0;
         setO(plateVisionNight, vnO);
-        setS(plateVisionNight, "visibility", vnO>0 ? "visible" : "hidden");
+        setS(plateVisionNight, "visibility", "hidden");
+        var nightScale = 1;
         var enO = night ? seg(sp,.64,.76) : 0;
         setO(plateEndNight, enO);
         setS(plateEndNight, "visibility", enO>0 ? "visible" : "hidden");
@@ -1620,15 +1688,29 @@ PLATFORMS · CONTENT</pre>
           setS(L1, "visibility", (hudO<=0 && capO<=0) ? "hidden" : "visible");
         }
 
-        /* Rocks fly past */
-        if(sp < .23 || prevSp < .23){
-          var fp = seg(sp,.02,.2), fe = fp*fp;
+        /* Rocks fly past — foreground layer. At night the pass runs
+           through page 2, grows/blurs more, sweeping past the camera
+           edges while the island approaches behind them. Day timing
+           untouched. SAMPLE 1455: Max flagged night sp .29 — the
+           bottom-right rock sat stuck as a big blurred dark blob.
+           Cause: night travel .62 over sp .06-.44 meant scale growth
+           cancelled the outward travel, so the rock's inner edge
+           stayed pinned near 75vw while it ballooned. Fix: shorter
+           pass (sp .06-.38), further travel (.85), and the rocks
+           dissolve as they pass the camera (opacity out fp .42-.72,
+           gone by sp ~.29) instead of lingering at full opacity. */
+        if(sp < .48 || prevSp < .48){
+          var fp = night ? seg(sp,.06,.38) : seg(sp,.02,.2), fe = fp*fp;
+          var travel = night ? .85 : 1;
+          var rkO = night ? 1-seg(fp,.42,.72) : 1;
           rocks.forEach(function(rk){
             var dx = parseFloat(rk.getAttribute("data-x")), dy = parseFloat(rk.getAttribute("data-y")), d = parseFloat(rk.getAttribute("data-d"));
-            setS(rk, "transform",
-              "translate3d("+q(dx*fp*70 + sx*-24*d,100)+"vw, "+q(dy*fp*60 + sy*-16*d,100)+"vh, 0) scale("+q(1+fe*1.6*d,1000)+")");
-            setBlur(rk, fe*5*d);
-            setS(rk, "visibility", fp>=1 ? "hidden" : "visible");
+            var rkT = "translate3d("+q(dx*fp*70*travel + sx*-24*d,100)+"vw, "+q(dy*fp*60*travel + sy*-16*d,100)+"vh, 0) scale("+q(1+fe*(night?1.9:1.6)*d,1000)+")";
+            rk.style.webkitTransform = rkT;
+            setS(rk, "transform", rkT);
+            setBlur(rk, fe*(night?7:5)*d);
+            setO(rk, rkO);
+            setS(rk, "visibility", (fp>=1 || rkO<=0) ? "hidden" : "visible");
           });
         }
 
@@ -1649,13 +1731,19 @@ PLATFORMS · CONTENT</pre>
           setS(vP, "transform", "translateY("+q(-vOut*50,10)+"px)");
         }
 
-        /* Fog bank (stays on stage for the rest of the story) */
-        if(sp > .35 || prevSp > .35){
-          var fg = ease(seg(sp,.38,.47));
+        /* Fog bank. At night it also drifts across the foreground
+           through page 2 (sp .05-.42) — nearest parallax layer —
+           before the late fog act takes over. Day unchanged. */
+        if(sp > .03 || prevSp > .03){
+          var fgLate = ease(seg(sp,.38,.47));
+          var fgEarly = night ? seg(sp,.06,.20)*(1-seg(sp,.34,.46))*.55 : 0;
+          var fg = Math.max(fgLate, fgEarly);
+          var fgX = fgEarly > fgLate ? -8 + seg(sp,.06,.46)*52 : (fgLate-1)*18;
           setS(fog, "visibility", fg>0 ? "visible" : "hidden");
           setO(fog, fg);
-          setS(fog, "transform",
-            "translate3d("+q((fg-1)*18 + sx*-10,100)+"vw, "+q(sy*-6,10)+"px, 0)");
+          var fogT = "translate3d("+q(fgX + sx*-10,100)+"vw, "+q(sy*-6,10)+"px, 0)";
+          fog.style.webkitTransform = fogT;
+          setS(fog, "transform", fogT);
         }
 
         /* Accounting + hotspots */
@@ -1679,7 +1767,7 @@ PLATFORMS · CONTENT</pre>
           } else {
             setS(acct, "transform", "none");
           }
-          var tx = sx*-30, ty = sy*-20;
+          var tx = sx*(window.innerWidth<=820 ? -8 : -30), ty = sy*(window.innerWidth<=820 ? -6 : -20);
           var hsList = [];
           var litTotal = 0;
           hots.forEach(function(ht, idx){
@@ -1688,7 +1776,7 @@ PLATFORMS · CONTENT</pre>
             /* Desktop push: labels enlarge/light one by one (desktop only) */
             var lit = desk ? ease(seg(sp, .495+idx*.032, .523+idx*.032)) : 0;
             litTotal += lit;
-            hs = hs*(1+(window.innerWidth>1600?.65:window.innerWidth>1400?.4:.18)*lit);
+            hs = hs*(1+(window.innerWidth>1600?.35:window.innerWidth>1400?.25:.12)*lit);
             var wantOn = desk && lit>.5 && aOut<1;
             if(ht.classList.contains("on") !== wantOn) ht.classList.toggle("on", wantOn);
             hsList.push(hs);
