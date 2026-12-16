@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>MaxAI One · Task Manager</title><style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#030404;color:#e7e9e8;font-size:14px;--line:#343a38;--muted:#959f99;--green:#80dda7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% 0%,#151817,#020303 55%)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #3b413f;border-radius:10px;background:linear-gradient(145deg,#202523,#0a0c0b);padding:8px 12px;transition:background .15s,border-color .15s}button:hover{border-color:#8db19b}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #76df9b;outline-offset:2px}button:disabled{opacity:.4;cursor:not-allowed}input,select,textarea{border:1px solid #353d38;border-radius:9px;padding:10px 12px;background:#0b100d;min-width:0}a{color:var(--green)}.app{min-height:100vh;display:grid;grid-template-columns:185px minmax(0,1fr) 254px;gap:22px;padding:13px 16px 17px;border:1px solid #565c59;border-radius:26px;max-width:1920px;margin:auto;position:relative;overflow:hidden}.sidebar,.detail{border:1px solid #343a37;border-radius:20px;background:linear-gradient(140deg,#171b19 0%,#080a09 25%,#101412 100%);box-shadow:inset 0 1px 1px #ffffff13;padding:14px;min-width:0}.sidebar{display:flex;flex-direction:column;min-height:calc(100vh - 32px)}.brand{font-size:20px;font-weight:650;letter-spacing:-.55px;margin:8px 3px 32px;white-space:nowrap}.brand span{display:block;font-size:13px;font-weight:400;color:#a4ada8;letter-spacing:0;margin-top:3px}nav{display:flex;flex-direction:column;gap:8px}nav button{border-color:transparent;padding:12px 9px;text-align:left;background:transparent;color:#b9c0bc;white-space:nowrap;display:flex;align-items:center;gap:10px}nav button.active{background:radial-gradient(ellipse at 15% 0%,#424947,#1a201d 45%,#171b19);border-color:#4b5650;box-shadow:inset 0 1px 1px #ffffff25,0 2px 8px #0008;color:white}nav .nav-icon{font-size:16px;display:inline-grid;place-items:center;width:22px}.space{margin-top:auto;border-top:1px solid #252c28;padding-top:15px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.space .row{font-size:12px;color:#a0aba4}.spacebtn{width:100%;text-align:left;font-size:12px;margin-top:7px;white-space:nowrap;display:flex;justify-content:space-between}.profile{margin-top:30px;display:flex;align-items:center;gap:9px;font-size:12px}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#515955,#1b211e);border:1px solid #626b65;font-size:12px}.profile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.iconbtn{background:none;border-color:transparent;padding:4px 7px;font-size:20px;line-height:1}.profile .iconbtn{margin-left:auto}main{min-width:0;padding-top:12px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;min-height:58px}h1{font-size:24px;line-height:1.25;margin:0;font-weight:650;white-space:nowrap}header p{color:#959d97;font-size:12px;margin:5px 0 0;white-space:nowrap}.head-actions{display:flex;align-items:center;gap:8px;min-width:0}.search{display:flex;align-items:center;gap:7px;border:1px solid #343a37;background:#090b0a;border-radius:24px;padding:0 11px;min-width:100px;max-width:330px}.search input{background:transparent;border:0;outline:none;font-size:12px;width:100%;padding:9px 0}.new-task{white-space:nowrap;border-radius:22px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.7fr);gap:12px;margin-bottom:18px}.stat{min-width:0;position:relative;overflow:hidden;height:112px;padding:15px 16px;border:1px solid #626a69;border-radius:17px;background:radial-gradient(ellipse at 110% 110%,#7e8589aa,transparent 53%),radial-gradient(ellipse at -5% -15%,#71777966,transparent 44%),linear-gradient(145deg,#202426,#090c0d 55%,#252b2d);box-shadow:inset 0 0 16px #ffffff0d}.stat:after{content:"";position:absolute;bottom:-29%;left:-25%;width:150%;height:50%;border-top:1px solid #c1c9c35c;border-radius:50%;transform:rotate(10deg);pointer-events:none}.stat-label{font-size:12px}.stat-value{font-size:28px;letter-spacing:-1px;font-weight:550;margin:6px 0;white-space:nowrap}.stat-value span{font-size:11px;letter-spacing:0;color:#b5bcb7;font-weight:400}.stat small{font-size:11px;color:#aeb8b2}.stat-icon{position:absolute;right:12px;top:12px;width:38px;height:38px;border:1px solid #65716b;border-radius:50%;display:grid;place-items:center;background:radial-gradient(ellipse at 80% 100%,#7b8881,#151a18 65%);font-size:22px;box-shadow:0 2px 10px #0005}.stat:last-child .stat-icon{width:auto;height:auto;border:0;background:none;color:#f58787;box-shadow:none}.stat:last-child{background:#0e1110;border-color:#3b4240}.section-title{font-size:15px;font-weight:600;margin:0 0 10px}.toolbar{display:flex;align-items:center;gap:7px;margin-bottom:13px;flex-wrap:wrap}.tabs{display:flex;border:1px solid #323a35;border-radius:20px;padding:2px;gap:2px;background:#0e1110}.tabs button{border:0;background:none;border-radius:18px;font-size:12px;white-space:nowrap;padding:7px 11px}.tabs button.active{background:radial-gradient(ellipse at 70% 110%,#466055,#28322d 65%);box-shadow:inset 0 1px 1px #ffffff33;color:#fff}.toolbar>button{border-radius:18px;font-size:12px;white-space:nowrap}.tool-right{margin-left:auto;display:flex;gap:6px}.tool-right button{border-radius:17px;font-size:12px;padding:7px 10px}.board{position:relative;display:grid;grid-template-columns:31% minmax(0,1fr);gap:2px;min-height:270px;align-items:center;margin-bottom:10px}.groups{position:relative;z-index:1;align-self:stretch;max-height:340px;overflow:auto;padding:1px 0;scrollbar-width:thin;scrollbar-color:#35423b transparent}.group{border:1px solid #333b37;border-radius:10px;margin-bottom:10px;overflow:hidden;background:linear-gradient(155deg,#141817,#080a09)}.group-title{display:flex;align-items:center;gap:6px;width:100%;border:0;border-radius:0;background:none;text-align:left;font-weight:600;font-size:12px;padding:10px 8px}.dot{font-size:10px;color:var(--green)}.group-title small{font-size:10px;color:#7d9f8c;background:#203329;padding:1px 5px;border-radius:5px}.group-title .chev{margin-left:auto}.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;border:0;border-top:1px solid #252b28;border-radius:0;background:transparent;width:100%;padding:9px 8px;text-align:left;min-width:0;font-size:12px}.task.active{background:linear-gradient(100deg,#434a46,#1b231f);box-shadow:inset 1px 0 0 #9fa9a2}.task-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task-name small{display:block;font-size:10px;color:#9ea7a1;margin-top:3px;white-space:nowrap}.tag{padding:2px 5px;border-radius:3px;font-size:10px;color:#8ce2ae;background:#163a27;align-self:start}.tag.mid{color:#e3bb87;background:#3c2c1c}.deck{width:100%;aspect-ratio:525/203;position:relative;z-index:2;align-self:center;transform:translateX(-1.1%);isolation:isolate}.card-selection{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:12px;color:#a2aaa6;z-index:4}.timeline{border:1px solid #343e38;background:linear-gradient(130deg,#151a17,#080b09);border-radius:14px;padding:13px 12px;overflow:hidden}.timeline-top{display:flex;align-items:center;gap:12px;margin-bottom:13px}.timeline-top h2{font-size:14px;margin:0}.timeline-top small{color:#aeb8b1;font-size:12px}.timeline-top button{margin-left:auto;font-size:11px;border-radius:15px;padding:5px 9px}.axis{display:grid;grid-template-columns:92px 1fr;align-items:center;margin-bottom:8px;color:#9da8a1;font-size:10px}.days{display:grid;grid-template-columns:repeat(14,1fr);text-align:center}.lane{display:grid;grid-template-columns:92px 1fr;align-items:center;height:27px;gap:0;font-size:11px}.lane-label{color:#b9c1bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track{height:100%;position:relative;background:repeating-linear-gradient(90deg,#3340376a 0 1px,transparent 1px calc(100% / 14));border-top:1px solid #1c251f}.bar{height:19px;position:absolute;top:4px;border:1px solid #78817c;border-radius:12px;background:linear-gradient(#626b67,#333a36);white-space:nowrap;overflow:hidden;padding:2px 6px;font-size:10px;text-overflow:ellipsis;cursor:pointer}.bar.green{background:linear-gradient(155deg,#278e51,#07582e);border-color:#35a05b}.detail{margin-top:88px;padding:15px;display:flex;flex-direction:column;min-height:580px}.detail-title{font-weight:650;font-size:15px;border-bottom:1px solid #343d38;padding-bottom:15px;margin:0 0 17px}.detail h2{font-size:19px;margin:9px 0 4px;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px;line-height:1.65}.detail .description{font-size:12px;color:#aeb7b1;line-height:1.8;overflow-wrap:anywhere}.detail dl{display:grid;grid-template-columns:73px 1fr;gap:15px 8px;margin:17px 0 20px;font-size:12px}.detail dt{color:#a4ada7}.detail dd{margin:0;overflow-wrap:anywhere}.green-text{color:#7de0a5}.suggestion{background:linear-gradient(145deg,#1c221f,#0b0e0c);border:1px solid #353d38;border-radius:12px;padding:13px;font-size:12px;line-height:1.8;margin:12px 0 18px}.suggestion p{margin:5px 0;color:#aeb7b1}.detail-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.detail-actions button{font-size:12px;border-radius:20px;white-space:nowrap;padding:10px}.green-button{background:linear-gradient(135deg,#225c3d,#0a2d1d);border-color:#39815c}.empty{padding:20px;color:var(--muted);text-align:center}.view-panel{padding:16px;border:1px solid #343b36;border-radius:13px;background:#0c110e;margin:12px 0}.view-panel h2{margin:0 0 12px;font-size:17px}.view-panel .task{font-size:14px;padding:14px 8px}.progress{height:9px;border-radius:6px;background:#252d29;overflow:hidden;margin:8px 0 14px}.progress div{background:#399f63;height:100%;border-radius:6px}.view-panel input{width:100%}dialog{width:min(420px,calc(100vw - 28px));border-radius:18px;border:1px solid #617369;background:#131a16;color:#eaece9;padding:23px}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.dialog-head h2{font-size:19px;margin:0}dialog label{display:flex;flex-direction:column;gap:7px;font-size:13px;margin:12px 0}dialog input,dialog textarea,dialog select{width:100%;font-size:14px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}.notice{position:fixed;right:20px;bottom:20px;z-index:20;background:#183b27;border:1px solid #509d6d;padding:12px 16px;border-radius:12px;box-shadow:0 8px 40px #0008}
+@media(min-width:1450px){.app{grid-template-columns:205px minmax(0,1fr) 285px;gap:25px}.board{min-height:340px}.stat{height:125px}.sidebar,.detail{padding:17px}}@media(max-width:1150px){.app{grid-template-columns:155px minmax(0,1fr) 220px;gap:13px;padding:10px}.sidebar,.detail{padding:11px}.stat{height:100px;padding:11px}.stat-icon{width:29px;height:29px;right:8px;top:8px;font-size:18px}.head-actions>.iconbtn{display:none}.stat-value{font-size:24px}.brand{font-size:18px}.board{min-height:235px}.task{font-size:11px}.detail{margin-top:80px}}@media(max-width:900px){.app{grid-template-columns:155px minmax(0,1fr)}.detail{grid-column:2;margin:0;min-height:0}.sidebar{grid-row:1 / span 2}.stat-icon{position:static;float:right}.head-actions{flex-wrap:wrap}.detail dl{grid-template-columns:100px 1fr}}@media(max-width:630px){.app{display:block;padding:9px;border-radius:0;border:none}.sidebar{min-height:0;padding:12px;margin-bottom:12px}.brand{margin:0 0 10px}.brand span{display:inline;margin-left:6px}nav{flex-direction:row;overflow:auto;gap:4px}nav button{font-size:12px;padding:8px;flex-shrink:0}.space,.profile{display:none}main{padding-top:0}header{flex-wrap:wrap;margin-bottom:14px;min-height:0}h1{font-size:22px}.head-actions{width:100%;flex-wrap:nowrap}.search{flex:1;max-width:none}.new-task{padding:8px 12px;font-size:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:15px}.stat{height:100px}.board{display:flex;flex-direction:column;min-height:0;align-items:stretch;gap:10px}.deck{order:-1;transform:none;margin-bottom:22px;width:100%}.groups{max-height:320px}.detail{margin-top:12px}.task{font-size:13px}.tool-right{margin-left:0}.axis,.lane{grid-template-columns:68px 1fr}.timeline{padding:11px 8px}.timeline-top{gap:7px}.days{font-size:9px}}
+
+/* Clean monochrome sort symbol: progressively shorter rules, no platform emoji. */
+.sort-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.sort-glyph{position:relative;display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;width:14px;height:15px;gap:3px;color:#c0d5cd;flex:0 0 14px}
+.sort-glyph i{display:block;height:1.4px;border-radius:2px;background:currentColor}
+.sort-glyph i:nth-child(1){width:13px}
+.sort-glyph i:nth-child(2){width:9px}
+.sort-glyph i:nth-child(3){width:5px}
+.sort-button.sort-active{border-color:#4bb77d;background:#153d2b66;color:#bbf9d4}
+.sort-button.sort-active .sort-glyph{color:#53f091;transform:scaleY(-1)}
+
+/* Transparent, layered folder construction. No raster images or painted-on document previews. */
+.deck{aspect-ratio:525/244;position:relative;isolation:isolate;container-type:inline-size;transform:translateX(-1.1%);overflow:visible}
+.glass-stage{position:absolute;left:0;top:0;width:525px;height:203px;transform:scale(var(--deck-scale,1));transform-origin:0 0;perspective:1200px;isolation:isolate;touch-action:pan-y;user-select:none}
+.glass-stage::before{content:"";position:absolute;left:5%;right:1%;bottom:4px;height:31px;background:radial-gradient(ellipse at center,#4f967830 0%,#101c1844 37%,transparent 72%);filter:blur(9px);pointer-events:none}
+.glass-card{position:absolute;left:0;top:0;width:104px;height:178px;padding:0;display:block;overflow:visible;isolation:isolate;border:0!important;outline:none!important;background:transparent!important;border-radius:0;transform:var(--projection);transform-origin:0 0;box-sizing:border-box;text-align:left;appearance:none;touch-action:pan-y;will-change:transform;transition:translate .24s ease;cursor:pointer}
+.glass-card>*{pointer-events:none}
+.glass-card:focus-visible .folder-front{outline:1.3px solid #a8e4be;outline-offset:2px}
+@media(hover:hover){.glass-card:not(.is-front):hover{translate:0 -4px}.glass-card:hover .folder-front{border-color:#e0f5f5dd;box-shadow:inset 0 1px 0 #f6ffffb3,inset 1px 0 0 #e3fbff77,inset -1px 0 0 #d4e8eb55,0 0 11px #bde5d326}}
+/* Back cover and raised folder tab. The back plate is translucent so neighbouring folders show through. */
+.folder-tab{position:absolute;left:1.5px;top:1px;width:43px;height:16px;border-radius:6px 9px 0 0;border:1px solid #e1f6ffe3;border-bottom:0;z-index:1;box-shadow:inset 0 1px 0 #effbffaf,inset 1px 0 0 #e7faff54;background:linear-gradient(150deg,#ccecf36e,#90bbc74d 55%,#7399a63e)}
+.folder-back{position:absolute;inset:10px 1.8px 1.2px 1px;z-index:0;border:1px solid #cde7edda;border-radius:5px 7px 6px 6px;background:radial-gradient(ellipse at 8% 12%,#e9ffff60,transparent 38%),linear-gradient(157deg,#bde5ef55 0%,#50737c24 27%,#a5d5df24 57%,#a0c5d332 80%,#30495245 100%);box-shadow:inset 1px 0 0 #e2f8fc65,inset 0 1px 0 #eefbff88,inset -1px 0 0 #b6d4dc48,1px 1px 2px #0007}
+.folder-back::after{content:"";position:absolute;inset:2.5px;border-radius:3px;border-left:1px solid #d2edf628;border-bottom:1px solid #9bbbc543;pointer-events:none}
+/* Actual separate sheets, held within the back board and the front pocket. */
+.folder-papers{position:absolute;left:10px;right:10px;top:17px;bottom:25px;z-index:2;transition:left .48s cubic-bezier(.22,.7,.25,1),right .48s ease,top .48s ease,bottom .48s ease;overflow:hidden;border-radius:3px}
+.folder-paper{position:absolute;left:calc(var(--sheet)*3px);right:calc(8px - var(--sheet)*2px);top:calc(var(--sheet)*5px);bottom:calc(5px - var(--sheet)*1px);display:block;overflow:hidden;box-sizing:border-box;padding:10px 6px 7px;border-radius:3px 5px 2px 2px;border:1px solid #c6d9dcb0;background:linear-gradient(145deg,#f1f9facb 0%,#b9d5dcad 35%,#92b4be7e 78%,#719aa76b 100%);box-shadow:1px 2px 3px #020d1569;color:#07191f;transform:rotate(calc((var(--sheet) - 1)*.65deg));transform-origin:center bottom}
+.folder-paper:not(:last-child){background:linear-gradient(145deg,#b8ccd0a2,#8ca3ad68 64%,#506e7a50);border-color:#bacdd0a0}
+.paper-corner{position:absolute;right:0;top:0;width:11px;height:10px;background:linear-gradient(135deg,#dbeaedbd 0 48%,#6d8f9b86 49% 100%);border-bottom-left-radius:2px}
+.paper-heading{display:block;font-size:8px;font-weight:650;line-height:1.4;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-right:1px;color:#153037}
+.paper-id{display:block;font-size:5.5px;font-weight:600;color:#375460;line-height:1.1;margin-top:3px}
+.paper-rule{display:block;height:1px;margin:5px 0;background:#36535e6b}
+.paper-copy{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:6.2px;line-height:1.5;color:#294753}
+.paper-lines{display:flex;flex-direction:column;gap:4px;margin-top:7px}
+.paper-lines i{display:block;height:2px;width:95%;background:#49636b5c;border-radius:1px}
+.paper-lines i:nth-child(2){width:86%}.paper-lines i:nth-child(3){width:68%}
+.paper-status{display:inline-block;margin-top:9px;border-radius:2px;padding:1px 3px;background:#486c6855;color:#153b36;font-size:6px;font-weight:600;white-space:nowrap}
+/* Front pocket: an optically clear glass surface, not opaque white/metal. */
+.folder-front{position:absolute;inset:42px 0 0 3px;z-index:3;overflow:hidden;border-radius:7px 6px 7px 7px;border:.9px solid #e4ffffe8;background:radial-gradient(ellipse at 0% 15%,#f1ffff52 0%,transparent 38%),radial-gradient(ellipse at 104% 87%,#ddfbff42 0%,transparent 39%),linear-gradient(112deg,#e0f6fa30 0%,#b3d4df14 12%,#a6d3e00c 29%,#9fbac820 58%,#546c7916 78%,#c7e6ec40 100%);-webkit-backdrop-filter:blur(.55px) saturate(1.15);backdrop-filter:blur(.55px) saturate(1.15);box-shadow:inset 0 1px 0 #f6ffff9d,inset 1px 0 0 #ecfcff83,inset -1px 0 0 #e4f6f780,inset 0 -1.2px 1px #102b3560,1.5px 2px 1px #06131973;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.folder-front::before{content:"";position:absolute;left:2px;right:2px;top:1px;height:2.5px;border-radius:3px;background:linear-gradient(90deg,#f8ffffc9,#b6dce661 27%,#f4ffff0d 66%,#e6f6f5a8);box-shadow:0 1px 3px #ebffff38}
+.folder-front::after{content:"";position:absolute;inset:3px;border-radius:4px;border-left:.7px solid #e2f7fb59;border-bottom:.7px solid #cde3e538;border-right:.7px solid #d9f4f850}
+.folder-reflection{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(148deg,transparent 0 20%,#f8ffff18 22%,#e5faff36 25%,#d7f6ff10 31%,transparent 41%),linear-gradient(75deg,#d5f5ff00 0 81%,#f2ffff3d 93%,#d6f6ff0f 100%);mix-blend-mode:screen}
+/* Legible front labels remain above the transparent pocket; document contents remain underneath it. */
+.folder-labels{position:absolute;inset:0;z-index:4;color:#eff8f6;pointer-events:none}
+.queue-content{position:absolute;inset:0;opacity:1;transition:opacity .24s ease}
+.folder-meta{position:absolute;bottom:31px;left:11px;right:7px;display:flex;align-items:center;gap:4px;font-size:9px;line-height:1;color:#e6f4f2;text-shadow:0 1px 3px #001014,0 1px 3px #001014;white-space:nowrap}
+.file-symbol{position:relative;display:block;width:8px;height:10px;border:.9px solid #e0f5f2b5;border-radius:1px;background:#183c424a}
+.file-symbol::before{content:"";position:absolute;left:1px;top:3px;width:4px;height:1px;background:#c6e1e4ba;box-shadow:0 2px #c6e1e4ba}
+.glass-name{position:absolute;bottom:13px;left:11px;right:5px;font-size:13px;font-weight:550;letter-spacing:-.5px;line-height:1.1;text-shadow:0 1px 2px #000,0 1px 3px #000a;overflow-wrap:anywhere}
+/* A selected folder keeps the same physical sheets; its pocket becomes emerald-tinted and opens visually. */
+.glass-card.is-front .folder-tab{background:linear-gradient(155deg,#72ffbca0,#00a75173);border-color:#b7ffd8f0;box-shadow:inset 0 1px 0 #f0fff2cc,inset 1px 0 0 #8affb194,0 0 6px #00ec6940}
+.glass-card.is-front .folder-back{background:radial-gradient(ellipse at 5% 24%,#00ff79c7 0%,#00dc6768 28%,transparent 68%),radial-gradient(ellipse at 92% 0%,#77ffb996 0%,transparent 43%),linear-gradient(137deg,#008d49b8,#006d36b0 50%,#008a47aa);border-color:#8affb4f0;box-shadow:inset 0 1px 0 #e5ffeddd,inset 1px 0 0 #c9ffdd8f,1px 1px 3px #041b11a0,0 0 12px #00e76b42}
+.glass-card.is-front .folder-front{inset:42px 0 0 3px;border-color:#a6ffd0f5;background:radial-gradient(ellipse at 0% 25%,#13ff8a74 0%,transparent 60%),radial-gradient(ellipse at 98% 72%,#c7ffe36e,transparent 52%),linear-gradient(127deg,#baffd23b 0%,#00e86a49 21%,#006d342b 50%,#2ce87d45 82%,#baffce4a 100%);-webkit-backdrop-filter:blur(.7px) saturate(1.14);backdrop-filter:blur(.7px) saturate(1.14);box-shadow:inset 0 1px 0 #ebfff0e6,inset 1px 0 0 #d1ffdfc2,inset -1px 0 0 #e1ffe3b3,0 0 12px #00ff7038}
+.glass-card.is-front .folder-reflection{background:linear-gradient(151deg,transparent 0 20%,#baffce59 22%,#e5ffec25 30%,transparent 40%),linear-gradient(90deg,#9affae36,transparent 13%,transparent 91%,#9affae58)}
+.glass-card.is-front .folder-papers{left:59px;right:7px;top:19px;bottom:13px;opacity:.9}
+.glass-card.is-front .folder-paper{left:calc(var(--sheet)*2px);right:calc(4px - var(--sheet)*1px);padding:7px 3px 4px}
+.glass-card.is-front .paper-heading{font-size:6px;line-height:1.3}.glass-card.is-front .paper-id{font-size:4.8px}.glass-card.is-front .paper-copy{font-size:5px}.glass-card.is-front .paper-lines{gap:3px}.glass-card.is-front .paper-lines i{height:1.5px}.glass-card.is-front .paper-status{font-size:5px;padding:1px}
+.glass-card.is-front .queue-content{opacity:0}
+.front-content{position:absolute;top:22px;left:8px;right:43px;display:block;opacity:0;transform:scaleY(1.48);transform-origin:top left;transition:opacity .28s ease;pointer-events:none;color:#f3fff7;text-shadow:0 1px 3px #003c20,0 1px 6px #00311a}
+.glass-card.is-front .front-content{opacity:1}
+.front-name{display:block;font-size:12.5px;line-height:1.25;font-weight:650;letter-spacing:-.45px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.front-count{display:block;font-size:8.5px;color:#d9f4e1;margin-top:5px;white-space:nowrap}
+.front-percent{display:block;font-size:24px;line-height:1.05;font-weight:350;letter-spacing:-1px;margin-top:14px;color:#f3fff5;white-space:nowrap}
+.front-percent span{font-size:12px;font-weight:400;margin-left:1px}
+.front-completion{display:block;font-size:8.5px;color:#d3eddb;margin-top:4px;white-space:nowrap}
+.deck-selection{position:absolute;display:flex;align-items:center;justify-content:center;gap:11px;bottom:0;left:0;right:0;height:24px;text-align:center;font-size:12px;color:#a2aaa6;z-index:4}
+.deck-selection button{width:23px;height:23px;display:grid;place-items:center;font-size:17px;line-height:1;padding:0;border-radius:50%;background:#111914;border:1px solid #3a4940;color:#c2d9c9}
+.deck-selection button:hover{background:#253c2d;border-color:#72c58c}
+.deck-current{min-width:75px;text-align:center;color:#bdd4c5}
+.view-panel .deck{max-width:650px;margin:18px auto 25px}
+@media(max-width:630px){.deck{transform:none;margin-bottom:12px;aspect-ratio:525/244}}
+@media(prefers-reduced-motion:reduce){.glass-card,.folder-papers,.queue-content,.front-content{transition:none}}
+
+</style></head>
+<body><div class="app"><aside class="sidebar"><div class="brand">MaxAI One <span>Task Manager</span></div><nav id="nav"><button class="active" data-page="任务管理"><span class="nav-icon">◈</span>任务管理<span style="margin-left:auto">›</span></button><button class="" data-page="项目总览"><span class="nav-icon">▤</span>项目总览</button><button class="" data-page="文件归档"><span class="nav-icon">▱</span>文件归档</button><button class="" data-page="日程管理"><span class="nav-icon">▦</span>日程管理</button><button class="" data-page="团队协作"><span class="nav-icon">♧</span>团队协作</button><button class="" data-page="智能分析"><span class="nav-icon">◉</span>智能分析</button><button class="" data-page="知识库"><span class="nav-icon">▥</span>知识库</button><button class="" data-page="设置中心"><span class="nav-icon">⚙</span>设置中心</button></nav><div class="space"><div class="row"><span>我的工作区</span><button class="iconbtn" id="workspaceBtn" title="工作区设置">＋</button></div><button class="spacebtn" data-page="项目总览">◇ 产品研发中心 <span>⌄</span></button></div><div class="profile"><div class="avatar">MD</div><div>Max Dee<small>产品经理</small></div><button class="iconbtn" data-page="设置中心" title="设置">›</button></div></aside>
+<main><header><div><h1 id="pageTitle">任务管理</h1><p>高效规划 · 智能协同 · 结果驱动</p></div><div class="head-actions"><div class="search"><span>⌕</span><input aria-label="搜索任务" id="search" placeholder="搜索任务、项目或文件…"/></div><button class="iconbtn" data-page="日程管理" title="日程">◷</button><button class="new-task" id="add">＋ 新增任务</button></div></header>
+<div id="previewNotice" style="padding:10px;color:#a5b8ae;font-size:12px">离线预览 · 若按钮无响应，请使用支持 JavaScript 的浏览器打开。</div><div class="stats" id="stats"><div class="stat"><div class="stat-label">今日待办</div><div class="stat-icon">▤</div><div class="stat-value">2 <span>项任务</span></div><small>今日截至</small></div><div class="stat"><div class="stat-label">进行中</div><div class="stat-icon">⌁</div><div class="stat-value">4 <span>项任务</span></div><small>当前任务</small></div><div class="stat"><div class="stat-label">已完成</div><div class="stat-icon">✓</div><div class="stat-value">2 <span>项任务</span></div><small>累计完成</small></div><div class="stat"><div class="stat-label">逾期任务</div><div class="stat-icon">ⓘ</div><div class="stat-value">1 <span>项任务</span></div><small>需要关注</small></div></div><div id="content"><h2 class="section-title">任务看板</h2><div class="toolbar"><div class="tabs"><button class="active" data-filter="全部任务">全部任务</button><button class="" data-filter="待办">待办</button><button class="" data-filter="进行中">进行中</button><button class="" data-filter="已完成">已完成</button></div><div class="tool-right"><button aria-pressed="false" class="sort-button" data-action="sort" title="按截止日期排序"><span aria-hidden="true" class="sort-glyph"><i></i><i></i><i></i></span>排序</button><button data-action="reset">⟳ 重置筛选</button></div></div><section class="board"><div class="groups"><div class="group"><button class="group-title" data-collapse="需求评审"><span class="dot" style="color:#7ce3a7">◉</span>需求评审 <small>3</small><span class="chev">⌄</span></button><button class="task active" data-task="MX-001"><span class="task-name">需求评审会<small>MX-001　进行中</small></span><span class="tag">高</span></button><button class="task" data-task="MX-002"><span class="task-name">用户调研分析<small>MX-002　待办</small></span><span class="tag mid">中</span></button><button class="task" data-task="MX-003"><span class="task-name">竞品功能梳理<small>MX-003　待办</small></span><span class="tag mid">中</span></button></div><div class="group"><button class="group-title" data-collapse="产品设计"><span class="dot" style="color:#93b6eb">◉</span>产品设计 <small>3</small><span class="chev">⌄</span></button><button class="task" data-task="MX-004"><span class="task-name">交互流程设计<small>MX-004　进行中</small></span><span class="tag">高</span></button><button class="task" data-task="MX-005"><span class="task-name">原型评审<small>MX-005　进行中</small></span><span class="tag mid">中</span></button><button class="task" data-task="MX-006"><span class="task-name">设计规范<small>MX-006　已完成</small></span><span class="tag mid">中</span></button></div><div class="group"><button class="group-title" data-collapse="开发实现"><span class="dot" style="color:#bda2e4">◉</span>开发实现 <small>2</small><span class="chev">⌄</span></button><button class="task" data-task="MX-007"><span class="task-name">核心功能开发<small>MX-007　进行中</small></span><span class="tag">高</span></button><button class="task" data-task="MX-008"><span class="task-name">接口联调<small>MX-008　待办</small></span><span class="tag mid">中</span></button></div><div class="group"><button class="group-title" data-collapse="项目归档"><span class="dot" style="color:#7ce3a7">◉</span>项目归档 <small>1</small><span class="chev">⌄</span></button><button class="task" data-task="MX-009"><span class="task-name">项目资料整理<small>MX-009　已完成</small></span><span class="tag">低</span></button></div><div class="group"><button class="group-title" data-collapse="测试验证"><span class="dot" style="color:#93b6eb">◉</span>测试验证 <small>1</small><span class="chev">⌄</span></button><button class="task" data-task="MX-010"><span class="task-name">测试验证<small>MX-010　待办</small></span><span class="tag">高</span></button></div><div class="group"><button class="group-title" data-collapse="交付管理"><span class="dot" style="color:#bda2e4">◉</span>交付管理 <small>1</small><span class="chev">⌄</span></button><button class="task" data-task="MX-011"><span class="task-name">交付计划<small>MX-011　待办</small></span><span class="tag mid">中</span></button></div></div><div aria-label="可滑动的玻璃文件夹" class="deck" style="--deck-scale: 0.7085714285714285;"><div class="glass-stage"><button aria-label="项目文档，11 项任务，完成度 18%" aria-pressed="false" class="glass-card" data-card="0" style="--projection:matrix3d(0.615384615,-0.298076923,0,0,0.04494382,0.831460674,0,0,0,0,1,0,75,35,0,1);z-index:1" title="项目文档 · 11 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"><span aria-hidden="true" class="folder-paper" style="--sheet:0;"><span class="paper-corner"></span><span class="paper-heading">竞品功能梳理</span><span class="paper-id">MX-003</span><span class="paper-rule"></span><span class="paper-copy">需求评审</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">待办</span></span><span aria-hidden="true" class="folder-paper" style="--sheet:1;"><span class="paper-corner"></span><span class="paper-heading">用户调研分析</span><span class="paper-id">MX-002</span><span class="paper-rule"></span><span class="paper-copy">需求评审</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">待办</span></span><span aria-hidden="true" class="folder-paper" style="--sheet:2;"><span class="paper-corner"></span><span class="paper-heading">需求评审会</span><span class="paper-id">MX-001</span><span class="paper-rule"></span><span class="paper-copy">与业务团队对齐需求范围，明确核心目标及交付标准，输出需求评审纪要。</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">进行中</span></span></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>11 项</span><span class="glass-name">项目文档</span></span><span class="front-content"><span class="front-name">项目文档</span><span class="front-count">11 项任务</span><span class="front-percent">18<span>%</span></span><span class="front-completion">2 项已完成</span></span></span></button><button aria-label="需求评审，3 项任务，完成度 0%" aria-pressed="true" class="glass-card selected is-front" data-card="1" style="--projection:matrix3d(1.201421744,-0.201923077,0,0.000311149,0.083151407,0.653206503,0,-0.000069891,0,0,1,0,1,21,0,1);z-index:30" title="需求评审 · 3 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"><span aria-hidden="true" class="folder-paper" style="--sheet:0;"><span class="paper-corner"></span><span class="paper-heading">竞品功能梳理</span><span class="paper-id">MX-003</span><span class="paper-rule"></span><span class="paper-copy">需求评审</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">待办</span></span><span aria-hidden="true" class="folder-paper" style="--sheet:1;"><span class="paper-corner"></span><span class="paper-heading">用户调研分析</span><span class="paper-id">MX-002</span><span class="paper-rule"></span><span class="paper-copy">需求评审</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">待办</span></span><span aria-hidden="true" class="folder-paper" style="--sheet:2;"><span class="paper-corner"></span><span class="paper-heading">需求评审会</span><span class="paper-id">MX-001</span><span class="paper-rule"></span><span class="paper-copy">与业务团队对齐需求范围，明确核心目标及交付标准，输出需求评审纪要。</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">进行中</span></span></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>3 项</span><span class="glass-name">需求评审</span></span><span class="front-content"><span class="front-name">需求评审</span><span class="front-count">3 项任务</span><span class="front-percent">0<span>%</span></span><span class="front-completion">0 项已完成</span></span></span></button><button aria-label="产品设计，3 项任务，完成度 33%" aria-pressed="false" class="glass-card" data-card="2" style="--projection:matrix3d(0.615384615,-0.298076923,0,0,0.04494382,0.831460674,0,0,0,0,1,0,116.9,35.95,0,1);z-index:2" title="产品设计 · 3 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"><span aria-hidden="true" class="folder-paper" style="--sheet:0;"><span class="paper-corner"></span><span class="paper-heading">设计规范</span><span class="paper-id">MX-006</span><span class="paper-rule"></span><span class="paper-copy">产品设计</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">已完成</span></span><span aria-hidden="true" class="folder-paper" style="--sheet:1;"><span class="paper-corner"></span><span class="paper-heading">原型评审</span><span class="paper-id">MX-005</span><span class="paper-rule"></span><span class="paper-copy">产品设计</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">进行中</span></span><span aria-hidden="true" class="folder-paper" style="--sheet:2;"><span class="paper-corner"></span><span class="paper-heading">交互流程设计</span><span class="paper-id">MX-004</span><span class="paper-rule"></span><span class="paper-copy">产品设计</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">进行中</span></span></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>3 项</span><span class="glass-name">产品设计</span></span><span class="front-content"><span class="front-name">产品设计</span><span class="front-count">3 项任务</span><span class="front-percent">33<span>%</span></span><span class="front-completion">1 项已完成</span></span></span></button><button aria-label="开发实现，2 项任务，完成度 0%" aria-pressed="false" class="glass-card" data-card="3" style="--projection:matrix3d(0.615384615,-0.298076923,0,0,0.04494382,0.831460674,0,0,0,0,1,0,158.8,36.9,0,1);z-index:3" title="开发实现 · 2 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"><span aria-hidden="true" class="folder-paper" style="--sheet:0;"><span class="paper-corner"></span><span class="paper-heading">接口联调</span><span class="paper-id">MX-008</span><span class="paper-rule"></span><span class="paper-copy">开发实现</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">待办</span></span><span aria-hidden="true" class="folder-paper" style="--sheet:1;"><span class="paper-corner"></span><span class="paper-heading">核心功能开发</span><span class="paper-id">MX-007</span><span class="paper-rule"></span><span class="paper-copy">开发实现</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">进行中</span></span></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>2 项</span><span class="glass-name">开发实现</span></span><span class="front-content"><span class="front-name">开发实现</span><span class="front-count">2 项任务</span><span class="front-percent">0<span>%</span></span><span class="front-completion">0 项已完成</span></span></span></button><button aria-label="项目归档，1 项任务，完成度 100%" aria-pressed="false" class="glass-card" data-card="4" style="--projection:matrix3d(0.615384615,-0.298076923,0,0,0.04494382,0.831460674,0,0,0,0,1,0,200.7,37.85,0,1);z-index:4" title="项目归档 · 1 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"><span aria-hidden="true" class="folder-paper" style="--sheet:0;"><span class="paper-corner"></span><span class="paper-heading">项目资料整理</span><span class="paper-id">MX-009</span><span class="paper-rule"></span><span class="paper-copy">项目归档</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">已完成</span></span></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>1 项</span><span class="glass-name">项目归档</span></span><span class="front-content"><span class="front-name">项目归档</span><span class="front-count">1 项任务</span><span class="front-percent">100<span>%</span></span><span class="front-completion">1 项已完成</span></span></span></button><button aria-label="测试验证，1 项任务，完成度 0%" aria-pressed="false" class="glass-card" data-card="5" style="--projection:matrix3d(0.615384615,-0.298076923,0,0,0.04494382,0.831460674,0,0,0,0,1,0,242.6,38.8,0,1);z-index:5" title="测试验证 · 1 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"><span aria-hidden="true" class="folder-paper" style="--sheet:0;"><span class="paper-corner"></span><span class="paper-heading">测试验证</span><span class="paper-id">MX-010</span><span class="paper-rule"></span><span class="paper-copy">测试验证</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">待办</span></span></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>1 项</span><span class="glass-name">测试验证</span></span><span class="front-content"><span class="front-name">测试验证</span><span class="front-count">1 项任务</span><span class="front-percent">0<span>%</span></span><span class="front-completion">0 项已完成</span></span></span></button><button aria-label="交付管理，1 项任务，完成度 0%" aria-pressed="false" class="glass-card" data-card="6" style="--projection:matrix3d(0.615384615,-0.298076923,0,0,0.04494382,0.831460674,0,0,0,0,1,0,284.5,39.75,0,1);z-index:6" title="交付管理 · 1 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"><span aria-hidden="true" class="folder-paper" style="--sheet:0;"><span class="paper-corner"></span><span class="paper-heading">交付计划</span><span class="paper-id">MX-011</span><span class="paper-rule"></span><span class="paper-copy">交付管理</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">待办</span></span></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>1 项</span><span class="glass-name">交付管理</span></span><span class="front-content"><span class="front-name">交付管理</span><span class="front-count">1 项任务</span><span class="front-percent">0<span>%</span></span><span class="front-completion">0 项已完成</span></span></span></button><button aria-label="知识库，0 项任务，完成度 0%" aria-pressed="false" class="glass-card" data-card="7" style="--projection:matrix3d(0.615384615,-0.298076923,0,0,0.04494382,0.831460674,0,0,0,0,1,0,326.4,40.7,0,1);z-index:7" title="知识库 · 0 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>0 项</span><span class="glass-name">知识库</span></span><span class="front-content"><span class="front-name">知识库</span><span class="front-count">0 项任务</span><span class="front-percent">0<span>%</span></span><span class="front-completion">0 项已完成</span></span></span></button><button aria-label="技术文档，2 项任务，完成度 0%" aria-pressed="false" class="glass-card" data-card="8" style="--projection:matrix3d(0.615384615,-0.298076923,0,0,0.04494382,0.831460674,0,0,0,0,1,0,368.3,41.65,0,1);z-index:8" title="技术文档 · 2 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"><span aria-hidden="true" class="folder-paper" style="--sheet:0;"><span class="paper-corner"></span><span class="paper-heading">接口联调</span><span class="paper-id">MX-008</span><span class="paper-rule"></span><span class="paper-copy">开发实现</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">待办</span></span><span aria-hidden="true" class="folder-paper" style="--sheet:1;"><span class="paper-corner"></span><span class="paper-heading">核心功能开发</span><span class="paper-id">MX-007</span><span class="paper-rule"></span><span class="paper-copy">开发实现</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">进行中</span></span></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>2 项</span><span class="glass-name">技术文档</span></span><span class="front-content"><span class="front-name">技术文档</span><span class="front-count">2 项任务</span><span class="front-percent">0<span>%</span></span><span class="front-completion">0 项已完成</span></span></span></button><button aria-label="归档记录，1 项任务，完成度 100%" aria-pressed="false" class="glass-card" data-card="9" style="--projection:matrix3d(0.615384615,-0.298076923,0,0,0.04494382,0.831460674,0,0,0,0,1,0,410.2,42.6,0,1);z-index:9" title="归档记录 · 1 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"><span aria-hidden="true" class="folder-paper" style="--sheet:0;"><span class="paper-corner"></span><span class="paper-heading">项目资料整理</span><span class="paper-id">MX-009</span><span class="paper-rule"></span><span class="paper-copy">项目归档</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">已完成</span></span></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>1 项</span><span class="glass-name">归档记录</span></span><span class="front-content"><span class="front-name">归档记录</span><span class="front-count">1 项任务</span><span class="front-percent">100<span>%</span></span><span class="front-completion">1 项已完成</span></span></span></button><button aria-label="项目总结，0 项任务，完成度 0%" aria-pressed="false" class="glass-card" data-card="10" style="--projection:matrix3d(0.615384615,-0.298076923,0,0,0.04494382,0.831460674,0,0,0,0,1,0,452.1,43.55,0,1);z-index:10" title="项目总结 · 0 项任务" type="button"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers"></span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels"><span class="queue-content"><span class="folder-meta"><i aria-hidden="true" class="file-symbol"></i>0 项</span><span class="glass-name">项目总结</span></span><span class="front-content"><span class="front-name">项目总结</span><span class="front-count">0 项任务</span><span class="front-percent">0<span>%</span></span><span class="front-completion">0 项已完成</span></span></span></button></div><div class="deck-selection"><button aria-label="上一张文件夹" data-card-step="-1" type="button">‹</button><span aria-live="polite" class="deck-current">需求评审</span><button aria-label="下一张文件夹" data-card-step="1" type="button">›</button></div></div></section><section class="timeline"><div class="timeline-top"><h2>Ⅰ　项目时间轴</h2><small>2026年12月</small><button data-page="日程管理">查看日程</button></div><div class="axis"><span></span><div class="days"><span style="">14</span><span style="color:#81e0a5;font-weight:bold">15</span><span style="">16</span><span style="">17</span><span style="">18</span><span style="">19</span><span style="">20</span><span style="">21</span><span style="">22</span><span style="">23</span><span style="">24</span><span style="">25</span><span style="">26</span><span style="">27</span></div></div><div class="lane"><span class="lane-label">需求评审</span><div class="track"><button class="bar" data-group="需求评审" style="left:0%;width:14.285714285714285%" title="需求评审 · 2026-12-14 至 2026-12-15">需求评审　12-14 - 12-15</button></div></div><div class="lane"><span class="lane-label">产品设计</span><div class="track"><button class="bar" data-group="产品设计" style="left:0%;width:42.857142857142854%" title="产品设计 · 2026-12-16 至 2026-12-19">产品设计　12-16 - 12-19</button></div></div><div class="lane"><span class="lane-label">开发实现</span><div class="track"><button class="bar green" data-group="开发实现" style="left:50%;width:28.57142857142857%" title="开发实现 · 2026-12-23 至 2026-12-24">开发实现　12-23 - 12-24</button></div></div><div class="lane"><span class="lane-label">项目归档</span><div class="track"><button class="bar" data-group="项目归档" style="left:0%;width:7.142857142857142%" title="项目归档 · 2026-12-13 至 2026-12-13">项目归档　12-13 - 12-13</button></div></div><div class="lane"><span class="lane-label">测试验证</span><div class="track"><button class="bar" data-group="测试验证" style="left:71.42857142857143%;width:21.428571428571427%" title="测试验证 · 2026-12-26 至 2026-12-26">测试验证　12-26 - 12-26</button></div></div><p class="muted" style="margin:8px 0 0;font-size:10px">根据任务截止日展示未来两周排期</p></section></div></main>
+<aside class="detail" id="detail"><h3 class="detail-title">✧　智能详情</h3><small class="muted">MX-001</small><h2>需求评审会</h2><span class="tag" style="align-self:flex-start">高优先级</span><p class="description">与业务团队对齐需求范围，明确核心目标及交付标准，输出需求评审纪要。</p><dl><dt>负责人</dt><dd class="">Max Dee</dd><dt>所属项目</dt><dd class="">需求评审</dd><dt>截止时间</dt><dd class="">2026-12-15</dd><dt>当前状态</dt><dd class="green-text">进行中</dd><dt>优先级</dt><dd class="">高</dd></dl><div class="suggestion"><strong>任务助手建议</strong><p>· 确认任务目标与交付标准。<br/>· 按截止日期推进任务。</p><small class="muted">基于任务状态的本地提示</small></div><div class="detail-actions"><button data-action="edit">✎ 编辑任务</button><button class="green-button" data-action="done">✓ 完成任务</button><button data-action="delete">删除</button></div></aside></div>
+<dialog id="dialog"><form id="taskForm"><div class="dialog-head"><h2 id="dialogTitle">新增任务</h2><button aria-label="关闭" class="iconbtn" id="cancel" type="button">×</button></div><label>任务名称<input name="title" placeholder="输入任务名称" required=""/></label><label>项目阶段<select id="groupSelect" name="group"></select></label><div class="form-row"><label>优先级<select name="priority"><option>中</option><option>高</option><option>低</option></select></label><label>状态<select name="status"><option>待办</option><option>进行中</option><option>已完成</option></select></label></div><label>截止日期<input name="due" required="" type="date"/></label><label>任务说明<textarea name="description" placeholder="输入任务目标或交付要求" rows="3"></textarea></label><div class="form-actions"><button id="cancel2" type="button">取消</button><button class="green-button" type="submit">保存任务</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const groupNames=['课程','卖货后台','网站','故事号','游戏','公司事务','客户项目','其他'];
+const menus=['任务管理','项目总览','文件归档','日程管理','团队协作','智能分析','知识库','设置中心'],icons=['◈','▤','▱','▦','♧','◉','▥','⚙'];
+const now=new Date(),toDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),today=toDate(now),relative=n=>{let d=new Date();d.setDate(d.getDate()+n);return toDate(d)};
+const seed=[['需求评审会',0,'进行中','高',0],['用户调研分析',0,'待办','中',0],['竞品功能梳理',0,'待办','中',-1],['交互流程设计',1,'进行中','高',3],['原型评审',1,'进行中','中',4],['设计规范',1,'已完成','中',1],['核心功能开发',2,'进行中','高',8],['接口联调',2,'待办','中',9],['项目资料整理',3,'已完成','低',-2],['测试验证',4,'待办','高',11],['交付计划',5,'待办','中',13]].map((a,i)=>({id:'MX-'+String(i+1).padStart(3,'0'),title:a[0],group:groupNames[a[1]],status:a[2],priority:a[3],due:relative(a[4]),description:i===0?'与业务团队对齐需求范围，明确核心目标及交付标准，输出需求评审纪要。':''}));
+let tasks;try{tasks=JSON.parse(localStorage.getItem('maxai-one-v2-tasks'))||seed}catch{tasks=seed}
+let page='任务管理',selected=tasks[0]?.id,filter='全部任务',query='',activeCard=4,editing=null,sortDue=false,collapsed=new Set;
+let workspace='产品研发中心';try{workspace=localStorage.getItem('maxai-one-workspace')||workspace}catch{}
+const docs=[{name:'全部任务',group:null},{name:'课程',group:'课程'},{name:'卖货后台',group:'卖货后台'},{name:'网站',group:'网站'},{name:'故事号',group:'故事号'},{name:'游戏',group:'游戏'},{name:'公司事务',group:'公司事务'},{name:'客户项目',group:'客户项目'},{name:'其他',group:'其他'}];
+// Cards keep their identity; only their position in the scene changes.
+activeCard=Math.max(0,docs.findIndex(d=>d.group===tasks.find(t=>t.id===selected)?.group));
+const frontQuad=[[1,21],[122,0],[138,114],[16,139]];
+// Every folder in the row has exactly the same projected dimensions.
+const queueQuads=docs.slice(1).map((_,i)=>{
+ const x=75+41.9*i,y=0.95*i;
+ return [[x,35+y],[x+64,4+y],[x+72,152+y],[x+8,183+y]];
+});
+function cardLayout(front){
+ let slot=0;
+ return docs.map((_,i)=>i===front?{quad:frontQuad,z:30}:{quad:queueQuads[slot],z:++slot});
+}
+function cardTasks(index){
+ const group=docs[index].group;
+ return tasks.filter(t=>!group||t.group===group);
+}
+function cardMetrics(index){
+ const records=cardTasks(index),total=records.length,done=records.filter(t=>t.status==='已完成').length;
+ return {total,done,percent:total?Math.round(done/total*100):0};
+}
+const sceneMotion=new WeakMap();
+let swipeGesture=null,suppressCardClickUntil=0;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function renderCardProjection(el,quad,z){
+ el.style.setProperty('--projection',projection(quad,104,178));
+ el.style.zIndex=z;
+}
+function registerScene(deck){
+ const stage=deck.querySelector('.glass-stage');
+ const layout=cardLayout(activeCard);
+ sceneMotion.set(stage,{current:layout.map(x=>x.quad),frame:0});
+ stage.addEventListener('pointerdown',ev=>{
+   if(ev.pointerType==='mouse'&&ev.button!==0)return;
+   swipeGesture={stage,id:ev.pointerId,x:ev.clientX,y:ev.clientY};
+ });
+ stage.addEventListener('pointerup',ev=>{
+   if(!swipeGesture||swipeGesture.id!==ev.pointerId||swipeGesture.stage!==stage)return;
+   const dx=ev.clientX-swipeGesture.x,dy=ev.clientY-swipeGesture.y;
+   swipeGesture=null;
+   if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2){
+     suppressCardClickUntil=performance.now()+350;
+     stepCard(dx<0?1:-1);
+   }
+ });
+ stage.addEventListener('pointercancel',()=>{swipeGesture=null});
+ stage.addEventListener('keydown',ev=>{
+   if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){
+     ev.preventDefault();stepCard(ev.key==='ArrowLeft'?-1:1);
+     stage.querySelector('[data-card="'+activeCard+'"]')?.focus({preventScroll:true});
+   }
+ });
+}
+function animateDeck(next,previous){
+ const layout=cardLayout(next);
+ for(const stage of $$('.glass-stage')){
+   const motion=sceneMotion.get(stage);
+   if(!motion)continue;
+   if(motion.frame)cancelAnimationFrame(motion.frame);
+   const cards=[...stage.querySelectorAll('.glass-card')];
+   const from=motion.current.map(q=>q.map(p=>[...p]));
+   const duration=reducedMotion.matches?0:680;
+   const began=performance.now();
+   cards.forEach((el,i)=>{
+     el.classList.toggle('is-front',i===next);
+     el.classList.toggle('selected',i===next);
+     el.setAttribute('aria-pressed',String(i===next));
+   });
+   const label=stage.closest('.deck').querySelector('.deck-current');
+   if(label)label.textContent=docs[next].name;
+   const frame=time=>{
+     if(!stage.isConnected)return;
+     const t=duration?Math.max(0,Math.min(1,(time-began)/duration)):1;
+     const ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+     const arc=Math.sin(Math.PI*t);
+     motion.current=layout.map((target,i)=>{
+       const lift=i===next?-23*arc:i===previous?-7*arc:0;
+       return target.quad.map((p,j)=>[
+         from[i][j][0]+(p[0]-from[i][j][0])*ease,
+         from[i][j][1]+(p[1]-from[i][j][1])*ease+lift
+       ]);
+     });
+     cards.forEach((el,i)=>renderCardProjection(el,motion.current[i],i===next?32:(i===previous&&t<.42?31:layout[i].z)));
+     if(t<1){motion.frame=requestAnimationFrame(frame)}else{
+       motion.frame=0;
+       motion.current=layout.map(x=>x.quad);
+       cards.forEach((el,i)=>renderCardProjection(el,layout[i].quad,layout[i].z));
+     }
+   };
+   motion.frame=requestAnimationFrame(frame);
+ }
+}
+function updateTaskSelection(){
+ $$('.task[data-task]').forEach(el=>el.classList.toggle('active',el.dataset.task===selected));
+ details();
+}
+function updateCardRecords(){
+ const records=$('#cardRecords');
+ if(records)records.innerHTML=recordsMarkup();
+}
+function selectCard(index,chooseTask=true){
+ if(index<0||index>=docs.length)return;
+ const previous=activeCard;
+ activeCard=index;
+ if(chooseTask){
+   const matches=cardTasks(index);
+   if(!matches.some(t=>t.id===selected))selected=matches[0]?.id;
+ }
+ updateCardRecords();
+ updateTaskSelection();
+ if(previous!==index)animateDeck(index,previous);
+}
+function stepCard(direction){selectCard((activeCard+direction+docs.length)%docs.length)}
+function selectTask(id){
+ const t=tasks.find(x=>x.id===id);
+ if(!t)return;
+ selected=id;
+ const next=docs[activeCard].group===t.group?activeCard:docs.findIndex(d=>d.group===t.group);
+ if(next>=0)selectCard(next,false);else updateTaskSelection();
+}
+function alignCardToSelected(){
+ const t=tasks.find(x=>x.id===selected);
+ if(t&&docs[activeCard].group!==t.group){
+   const i=docs.findIndex(d=>d.group===t.group);
+   if(i>=0)activeCard=i;
+ }
+}
+/* Project the rectangular DOM face to a known four-corner perspective plane. */
+function projection(q,w,h){
+ const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q;
+ const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,det=dx1*dy2-dx2*dy1;
+ const g=(dx3*dy2-dx2*dy3)/det,k=(dx1*dy3-dx3*dy1)/det;
+ const a=x1-x0+g*x1,b=x3-x0+k*x3,c=y1-y0+g*y1,d=y3-y0+k*y3;
+ return 'matrix3d('+[a/w,c/w,0,g/w,b/h,d/h,0,k/h,0,0,1,0,x0,y0,0,1].map(v=>Number(v.toFixed(9))).join(',')+')';
+}
+let deckObserver;
+function syncDeckSize(){
+ if(deckObserver)deckObserver.disconnect();
+ const resize=el=>el.style.setProperty('--deck-scale',el.clientWidth/525);
+ deckObserver=new ResizeObserver(entries=>entries.forEach(x=>resize(x.target)));
+ $$('.deck').forEach(el=>{resize(el);deckObserver.observe(el);registerScene(el)});
+}
+const save=()=>{try{localStorage.setItem('maxai-one-v2-tasks',JSON.stringify(tasks))}catch{notify('浏览器无法保存，当前修改仅在本次页面有效')}window.__syncPush&&window.__syncPush()};
+function notify(msg){document.querySelector('.notice')?.remove();let n=document.createElement('div');n.className='notice';n.textContent=msg;document.body.append(n);setTimeout(()=>n.remove(),2600)}
+function filtered(){let list=tasks.filter(t=>(filter==='全部任务'||t.status===filter)&&[t.id,t.title,t.group,t.description].join(' ').toLowerCase().includes(query.toLowerCase()));return sortDue?list.sort((a,b)=>a.due.localeCompare(b.due)):list}
+function renderNav(){$('#nav').innerHTML=menus.map((n,i)=>'<button data-page="'+n+'" class="'+(n===page?'active':'')+'"><span class="nav-icon">'+icons[i]+'</span>'+n+(n===page?'<span style="margin-left:auto">›</span>':'')+'</button>').join('');$('.spacebtn').innerHTML='◇ '+e(workspace)+' <span>⌄</span>'}
+function stats(){const values=[tasks.filter(t=>t.due===today&&t.status!=='已完成').length,tasks.filter(t=>t.status==='进行中').length,tasks.filter(t=>t.status==='已完成').length,tasks.filter(t=>t.due<today&&t.status!=='已完成').length];$('#stats').innerHTML=['今日待办','进行中','已完成','逾期任务'].map((name,i)=>'<div class="stat"><div class="stat-label">'+name+'</div><div class="stat-icon">'+['▤','⌁','✓','ⓘ'][i]+'</div><div class="stat-value">'+values[i]+' <span>项任务</span></div><small>'+['今日截至','当前任务','累计完成','需要关注'][i]+'</small></div>').join('')}
+function taskRow(t){return '<button class="task '+(selected===t.id?'active':'')+'" data-task="'+e(t.id)+'"><span class="task-name">'+e(t.title)+'<small>'+e(t.id)+'　'+e(t.status)+'</small></span><span class="tag '+(t.priority==='中'?'mid':'')+'">'+e(t.priority)+'</span></button>'}
+/* Each sheet is a separate element inside its own glass folder, not a pattern painted on the cover. */
+function folderSheets(index){
+ const records=cardTasks(index).slice(0,3);
+ return records.slice().reverse().map((t,i)=>{
+   const description=t.description||t.group;
+   return '<span class="folder-paper" style="--sheet:'+i+';" aria-hidden="true"><span class="paper-corner"></span><span class="paper-heading">'+e(t.title)+'</span><span class="paper-id">'+e(t.id)+'</span><span class="paper-rule"></span><span class="paper-copy">'+e(description)+'</span><span class="paper-lines"><i></i><i></i><i></i></span><span class="paper-status">'+e(t.status)+'</span></span>';
+ }).join('');
+}
+function deck(){
+ const layout=cardLayout(activeCard);
+ const cards=docs.map((d,i)=>{
+   const active=activeCard===i,{total,done,percent}=cardMetrics(i);
+   const style='--projection:'+projection(layout[i].quad,104,178)+';z-index:'+layout[i].z;
+   const queue='<span class="queue-content"><span class="folder-meta"><i class="file-symbol" aria-hidden="true"></i>'+total+' 项</span><span class="glass-name">'+e(d.name)+'</span></span>';
+   const front='<span class="front-content"><span class="front-name">'+e(d.name)+'</span><span class="front-count">'+total+' 项任务</span><span class="front-percent">'+percent+'<span>%</span></span><span class="front-completion">'+done+' 项已完成</span></span>';
+   return '<button type="button" class="glass-card '+(active?'selected is-front':'')+'" style="'+style+'" data-card="'+i+'" aria-label="'+e(d.name)+'，'+total+' 项任务，完成度 '+percent+'%" aria-pressed="'+active+'" title="'+e(d.name)+' · '+total+' 项任务"><span class="folder-tab"></span><span class="folder-back"></span><span class="folder-papers">'+folderSheets(i)+'</span><span class="folder-front"><span class="folder-reflection"></span></span><span class="folder-labels">'+queue+front+'</span></button>';
+ }).join('');
+ return '<div class="deck" aria-label="可滑动的玻璃文件夹"><div class="glass-stage">'+cards+'</div><div class="deck-selection"><button type="button" data-card-step="-1" aria-label="上一张文件夹">‹</button><span class="deck-current" aria-live="polite">'+e(docs[activeCard].name)+'</span><button type="button" data-card-step="1" aria-label="下一张文件夹">›</button></div></div>';
+}
+function recordsMarkup(){return '<h2>'+e(docs[activeCard].name)+'</h2>'+(cardTasks(activeCard).map(taskRow).join('')||'<p class="muted">暂无相关任务。</p>')}
+function timeline(){let start=new Date();start.setDate(start.getDate()-1);let days=Array.from({length:14},(_,i)=>{let d=new Date(start);d.setDate(d.getDate()+i);return d});let lanes=groupNames.slice(0,5).filter(g=>tasks.some(t=>t.group===g));let startstr=toDate(start),endstr=toDate(days[13]);return '<section class="timeline"><div class="timeline-top"><h2>Ⅰ　项目时间轴</h2><small>'+now.getFullYear()+'年'+(now.getMonth()+1)+'月</small><button data-page="日程管理">查看日程</button></div><div class="axis"><span></span><div class="days">'+days.map(d=>'<span style="'+(toDate(d)===today?'color:#81e0a5;font-weight:bold':'')+'">'+d.getDate()+'</span>').join('')+'</div></div>'+lanes.map(g=>{let set=tasks.filter(t=>t.group===g);let first=set.map(t=>t.due).sort()[0],last=set.map(t=>t.due).sort().at(-1),index=d=>Math.round((new Date(d+'T00:00:00')-new Date(startstr+'T00:00:00'))/86400000);let from=Math.max(0,Math.min(13,index(first)-2)),to=Math.max(from+1,Math.min(14,index(last)+1));return '<div class="lane"><span class="lane-label">'+g+'</span><div class="track"><button class="bar '+(g==='开发实现'?'green':'')+'" data-group="'+g+'" title="'+e(g+' · '+first+' 至 '+last)+'" style="left:'+(from/14*100)+'%;width:'+((to-from)/14*100)+'%">'+e(g)+'　'+first.slice(5)+' - '+last.slice(5)+'</button></div></div>'}).join('')+'<p class="muted" style="margin:8px 0 0;font-size:10px">根据任务截止日展示未来两周排期</p></section>'}
+function dashboard(){let list=filtered();return '<h2 class="section-title">任务看板</h2><div class="toolbar"><div class="tabs">'+['全部任务','待办','进行中','已完成'].map(f=>'<button data-filter="'+f+'" class="'+(filter===f?'active':'')+'">'+f+'</button>').join('')+'</div><div class="tool-right"><button class="sort-button '+(sortDue?'sort-active':'')+'" data-action="sort" aria-pressed="'+sortDue+'" title="'+(sortDue?'当前按截止日期排序，再次点击恢复默认顺序':'按截止日期排序')+'"><span class="sort-glyph" aria-hidden="true"><i></i><i></i><i></i></span>排序</button><button data-action="reset">⟳ 重置筛选</button></div></div><section class="board"><div class="groups">'+groupNames.filter(g=>list.some(t=>t.group===g)||tasks.some(t=>t.group===g)).map((g,i)=>'<div class="group"><button class="group-title" data-collapse="'+g+'"><span class="dot" style="color:'+['#7ce3a7','#93b6eb','#bda2e4'][i%3]+'">◉</span>'+g+' <small>'+list.filter(t=>t.group===g).length+'</small><span class="chev">'+(collapsed.has(g)?'›':'⌄')+'</span></button>'+(collapsed.has(g)?'':list.filter(t=>t.group===g).map(taskRow).join(''))+'</div>').join('')+(!list.length?'<div class="empty">没有匹配任务</div>':'')+'</div>'+deck()+'</section>'+timeline()}
+function altPage(){if(page==='项目总览'||page==='智能分析'){return groupNames.map(g=>{let ts=tasks.filter(t=>t.group===g),done=ts.filter(t=>t.status==='已完成').length,p=ts.length?Math.round(done/ts.length*100):0;return '<div class="view-panel"><div class="row"><h2>'+g+'</h2><span>'+done+'/'+ts.length+' · '+p+'%</span></div><div class="progress"><div style="width:'+p+'%"></div></div>'+ts.map(taskRow).join('')+'</div>'}).join('')}
+if(page==='文件归档'||page==='知识库'){let groups=page==='知识库'?['知识库','技术文档','开发实现']:groupNames;return '<div class="view-panel"><h2>项目文档</h2>'+deck()+'</div><div class="view-panel" id="cardRecords">'+recordsMarkup()+'</div>'}
+if(page==='日程管理'){return timeline()+'<div class="view-panel"><h2>按截止时间</h2>'+[...tasks].sort((a,b)=>a.due.localeCompare(b.due)).map(t=>'<div class="row">'+taskRow(t)+'<span class="muted">'+e(t.due)+'</span></div>').join('')+'</div>'}
+if(page==='团队协作')return '<div class="view-panel"><h2>工作区成员</h2><div class="row"><span>Max Dee　·　管理员</span><span class="green-text">当前用户</span></div><p class="muted">已登录，任务保存在云端，手机和电脑自动同步。</p></div>';
+return '<div class="view-panel"><h2>工作区设置</h2><label>工作区名称<input id="workspaceName" value="'+e(workspace)+'"></label><p><button data-action="saveWorkspace">保存设置</button></p><h2>数据管理</h2><p class="muted">任务保存在当前浏览器。导出备份用于迁移和长期保存。</p><button data-action="export">导出任务 JSON</button> <button data-action="import">导入备份</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>'}
+function details(){let t=tasks.find(t=>t.id===selected);$('#detail').innerHTML='<h3 class="detail-title">✧　智能详情</h3>'+(t?'<small class="muted">'+e(t.id)+'</small><h2>'+e(t.title)+'</h2><span class="tag" style="align-self:flex-start">'+e(t.priority)+'优先级</span><p class="description">'+e(t.description||'尚未填写任务说明。')+'</p><dl>'+[['负责人','Max Dee'],['所属项目',t.group],['截止时间',t.due],['当前状态',t.status],['优先级',t.priority]].map(([k,v])=>'<dt>'+k+'</dt><dd class="'+(k==='当前状态'?'green-text':'')+'">'+e(v)+'</dd>').join('')+'</dl><div class="suggestion"><strong>任务助手建议</strong><p>· '+(t.status==='已完成'?'确认交付结果并归档。':'确认任务目标与交付标准。')+'<br>· '+(t.due<today&&t.status!=='已完成'?'任务已逾期，请调整计划。':'按截止日期推进任务。')+'</p><small class="muted">基于任务状态的本地提示</small></div><div class="detail-actions"><button data-action="edit">✎ 编辑任务</button><button class="green-button" data-action="done" '+(t.status==='已完成'?'disabled':'')+'>✓ 完成任务</button><button data-action="delete">删除</button></div>':'<p class="muted">选择任务查看详情。</p>')}
+function render(){renderNav();$('#pageTitle').textContent=page;stats();$('#content').innerHTML=page==='任务管理'?dashboard():altPage();details();syncDeckSize()}
+function showModal(t){editing=t?.id||null;$('#dialogTitle').textContent=t?'编辑任务':'新增任务';$('#groupSelect').innerHTML=groupNames.map(g=>'<option>'+g+'</option>').join('');let form=$('#taskForm');for(let [k,v] of Object.entries(t||{title:'',group:'课程',status:'待办',priority:'中',due:today,description:''})){if(form.elements[k])form.elements[k].value=v}$('#dialog').showModal()}
+$('#add').onclick=()=>showModal();$('#cancel').onclick=$('#cancel2').onclick=()=>$('#dialog').close();
+$('#taskForm').onsubmit=ev=>{ev.preventDefault();const data=Object.fromEntries(new FormData(ev.currentTarget));if(!data.title.trim())return;if(editing){Object.assign(tasks.find(t=>t.id===editing),data);selected=editing}else{data.id='MX-'+Date.now().toString(36).toUpperCase();tasks.push(data);selected=data.id}save();$('#dialog').close();filter='全部任务';query='';$('#search').value='';page='任务管理';alignCardToSelected();render();notify('任务已保存')};
+$('#search').oninput=ev=>{query=ev.target.value;page='任务管理';render()};
+$('#workspaceBtn').onclick=()=>{page='设置中心';render()};
+document.addEventListener('click',ev=>{const btn=ev.target.closest('button');if(!btn)return;const d=btn.dataset;let t=tasks.find(t=>t.id===selected);
+if(d.page){page=d.page;render()}else if(d.task){selectTask(d.task)}else if(d.filter){filter=d.filter;render()}else if(d.collapse){collapsed.has(d.collapse)?collapsed.delete(d.collapse):collapsed.add(d.collapse);render()}else if(d.card!==undefined){if(performance.now()>=suppressCardClickUntil){const index=+d.card;if(index===activeCard&&page==='任务管理'){page='文件归档';render()}else selectCard(index)}}else if(d.cardStep!==undefined){stepCard(+d.cardStep)}else if(d.group){let task=tasks.find(t=>t.group===d.group);if(task){if(page==='任务管理')selectTask(task.id);else{selected=task.id;alignCardToSelected();page='任务管理';render()}}}
+switch(d.action){case'sort':sortDue=!sortDue;render();break;case'reset':filter='全部任务';query='';sortDue=false;$('#search').value='';render();break;case'edit':if(t)showModal(t);break;case'done':if(t){t.status='已完成';save();render();notify('任务已完成')}break;case'delete':if(t&&confirm('确定删除「'+t.title+'」？')){tasks=tasks.filter(x=>x.id!==t.id);selected=tasks[0]?.id;alignCardToSelected();save();render()}break;case'saveWorkspace':workspace=$('#workspaceName').value.trim()||'产品研发中心';try{localStorage.setItem('maxai-one-workspace',workspace);render();notify('工作区已保存')}catch{render();notify('工作区已更新；当前浏览器不支持本地保存')};break;case'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(tasks,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='MaxAI-One-tasks.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}case'import':$('#importFile').click();break;}});
+document.addEventListener('change',async ev=>{if(ev.target.id!=='importFile')return;try{let arr=JSON.parse(await ev.target.files[0].text());if(!Array.isArray(arr)||arr.some(t=>!t||typeof t.title!=='string'||typeof t.id!=='string'||!groupNames.includes(t.group)||!['待办','进行中','已完成'].includes(t.status)||!/^\d{4}-\d{2}-\d{2}$/.test(t.due)||!['高','中','低'].includes(t.priority)))throw Error();if(confirm('导入将替换当前任务。继续？')){tasks=arr;selected=tasks[0]?.id;alignCardToSelected();save();render();notify('导入成功')}}catch{notify('无法读取备份，请选择有效的任务 JSON')}});
+render();
+ document.getElementById("previewNotice").hidden=true;
+
+</script>
+<style>
+#syncGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at 40% 0%,#151817,#020303 55%);padding:20px;box-sizing:border-box;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#e7e9e8}
+#syncGate[hidden]{display:none}
+.syncCard{width:100%;max-width:380px;border:1px solid #343a37;border-radius:20px;
+ background:linear-gradient(140deg,#171b19 0%,#080a09 25%,#101412 100%);
+ box-shadow:inset 0 1px 1px #ffffff13,0 24px 60px rgba(0,0,0,.6);
+ padding:30px 26px 24px;box-sizing:border-box}
+.syncBrand{font-size:20px;font-weight:650;letter-spacing:-.55px;color:#e7e9e8}
+.syncBrand .one{color:#959f99}.syncBrand .dot{color:#80dda7}
+.syncBrand span.sub{display:block;font-size:13px;font-weight:400;color:#a4ada8;letter-spacing:0;margin-top:3px}
+.syncSub{color:#959f99;font-size:12px;margin:14px 0 22px}
+.syncField{position:relative;margin-bottom:16px}
+.syncField input{width:100%;box-sizing:border-box;padding:13px 44px 13px 12px;font-size:16px;
+ border:1px solid #353d38;border-radius:9px;outline:none;background:#0b100d;color:#e7e9e8}
+.syncField input:focus{border-color:#76df9b}
+.syncField label{position:absolute;left:8px;top:50%;transform:translateY(-50%);padding:0 5px;
+ color:#959f99;font-size:14px;background:transparent;pointer-events:none;transition:all .15s}
+.syncField input:focus+label,.syncField input:not(:placeholder-shown)+label{
+ top:0;font-size:11px;color:#80dda7;background:#0d100e}
+.syncEye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;
+ font-size:17px;cursor:pointer;padding:8px;color:#959f99}
+.syncBtn{width:100%;padding:13px;border:1px solid #4b5650;border-radius:22px;
+ background:radial-gradient(ellipse at 15% 0%,#424947,#1a201d 45%,#171b19);
+ box-shadow:inset 0 1px 1px #ffffff25,0 2px 8px #0008;
+ color:#fff;font-size:15px;font-weight:650;cursor:pointer}
+.syncBtn:hover{border-color:#8db19b}
+.syncBtn:disabled{opacity:.55}
+.syncSwitch{width:100%;margin-top:12px;border:0;background:none;color:#80dda7;font-size:13px;cursor:pointer}
+.syncErr{color:#fda29b;font-size:12px;min-height:18px;margin:4px 0 8px;line-height:1.5}
+#syncBar{position:fixed;right:12px;bottom:12px;z-index:9998;display:flex;gap:8px;align-items:center;
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#syncState{background:rgba(16,24,40,.88);color:#d9f99d;font-size:12px;padding:7px 11px;border-radius:999px}
+#syncOut{background:rgba(255,255,255,.92);border:1px solid #d0d5dd;color:#344054;font-size:12px;
+ padding:7px 11px;border-radius:999px;cursor:pointer}
+/* 卡片排往右挪，不贴着左边任务列表 */
+@media(min-width:901px){.deck{transform:translateX(5%)}}
+#sampleStamp{position:fixed;left:12px;bottom:12px;z-index:9998;background:#b42318;color:#fff;
+ font-size:11px;font-weight:700;padding:5px 9px;border-radius:6px;letter-spacing:.5px;
+ font-family:-apple-system,sans-serif}
+</style>
+<div id="syncGate" hidden>
+ <div class="syncCard">
+  <div class="syncBrand">MaxAI <span class="one">One</span><span class="dot">.</span><span class="sub">Task Manager · 任务管理器</span></div>
+  <div class="syncSub" id="syncSub">登录后，手机和电脑的任务自动同步。</div>
+  <div class="syncField"><input id="syncEmail" type="email" placeholder=" " autocomplete="email"><label>邮箱</label></div>
+  <div class="syncField"><input id="syncPass" type="password" placeholder=" " autocomplete="current-password"><label>密码</label>
+   <button class="syncEye" id="syncEye" type="button" aria-label="显示或隐藏密码">👁</button></div>
+  <div class="syncErr" id="syncErr"></div>
+  <button class="syncBtn" id="syncGo" type="button">登录</button>
+  <button class="syncSwitch" id="syncSwitch" type="button">第一次用？点这里注册账号</button>
+ </div>
+</div>
+<div id="syncBar" hidden><span id="syncState">同步中…</span><button id="syncOut" type="button">退出登录</button></div>
+<div id="sampleStamp">SAMPLE 1215 · 同步版</div>
+<script>
+(function(){
+"use strict";
+var SB_URL="https://ctvoiwbkeprmykzulxms.supabase.co";
+var SB_KEY="sb_publishable_dcZLJ_62YtUorZa-a0_vBQ_ZKUKCpXp";
+var gate=document.getElementById("syncGate"),bar=document.getElementById("syncBar"),
+ stateEl=document.getElementById("syncState"),errEl=document.getElementById("syncErr"),
+ emailEl=document.getElementById("syncEmail"),passEl=document.getElementById("syncPass"),
+ goBtn=document.getElementById("syncGo"),switchBtn=document.getElementById("syncSwitch"),
+ subEl=document.getElementById("syncSub");
+var mode="login",session=null,pushTimer=null,pulling=false,lastPull="";
+try{session=JSON.parse(localStorage.getItem("maxai-one-sync-session")||"null")}catch(e){}
+function setState(t){stateEl.textContent=t}
+function saveSession(){try{
+ if(session)localStorage.setItem("maxai-one-sync-session",JSON.stringify(session));
+ else localStorage.removeItem("maxai-one-sync-session")}catch(e){}}
+function headers(extra){var h={apikey:SB_KEY,"Content-Type":"application/json"};
+ if(session&&session.access_token)h.Authorization="Bearer "+session.access_token;
+ if(extra)for(var k in extra)h[k]=extra[k];return h}
+async function refresh(){
+ if(!session||!session.refresh_token)return false;
+ var r=await fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",
+  {method:"POST",headers:headers(),body:JSON.stringify({refresh_token:session.refresh_token})});
+ if(!r.ok)return false;
+ var d=await r.json();
+ session={access_token:d.access_token,refresh_token:d.refresh_token,
+  expires_at:Date.now()+(d.expires_in||3600)*1000,user:d.user};
+ saveSession();return true}
+async function ensureFresh(){
+ if(session&&session.expires_at&&Date.now()>session.expires_at-60000)return refresh();
+ return !!session}
+async function api(path,opts){
+ opts=opts||{};await ensureFresh();
+ var r=await fetch(SB_URL+path,{method:opts.method||"GET",
+  headers:headers(opts.headers),body:opts.body});
+ if(r.status===401&&await refresh()){
+  r=await fetch(SB_URL+path,{method:opts.method||"GET",
+   headers:headers(opts.headers),body:opts.body})}
+ return r}
+function rowToTask(r){return{id:r.code||r.id,_uuid:r.id,title:r.title,
+ group:r.group_name,status:r.status,priority:r.priority,
+ due:r.due||"",description:r.description||""}}
+function taskToRow(t,i){
+ if(!t._uuid)t._uuid=(crypto.randomUUID?crypto.randomUUID():
+  "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){
+   var r=Math.random()*16|0,v=c==="x"?r:(r&0x3|0x8);return v.toString(16)}));
+ return{id:t._uuid,user_id:session.user.id,code:t.id,title:t.title,
+  group_name:t.group,status:t.status,priority:t.priority,
+  due:t.due||null,description:t.description||"",sort_order:i,
+  deleted:false,updated_at:new Date().toISOString()}}
+async function pull(first){
+ if(!session||pulling)return;pulling=true;
+ try{
+  var r=await api("/rest/v1/tasks?select=*&deleted=eq.false&order=sort_order.asc,created_at.asc");
+  if(!r.ok){var eb=await r.json().catch(function(){return{}});throw new Error("pull "+r.status+" "+(eb.code||""))}
+  var rows=await r.json();
+  var sig=JSON.stringify(rows.map(function(x){return[x.id,x.updated_at]}));
+  if(first&&rows.length===0){
+   if(tasks.length&&confirm("云端还没有任务。把这台设备现在的 "+tasks.length+
+     " 个任务（含示例）上传到云端吗？\n点取消 = 云端从空白开始，这台设备的任务会被清掉。")){
+    await pushNow(true);
+   }else{tasks=[];selected=undefined;saveLocal();render()}
+  }else if(sig!==lastPull){
+   var keep=selected;
+   tasks=rows.map(rowToTask);
+   selected=tasks.some(function(t){return t.id===keep})?keep:(tasks[0]&&tasks[0].id);
+   saveLocal();alignCardToSelected();render();
+  }
+  lastPull=sig;setState("已同步 ✓ "+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}));
+ }catch(e){setState("同步失败 "+e.message+"，自动重试")}
+ pulling=false}
+function saveLocal(){try{localStorage.setItem("maxai-one-v2-tasks",JSON.stringify(tasks))}catch(e){}}
+async function pushNow(skipPull){
+ if(!session)return;
+ try{
+  setState("同步中…");
+  var rows=tasks.map(taskToRow);saveLocal();
+  if(rows.length){
+   var r=await api("/rest/v1/tasks",{method:"POST",
+    headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
+    body:JSON.stringify(rows)});
+   if(!r.ok){var eb2=await r.json().catch(function(){return{}});throw new Error("push "+r.status+" "+(eb2.code||eb2.message||""))}
+  }
+  // soft-delete cloud rows no longer present locally
+  var ids=rows.map(function(x){return x.id});
+  var q="/rest/v1/tasks?deleted=eq.false"+(ids.length?
+   "&id=not.in.("+ids.join(",")+")":"");
+  await api(q,{method:"PATCH",headers:{Prefer:"return=minimal"},
+   body:JSON.stringify({deleted:true,updated_at:new Date().toISOString()})});
+  lastPull="";if(!skipPull)await pull(false);
+  setState("已同步 ✓ "+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}));
+ }catch(e){setState("同步失败 "+e.message+"，自动重试")}
+}
+window.__syncPush=function(){
+ if(!session)return;
+ clearTimeout(pushTimer);pushTimer=setTimeout(function(){pushNow(false)},600)};
+async function enter(){
+ gate.hidden=true;bar.hidden=false;
+ await pull(true);
+ setInterval(function(){
+  if(document.hidden)return;
+  var dlg=document.getElementById("dialog");
+  if(dlg&&dlg.open)return;
+  pull(false)},6000);
+ document.addEventListener("visibilitychange",function(){
+  if(!document.hidden)pull(false)});
+}
+function showGate(){gate.hidden=false;bar.hidden=true}
+switchBtn.onclick=function(){
+ mode=mode==="login"?"signup":"login";errEl.textContent="";
+ goBtn.textContent=mode==="login"?"登录":"注册并登录";
+ switchBtn.textContent=mode==="login"?"第一次用？点这里注册账号":"已有账号？点这里登录";
+ subEl.textContent=mode==="login"?"登录后，手机和电脑的任务自动同步。":
+  "用你的邮箱注册，密码自己定，不要告诉任何人。"};
+document.getElementById("syncEye").onclick=function(){
+ passEl.type=passEl.type==="password"?"text":"password"};
+goBtn.onclick=async function(){
+ var email=emailEl.value.trim(),pass=passEl.value;
+ errEl.textContent="";
+ if(!email||!pass){errEl.textContent="邮箱和密码都要填。";return}
+ goBtn.disabled=true;goBtn.textContent="请稍等…";
+ try{
+  var path=mode==="login"?"/auth/v1/token?grant_type=password":"/auth/v1/signup";
+  var r=await fetch(SB_URL+path,{method:"POST",headers:headers(),
+   body:JSON.stringify({email:email,password:pass})});
+  var d=await r.json().catch(function(){return{}});
+  if(!r.ok){
+   errEl.textContent=(d.msg||d.message||d.error_description||"登录失败")+
+    "。检查邮箱密码，或先注册。";
+  }else if(d.access_token){
+   session={access_token:d.access_token,refresh_token:d.refresh_token,
+    expires_at:Date.now()+(d.expires_in||3600)*1000,user:d.user};
+   saveSession();await enter();
+  }else{
+   errEl.textContent="注册成功。请去邮箱点确认链接，然后回来登录。";
+   mode="login";goBtn.textContent="登录";
+   switchBtn.textContent="第一次用？点这里注册账号";
+  }
+ }catch(e){errEl.textContent="连不上服务器，检查网络再试。"}
+ goBtn.disabled=false;
+ if(gate.hidden===false&&goBtn.textContent==="请稍等…")
+  goBtn.textContent=mode==="login"?"登录":"注册并登录";
+};
+passEl.addEventListener("keydown",function(e){if(e.key==="Enter")goBtn.click()});
+document.getElementById("syncOut").onclick=async function(){
+ try{await api("/auth/v1/logout",{method:"POST"})}catch(e){}
+ session=null;saveSession();location.reload()};
+(async function(){
+ if(session&&await ensureFresh()){await enter()}
+ else{session=null;saveSession();showGate()}
+})();
+})();
+</script>
+
+</body></html>
