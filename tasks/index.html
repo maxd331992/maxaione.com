@@ -90,19 +90,7 @@ const seed=[['需求评审会',0,'进行中','高',0],['用户调研分析',0,'�
 let tasks;try{tasks=JSON.parse(localStorage.getItem('maxai-one-v2-tasks'))||seed}catch{tasks=seed}
 let page='任务管理',selected=tasks[0]?.id,filter='全部任务',query='',activeCard=4,editing=null,sortDue=false,collapsed=new Set;
 let workspace='产品研发中心';try{workspace=localStorage.getItem('maxai-one-workspace')||workspace}catch{}
-const docs=[
- {name:'项目文档',group:null},
- {name:'需求评审',group:'课程'},
- {name:'产品设计',group:'网站'},
- {name:'开发实现',group:'卖货后台'},
- {name:'项目归档',group:'公司事务'},
- {name:'测试验证',group:'游戏'},
- {name:'交付管理',group:'客户项目'},
- {name:'知识库',group:'其他'},
- {name:'技术文档',group:'卖货后台'},
- {name:'归档记录',group:'公司事务'},
- {name:'项目总结',group:'故事号'}
-];
+const docs=[{name:'全部任务',group:null},{name:'课程',group:'课程'},{name:'卖货后台',group:'卖货后台'},{name:'网站',group:'网站'},{name:'故事号',group:'故事号'},{name:'游戏',group:'游戏'},{name:'公司事务',group:'公司事务'},{name:'客户项目',group:'客户项目'},{name:'其他',group:'其他'}];
 // Cards keep their identity; only their position in the scene changes.
 activeCard=Math.max(0,docs.findIndex(d=>d.group===tasks.find(t=>t.id===selected)?.group));
 const frontQuad=[[1,21],[122,0],[138,114],[16,139]];
