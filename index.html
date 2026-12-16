@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="A small Singapore team for design, images, websites and programs — plus practical AI training for office teams." />
     <meta name="twitter:image" content="https://maxaione.com/assets/og-image.jpg" />
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":"MaxAI One","url":"https://maxaione.com/","logo":"https://maxaione.com/assets/icon-512.png","description":"Design, images, websites and programs for small businesses, plus practical AI training for office teams.","areaServed":["Singapore","Malaysia"],"contactPoint":{"@type":"ContactPoint","telephone":"+65-8978-6104","contactType":"sales","availableLanguage":["English","Chinese","Malay"]}}
+    {"@context":"https://schema.org","@type":"Organization","name":"MaxAI One","url":"https://maxaione.com/","logo":"https://maxaione.com/assets/icon-512.png","description":"Design, images, websites and programs for small businesses, plus practical AI training for office teams.","areaServed":["Singapore","Malaysia"],"contactPoint":{"@type":"ContactPoint","telephone":"+65-8978-6104","contactType":"sales","availableLanguage":["English","Chinese"]}}
     </script>
     <title>MaxAI One — design, images, software &amp; websites</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -272,7 +272,7 @@
         background:rgba(26,42,32,.48); border:1px solid rgba(255,255,255,.45);
         box-shadow:0 16px 36px rgba(10,26,16,.22), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(255,255,255,.14);
         visibility:hidden; will-change:transform,opacity; }
-      .card h4{ font-size:15px; font-weight:500; line-height:1.25; }
+      .card h3{ font-size:15px; font-weight:500; line-height:1.25; }
       .card .note{ font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; opacity:.7; margin-top:5px; }
       .card .big{ font-size:46px; font-weight:500; letter-spacing:-.04em; margin-top:10px; line-height:1; }
       .card .big small{ font-family:var(--mono); font-size:10px; letter-spacing:.1em; margin-left:4px; }
@@ -414,6 +414,12 @@
         cursor:pointer; transition:background .3s, transform .3s; }
       .inq-btn:hover{ background:#d6ff7a; transform:translateY(-2px); }
       .inq-note{ margin-top:14px; font-size:12.5px; line-height:1.5; color:#6a7a6f; text-align:center; }
+      .inq-fallback{ margin-top:12px; text-align:center; }
+      .inq-fallback[hidden]{ display:none; }
+      .inq-fallback p{ font-size:12.5px; line-height:1.5; color:#6a7a6f; margin-bottom:10px; }
+      .inq-copy{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border-radius:999px; border:1px solid rgba(20,40,30,.25); background:transparent; color:inherit; font:inherit; font-size:13px; cursor:pointer; }
+      body.night .inq-fallback p{ color:#8fa6ba; }
+      body.night .inq-copy{ border-color:rgba(255,255,255,.35); }
       body.night .inq{ background:#101c2a; color:#eef4fb; }
       body.night .inq .inq-sub{ color:#a9bfd2; }
       body.night .field input, body.night .field select, body.night .field textarea{
@@ -440,6 +446,25 @@
 
       /* ---------- Night mode ---------- */
       .plate-night{ opacity:0; visibility:hidden; }
+      /* SAMPLE 1745 tablet defect: day scene rendered dark with white
+         cloud blobs on Max's Android tablet — a night plate layer was
+         painting over the day plate (clouds sit above plates, so they
+         stayed bright white over the dark layer). Hard-isolate modes:
+         opposite-mode plates and the night wash can never paint,
+         whatever inline opacity a stale frame wrote. */
+      body:not(.night) .plate-night, body:not(.night) .plate-end-night,
+      body:not(.night) .night-wash{ opacity:0 !important; visibility:hidden !important; }
+      /* 1800: #plate by id, NOT .plate — plateNight/plateEndNight also
+         carry class "plate", so body.night .plate hid the night island
+         itself (Max's tablet: night hero empty, only rocks/text; the
+         canvas video frame masked it in VM tests). */
+      body.night #plate, body.night .plate-end{ opacity:0 !important; visibility:hidden !important; }
+      /* Tablet widths: day clouds at desktop size/opacity read as huge
+         white blobs; soften them there (phone/desktop unchanged) */
+      @media (min-width:561px) and (max-width:1400px){
+        .cloud{ opacity:.55 !important; filter:blur(10px); }
+        body.night .cloud{ opacity:.28 !important; filter:blur(9px) brightness(.55); }
+      }
       /* Final-page plate: the moss scene with the weather station removed,
          crossfaded over the video's last frames (which still show it) */
       .plate-end{ opacity:0; visibility:hidden; }
@@ -453,9 +478,16 @@
          NOT the old grey brightness(.46) wash, NOT a still plate
          scaled (1356 moss close-up). Foreground rocks + fog pass
          through page 2 like daytime. Day unchanged. */
-      .plate-vision-night, .plate-end-night{ opacity:0; visibility:hidden; }
+      .plate-end-night{ opacity:0; visibility:hidden; }
+      /* 0045: night end plate gets the hero-night brightness lift —
+         under the .72 night wash it read as a dark moss close-up
+         filling the desktop screen (Max screenshot 2026-12-16) */
+      body.night .plate-end-night{ filter:brightness(1.38) saturate(1.18) contrast(1.06); } /* 0100: was 1.22, still black void on wide desktop */
       body.night .rk1{ right:auto; left:5%; top:20%; width:17vw; }
-      body.night .rk3{ left:66%; top:60%; width:25vw; }
+      /* 1820: phone night rock sat on the WHAT WE DO label and over
+         the towers (Max iPhone screenshot) — park it bottom-right,
+         clear of both; pass-by travel/dissolve unchanged */
+      body.night .rk3{ left:78%; top:72%; width:20vw; }
       @media (min-width:821px){
         body.night .rk1{ left:9%; top:16%; width:9vw; }
         body.night .rk3{ left:74%; top:58%; width:15vw; }
@@ -464,7 +496,7 @@
       body.night .night-wash{ opacity:.72;
         background:
           radial-gradient(130% 95% at 50% 0%, rgba(10,30,80,.40), rgba(10,30,80,0) 62%),
-          linear-gradient(180deg, rgba(3,9,28,.58), rgba(5,15,42,.30) 42%, rgba(2,5,18,.62)); }
+          linear-gradient(180deg, rgba(3,9,28,.46), rgba(5,15,42,.24) 42%, rgba(2,5,18,.42)); } /* 0100: less black mass */
       body.night .plate-night{ filter:brightness(1.14) saturate(1.14) contrast(1.06); }
       body{ transition:background-color .6s; }
       body.night{ background:#0a1420; }
@@ -501,6 +533,8 @@
       body.night .proj h3{ color:#eef4fb; }
       body.night .proj p{ color:#a9bfd2; }
       body.night footer{ border-top-color:rgba(255,255,255,.14); color:#7e93a8; }
+      /* Audit fix: footer link tap target >=44px; negative margin keeps layout/visual position unchanged */
+      footer a{ display:inline-flex; align-items:center; min-height:44px; padding:0 6px; margin:-15px -6px; }
       /* Night reaches every section, not just the hero */
       html.night{ background:#0a1420; }
       /* Capability card images stay at full day brightness at night —
@@ -523,7 +557,7 @@
       @media (min-width:821px){
         .cred{ max-width:480px; }
         .card{ width:330px; padding:24px; border-radius:16px; }
-        .card h4{ font-size:19px; }
+        .card h3{ font-size:19px; }
         .card .note{ font-size:10.5px; }
         .card .big{ font-size:62px; margin-top:14px; }
         .card .big small{ font-size:11px; }
@@ -543,7 +577,7 @@
       @media (min-width:1600px){
         .cred{ max-width:540px; font-size:34px; }
         .card{ width:390px; padding:28px; }
-        .card h4{ font-size:22px; }
+        .card h3{ font-size:22px; }
         .card .big{ font-size:74px; }
         .feats{ width:620px; padding:12px 26px; right:48px; }
         .feats .row{ padding:19px 0; font-size:15px; grid-template-columns:42px 1fr 22px; }
@@ -704,7 +738,7 @@
         .feats{ top:27dvh; padding:4px 14px; }
         .feats .row{ padding:6px 0; }
         .card{ bottom:30px; padding:13px 14px; }
-        .card h4{ font-size:14px; }
+        .card h3{ font-size:14px; }
         .card .big{ font-size:32px; margin-top:6px; }
         .card svg{ width:84%; margin-top:8px; }
       }
@@ -744,7 +778,7 @@
           /* Gradient fade (2026-12-13, Max approved): bottom gradient fade, no hard dividing line */
       .stage::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:42vh; z-index:6; pointer-events:none;
         background:linear-gradient(to bottom, rgba(223,227,224,0) 0%, rgba(223,227,224,.55) 55%, #dfe3e0 100%); }
-      body.night .stage::after{ background:linear-gradient(to bottom, rgba(10,20,32,0) 0%, rgba(10,20,32,.6) 55%, #0a1420 100%); }
+      body.night .stage::after{ background:linear-gradient(to bottom, rgba(10,20,32,0) 0%, rgba(10,20,32,.38) 55%, rgba(10,20,32,.82) 100%); } /* 0100 */
 
       /* Gradient melt: melt into next section, no edge line */
       #sol{ border-radius:0; box-shadow:none; background:linear-gradient(to bottom,rgba(255,255,255,0) 0,#ffffff 420px); }
@@ -815,7 +849,6 @@
                  needed (see ensurePlate), not in the first paint -->
             <img class="plate plate-night" id="plateNight" data-src="assets/hero-island-night.webp" data-srcset="assets/hero-island-night-960.webp 960w, assets/hero-island-night-1440.webp 1440w, assets/hero-island-night.webp 1920w" sizes="(orientation: portrait) 177vh, 100vw" loading="lazy" decoding="async" alt="" aria-hidden="true" />
             <img class="plate plate-end" id="plateEnd" data-src="assets/island-end.webp" data-srcset="assets/island-end-960.webp 960w, assets/island-end-1440.webp 1440w, assets/island-end.webp 1920w" sizes="(orientation: portrait) 177vh, 100vw" loading="lazy" decoding="async" alt="" aria-hidden="true" />
-            <img class="plate plate-vision-night" id="plateVisionNight" data-src="assets/vision-night.webp" data-srcset="assets/vision-night-960.webp 960w, assets/vision-night-1440.webp 1440w, assets/vision-night.webp 1920w" sizes="(orientation: portrait) 177vh, 100vw" loading="lazy" decoding="async" alt="" aria-hidden="true" />
             <img class="plate plate-end-night" id="plateEndNight" data-src="assets/island-end-night.webp" data-srcset="assets/island-end-night-960.webp 960w, assets/island-end-night-1440.webp 1440w, assets/island-end-night.webp 1920w" sizes="(orientation: portrait) 177vh, 100vw" loading="lazy" decoding="async" alt="" aria-hidden="true" />
             <div class="mist"></div>
             <div class="clouds" aria-hidden="true">
@@ -827,7 +860,7 @@
             </div>
           </div>
 
-          <video id="push" data-src-day="assets/push-day.mp4" data-src-night="assets/push-night.mp4" data-src-fallback="assets/push.mp4" data-poster="assets/push-poster.webp" muted playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+          <video id="push" data-src-day="assets/push-day.mp4" data-src-night="assets/push-night.mp4" data-src-fallback="assets/push.mp4" data-poster="assets/push-poster.webp" muted playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-hidden="true"></video>
 
           <div class="fog" id="fog"><div class="f0"></div><div class="f1"></div><div class="f2"></div></div>
 
@@ -882,7 +915,7 @@ PLATFORMS · CONTENT</pre>
               Small team, two countries, four focus areas
             </div>
             <div class="card" id="card">
-              <h4>Design, images,<br />software, websites</h4>
+              <h3>Design, images,<br />software, websites</h3>
               <p class="note">What MaxAI One does</p>
               <p class="big"><span id="cardNum">0</span><small>FOCUS AREAS</small></p>
               <svg width="220" height="70" viewBox="0 0 220 70" aria-hidden="true">
@@ -1068,7 +1101,11 @@ PLATFORMS · CONTENT</pre>
               <label for="inqMsg">Tell us a bit more</label>
             </div>
             <button class="inq-btn" type="submit">Send via WhatsApp <span aria-hidden="true">→</span></button>
-            <p class="inq-note" id="inqNote">Tapping send opens WhatsApp with your message filled in — just press send there.</p>
+            <p class="inq-note" id="inqNote" role="alert" aria-live="polite">Tapping send opens WhatsApp with your message filled in — just press send there.</p>
+            <div class="inq-fallback" id="inqFallback" hidden>
+              <p>WhatsApp didn&rsquo;t open — copy your message and paste it into WhatsApp to +65 8978 6104.</p>
+              <button class="inq-copy" id="inqCopy" type="button">Copy message</button>
+            </div>
           </form>
         </div>
 
@@ -1077,7 +1114,7 @@ PLATFORMS · CONTENT</pre>
           <span style="text-transform:none;letter-spacing:.08em">MaxAI One · UEN 53537291D</span>
           <span>Singapore · Malaysia</span>
           <span>maxaione.com</span>
-          <span style="text-transform:none;letter-spacing:.08em"><a href="../privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy &amp; Terms</a></span>
+          <span style="text-transform:none;letter-spacing:.08em"><a href="privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy &amp; Terms</a></span>
         </footer>
       </section>
     </main>
@@ -1099,6 +1136,11 @@ PLATFORMS · CONTENT</pre>
       };
       var setO = function(el, v){ setS(el, "opacity", q(v,500)); };
       var setBlur = function(el, v){
+        /* 1820: no filter-blur on phone text words — iOS Safari paints
+           a bright magenta line artifact across blurred word spans
+           mid-scroll (Max screenshot, word "image"); opacity alone
+           carries the reveal on phone, rest state identical */
+        if(window.innerWidth <= 820 && el.classList && el.classList.contains("w")) v = 0;
         var b = q(window.innerWidth <= 820 ? Math.min(v,4) : v,1); /* 1422: 1px steps; phone blur capped 4px (rest state identical) */
         setS(el, "filter", b <= 0 ? "none" : "blur("+b+"px)");
       };
@@ -1112,7 +1154,6 @@ PLATFORMS · CONTENT</pre>
       var plate = document.getElementById("plate");
       var plateNight = document.getElementById("plateNight");
       var plateEnd = document.getElementById("plateEnd");
-      var plateVisionNight = document.getElementById("plateVisionNight");
       var plateEndNight = document.getElementById("plateEndNight");
       var night = false;
       var video = document.getElementById("push");
@@ -1151,8 +1192,12 @@ PLATFORMS · CONTENT</pre>
       function ensurePlate(img){
         if(img && !img.src && img.getAttribute("data-src")){
           var ss = img.getAttribute("data-srcset");
+          /* 1800: a plate being ensured is needed NOW (mode toggle) —
+             never let loading="lazy" defer it behind the empty hero */
+          img.loading = "eager";
           if(ss) img.srcset = ss;
           img.src = img.getAttribute("data-src");
+          if(img.decode) img.decode().then(function(){ wake(); }).catch(function(){});
         }
       }
       var cardBgs = Array.prototype.slice.call(document.querySelectorAll(".scard .bg"));
@@ -1162,6 +1207,8 @@ PLATFORMS · CONTENT</pre>
           var need = (el.clientWidth || 0) * Math.min(window.devicePixelRatio || 1, 2);
           var bg = (need && need <= 850 && el.getAttribute("data-bg-sm")) ? el.getAttribute("data-bg-sm") : el.getAttribute("data-bg");
           el.style.backgroundImage = "url('"+bg+"')";
+          var pre = new Image(); pre.src = bg;
+          if(pre.decode) pre.decode().catch(function(){});
         }
       }
       function loadAllBgs(){ cardBgs.forEach(loadBg); }
@@ -1180,12 +1227,15 @@ PLATFORMS · CONTENT</pre>
          other loads lazily if/when the visitor switches. Videos
          are binary mp4 assets (assets/push-day.mp4 /
          assets/push-night.mp4). */
-      var videoMode = null, videoBlobUrl = null;
+      var videoMode = null, videoBlobUrl = null, videoGen = 0;
       function loadVideo(){
         if(!video) return;
         var wantMode = night ? "night" : "day";
         if(videoMode === wantMode) return;
         videoMode = wantMode;
+        videoGen++; /* 1745: stale async frames from the other mode
+                       must never store/draw after a switch */
+        try{ ctx.clearRect(0, 0, cv.width, cv.height); }catch(e){}
         frames = []; cached = 0; NF = 0; shown = -1; busy = false;
         seekMode = false; seekBusy = false; seekTarget = -1;
         videoInited = false; primed = false;
@@ -1202,18 +1252,25 @@ PLATFORMS · CONTENT</pre>
       function scheduleIdleLoad(){
         if(idleScheduled) return;
         idleScheduled = true;
-        if(navigator.connection && navigator.connection.saveData) return;
-        var run = function(){
-          ensurePlate(plateNight); ensurePlate(plateEnd);
-          if(night){ ensurePlate(plateEndNight); }
+        var conn = navigator.connection;
+        if(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+        var phase2 = function(){
+          /* 1745: only fetch the active mode's plates — a decoded
+             opposite-mode plate is one stale style write away from
+             painting over the scene (tablet defect) */
+          if(night){ ensurePlate(plateNight); ensurePlate(plateEndNight); }
+          else { ensurePlate(plateEnd); }
           loadAllBgs();
-          loadVideo();
         };
-        if(window.requestIdleCallback) requestIdleCallback(run, { timeout:3000 });
-        else setTimeout(run, 1200);
+        var run = function(){
+          loadVideo(); /* frame cache first — it is on the scroll path */
+          if(window.requestIdleCallback) requestIdleCallback(phase2, { timeout:3500 });
+          else setTimeout(phase2, 2500);
+        };
+        if(window.requestIdleCallback) requestIdleCallback(run, { timeout:900 });
+        else setTimeout(run, 600);
       }
-      if(document.readyState === "complete") scheduleIdleLoad();
-      else window.addEventListener("load", scheduleIdleLoad);
+      scheduleIdleLoad();
 
       /* Split the accounting paragraph into word spans */
       var aWords = [];
@@ -1296,7 +1353,7 @@ PLATFORMS · CONTENT</pre>
       }
       var firstScroll = true;
       window.addEventListener("scroll", function(){
-        if(firstScroll){ firstScroll = false; loadAllBgs(); loadVideo(); }
+        if(firstScroll){ firstScroll = false; loadVideo(); }
         wake();
       }, { passive:true });
 
@@ -1325,10 +1382,11 @@ PLATFORMS · CONTENT</pre>
 
       function storeFrame(i, qlty){
         if(frames[i]) return;
+        var gen = videoGen;
         try{
           gtx.drawImage(video, 0, 0, GW, GH);
           if(grab.toBlob){
-            grab.toBlob(function(b){ if(b && !frames[i]){ frames[i]=b; cached++; } if(i===want) drawWant(); }, "image/jpeg", qlty);
+            grab.toBlob(function(b){ if(gen !== videoGen) return; if(b && !frames[i]){ frames[i]=b; cached++; } if(i===want) drawWant(); }, "image/jpeg", qlty);
           }
         }catch(e){}
       }
@@ -1406,7 +1464,9 @@ PLATFORMS · CONTENT</pre>
            it is instant in both modes */
         if(n >= 0 && n !== shown && bitmapOK && (!seekMode || Math.abs(n-want) <= 2)){
           busy = true;
+          var gen = videoGen;
           createImageBitmap(frames[n]).then(function(bm){
+            if(gen !== videoGen){ bm.close(); busy = false; drawWant(); return; }
             var cw = cv.width, ch = cv.height;
             var s = Math.max(cw/bm.width, ch/bm.height);
             var dw = bm.width*s, dh = bm.height*s;
@@ -1541,6 +1601,7 @@ PLATFORMS · CONTENT</pre>
         /* No vision plate in either mode — the canvas scrub pushes
            the island into the moss day and night alike */
         if(night){ ensurePlate(plateNight); ensurePlate(plateEndNight); }
+        else if(videoMode){ ensurePlate(plateEnd); }
         if(videoMode && videoMode !== (night ? "night" : "day")) loadVideo();
         modeBtn.setAttribute("data-mode", mode);
         modeBtn.setAttribute("aria-pressed", night ? "true" : "false");
@@ -1633,7 +1694,7 @@ PLATFORMS · CONTENT</pre>
         if(NF){ want = Math.round(vp*(NF-1)); drawWant(); }
 
         /* Deferred plates, fetched just before their act */
-        if(sp > .38) ensurePlate(plateEnd);
+        if(sp > .38 && !night) ensurePlate(plateEnd);
         if(night && sp > .38) ensurePlate(plateEndNight);
 
         /* Desktop push: extra desktop camera push through acct act, returns by act end */
@@ -1663,9 +1724,6 @@ PLATFORMS · CONTENT</pre>
         var hnO = night ? plateO : 0;
         setO(plateNight, hnO);
         setS(plateNight, "visibility", hnO>0 ? "visible" : "hidden");
-        var vnO = 0;
-        setO(plateVisionNight, vnO);
-        setS(plateVisionNight, "visibility", "hidden");
         var nightScale = 1;
         var enO = night ? seg(sp,.64,.76) : 0;
         setO(plateEndNight, enO);
@@ -1735,8 +1793,14 @@ PLATFORMS · CONTENT</pre>
            through page 2 (sp .05-.42) — nearest parallax layer —
            before the late fog act takes over. Day unchanged. */
         if(sp > .03 || prevSp > .03){
-          var fgLate = ease(seg(sp,.38,.47));
-          var fgEarly = night ? seg(sp,.06,.20)*(1-seg(sp,.34,.46))*.55 : 0;
+          /* 0100: Max — “是黑雾问题”. The late fog bank at night is a
+             huge dark blurred mass over the lower half of page 3
+             (opacity 1.0 at sp .58 in the 0045 frame sweep). Removed
+             at night entirely; day mist fades to a faint residue in
+             page 3 so it never reads as a dirty white blob either.
+             Early page-2 night fog capped low and gone by sp .42. */
+          var fgLate = night ? 0 : ease(seg(sp,.38,.47))*(1-seg(sp,.56,.68)*.82);
+          var fgEarly = night ? seg(sp,.06,.18)*(1-seg(sp,.30,.42))*.28 : 0;
           var fg = Math.max(fgLate, fgEarly);
           var fgX = fgEarly > fgLate ? -8 + seg(sp,.06,.46)*52 : (fgLate-1)*18;
           setS(fog, "visibility", fg>0 ? "visible" : "hidden");
@@ -1800,13 +1864,17 @@ PLATFORMS · CONTENT</pre>
             chainLine.style.strokeWidth = q(2 + litTotal*.35,100);
           }
           if(cAmt>0 && hotGeo.length === hots.length){
+            /* 1820: only connect dots that have actually appeared —
+               points for not-yet-shown labels drew a large stray
+               triangle across the scene (Max phone screenshot) */
             var pts = hots.map(function(ht, idx){
               var g = hotGeo[idx], hs = hsList[idx];
+              if(hs <= .05) return null;
               var cx0 = g.left + (g.flip ? g.w-11 : 11), cy0 = g.top + g.h/2;
               var cx = g.left + g.w/2 + tx + (cx0 - (g.left + g.w/2))*hs;
               var cy = g.top + g.h/2 + ty + (cy0 - (g.top + g.h/2))*hs;
               return q(cx/stageW*1000,10)+","+q(cy/stageH*1000,10);
-            }).join(" ");
+            }).filter(Boolean).join(" ");
             if(chain._pts !== pts){
               chain._pts = pts;
               chainLine.setAttribute("points", pts);
@@ -1815,28 +1883,35 @@ PLATFORMS · CONTENT</pre>
           }
         }
 
-        /* Station */
-        if(sp > .69 || prevSp > .69){
-          var sIn = seg(sp,.72,.82)*(1-seg(sp,.925,.985));
+        /* Station — 0100 dense frame sweep of 0045 (sp .58-.98 step
+           .01, 1440/1920/2560/3440, day+night) still found EMPTY
+           frames sp .67-.70 (acct gone, cred/card/feats barely in)
+           and sp .97-.98 (station faded out .925-.985), weak .66/.96.
+           Now cred is fully in by .67 as acct exits .63-.68, card and
+           feats follow immediately, and the exit moves to .97-1.0 so
+           every page-3 frame has readable content. Same panels, same
+           end state. */
+        if(sp > .58 || prevSp > .58){
+          var sIn = seg(sp,.61,.67)*(1-seg(sp,.97,1));
           setS(cred, "visibility", sIn>0 ? "visible" : "hidden");
           setO(cred, sIn);
           setS(cred, "transform", "translateY("+q((1-sIn)*30,10)+"px)");
-          setBlur(cred, (1-sIn)*8);
-          var cIn = ease(seg(sp,.74,.86))*(1-seg(sp,.925,.985));
+          setBlur(cred, (1-sIn)*4);
+          var cIn = ease(seg(sp,.63,.73))*(1-seg(sp,.97,1));
           setS(card, "visibility", cIn>0 ? "visible" : "hidden");
           setO(card, cIn);
           setS(card, "transform",
             "translate3d("+q(sx*-14,10)+"px, "+q((1-cIn)*60 + sy*-10,10)+"px, 0) rotateY("+q(sx*8,100)+"deg) rotateX("+q(-sy*8,100)+"deg)");
-          var num = String(Math.round(4*seg(sp,.76,.9)));
+          var num = String(Math.round(4*seg(sp,.70,.86)));
           if(cardNum.textContent !== num) cardNum.textContent = num;
-          var dash = q(sparkLen*(1-seg(sp,.77,.92)),10);
+          var dash = q(sparkLen*(1-seg(sp,.71,.88)),10);
           if(spark._dash !== dash){ spark._dash = dash; spark.style.strokeDashoffset = dash; }
           featRows.forEach(function(row, idx){
-            var fk = ease(seg(sp, .76+idx*.025, .82+idx*.025))*(1-seg(sp,.925,.985));
+            var fk = ease(seg(sp, .65+idx*.02, .71+idx*.02))*(1-seg(sp,.97,1));
             setO(row, fk);
             setS(row, "transform", "translateX("+q((1-fk)*40,10)+"px)");
           });
-          setS(feats, "display", seg(sp,.74,.8)>0 ? "" : "none");
+          setS(feats, "display", seg(sp,.65,.71)>0 ? "" : "none");
         }
 
         setS(progBar, "transform", "scaleX("+q(sp,1000)+")");
@@ -1909,7 +1984,29 @@ PLATFORMS · CONTENT</pre>
           "Reach me at: " + contact.value.trim()
         ];
         if(msg) lines.push("", msg);
-        window.open("https://wa.me/6589786104?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+        var text = lines.join("\n");
+        var win = window.open("https://wa.me/6589786104?text=" + encodeURIComponent(text), "_blank", "noopener");
+        var fb = document.getElementById("inqFallback");
+        if(!win || win.closed){
+          fb.hidden = false;
+          var btn = document.getElementById("inqCopy");
+          btn.textContent = "Copy message";
+          btn.onclick = function(){
+            var done = function(){ btn.textContent = "Copied — paste it into WhatsApp"; };
+            if(navigator.clipboard && navigator.clipboard.writeText){
+              navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(); });
+            } else { fallbackCopy(); }
+            function fallbackCopy(){
+              var ta = document.createElement("textarea");
+              ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta); ta.select();
+              try { document.execCommand("copy"); done(); } catch(e) { btn.textContent = text; }
+              document.body.removeChild(ta);
+            }
+          };
+        } else {
+          fb.hidden = true;
+        }
       });
     })();
     </script>
