@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MaxAI One 标志 One 粗细样品 SAMPLE 2232</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#10291a; --mist:#e7ebe8; --paper:#f6f7f4;
+    --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--mist); overflow-x:clip; }
+  body{ font-family:var(--sans); color:var(--ink); -webkit-font-smoothing:antialiased; padding:28px 18px 60px; }
+  .wrap{ max-width:980px; margin:0 auto; }
+  h1{ font-size:26px; font-weight:600; letter-spacing:-.02em; }
+  .sub{ margin-top:6px; font-size:15px; color:#2c4434; }
+  .stamp{ display:inline-block; margin-top:12px; font-family:var(--mono); font-size:11px;
+    letter-spacing:.16em; text-transform:uppercase; background:#10291a; color:#c6f35c;
+    padding:5px 10px; border-radius:3px; }
+  .card{ margin-top:26px; border-radius:14px; overflow:hidden;
+    box-shadow:0 10px 30px rgba(16,41,26,.12); border:1px solid rgba(16,41,26,.12); }
+  .card-head{ display:flex; align-items:center; gap:14px; padding:14px 20px; background:var(--paper); }
+  .badge{ flex:none; width:44px; height:44px; border-radius:50%; background:#10291a; color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:600; }
+  .card-head .em{ font-family:var(--mono); font-size:17px; font-weight:500; }
+  .card-head .note{ font-size:14px; color:#2c4434; }
+  .row{ padding:22px 20px 26px; }
+  .row.day{ background:rgba(231,235,232,.95); color:#10291a; }
+  .row.night{ background:#0a1420; color:#eef4fb; }
+  .row .tag{ font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; opacity:.65; }
+  .logo{ display:flex; align-items:center; gap:2px; font-weight:600; letter-spacing:-.02em;
+    white-space:nowrap; line-height:1.1; }
+  .logo .one{ margin-left:.12em; }
+  .row.day .one{ color:#5c6f62; }
+  .row.night .one{ color:#9db4c8; }
+  .real{ font-size:21px; margin-top:10px; }
+  .close{ font-size:clamp(44px,11vw,84px); margin-top:16px; }
+  .cap{ margin-top:6px; font-size:12.5px; opacity:.6; }
+  @media (max-width:560px){ .real{ font-size:17px; } body{ padding:20px 12px 48px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MaxAI One — One 字体粗细，四个样品</h1>
+  <p class="sub">间距全部用你选的 A（最紧）。MaxAI 粗细不变，只有 One 变细。每张卡：上面白天、下面夜间；小字是页眉真实大小，大字是放大近距离。One 灰色。选 A 到 D 一个。</p>
+  <span class="stamp" id="sampleStamp">SAMPLE 2232</span>
+  <div id="cards"></div>
+</div>
+<script>
+  var variants = [
+    { k:'A', w:300, note:'最细' },
+    { k:'B', w:400, note:'以前的细字' },
+    { k:'C', w:500, note:'中间' },
+    { k:'D', w:600, note:'现在主页，跟 MaxAI 一样粗' }
+  ];
+  function logo(cls, w){
+    return '<div class="logo '+cls+'">MaxAI<span class="one" style="font-weight:'+w+'">One</span></div>';
+  }
+  document.getElementById('cards').innerHTML = variants.map(function(v){
+    return '<section class="card">'
+      + '<div class="card-head"><div class="badge">'+v.k+'</div>'
+      + '<div><div class="em">'+v.k+' · One '+v.w+'</div>'
+      + '<div class="note">'+v.note+'</div></div></div>'
+      + '<div class="row day"><div class="tag">Day 白天</div>'
+      + logo('real', v.w) + '<div class="cap">页眉真实大小</div>'
+      + logo('close', v.w) + '<div class="cap">放大近距离</div></div>'
+      + '<div class="row night"><div class="tag">Night 夜间</div>'
+      + logo('real', v.w) + '<div class="cap">页眉真实大小</div>'
+      + logo('close', v.w) + '<div class="cap">放大近距离</div></div>'
+      + '</section>';
+  }).join('');
+</script>
+</body>
+</html>
