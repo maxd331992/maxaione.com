@@ -1,0 +1,2024 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="../assets/favicon.svg?v=20261213" type="image/svg+xml" />
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <meta name="description" content="MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI." />
+    <link rel="canonical" href="https://maxaione.com/" />
+    <meta name="theme-color" content="#10291a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MaxAI One" />
+    <meta property="og:title" content="MaxAI One — Digital Design &amp; Technology" />
+    <meta property="og:description" content="MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI." />
+    <meta property="og:url" content="https://maxaione.com/" />
+    <meta property="og:image" content="https://maxaione.com/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A floating island with miniature Marina Bay Sands, Supertrees and Petronas Twin Towers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MaxAI One — Digital Design &amp; Technology" />
+    <meta name="twitter:description" content="MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI." />
+    <meta name="twitter:image" content="https://maxaione.com/assets/og-image.jpg" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"MaxAI One","url":"https://maxaione.com/","logo":"https://maxaione.com/assets/icon-512.png","slogan":"Design. Build. Create.","description":"MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI.","areaServed":["Singapore","Malaysia"]}
+    </script>
+    <title>MaxAI One — Digital Design &amp; Technology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="../assets/hero-island.webp" imagesrcset="../assets/hero-island-960.webp 960w, ../assets/hero-island-1440.webp 1440w, ../assets/hero-island.webp 1920w" imagesizes="(orientation: portrait) 177vh, 100vw" fetchpriority="high" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    
+      /* Desktop scroll push-in (2026-12-13, Max approved) */
+      @media (min-width:1024px){
+        .acct{ transform-origin:0 0; will-change:transform; }
+        .hot .lab{ transition:background .4s; }
+        /* Max 2026-12-13: labels toward centre (desktop only) */
+        .layer .h1{ left:19%; top:61%; } .layer .h2{ left:35%; top:53%; }
+        .layer .h3{ left:57%; top:47%; } .layer .h5{ left:67%; top:62%; }
+        @media (max-width:1400px){
+          .layer .h1{ left:15%; } .layer .h2{ left:32%; }
+          .layer .h3{ left:56%; } .layer .h5{ left:65%; }
+        }
+        .hot.on .lab{ background:rgba(246,248,245,.94); box-shadow:0 6px 28px rgba(20,60,30,.25), 0 0 0 1px rgba(198,243,92,.65); }
+        body.night .hot.on .lab{ background:rgba(11,20,32,.94); }
+      }
+    </style>
+    <style>
+      :root{
+        --ink:#10291a; --ink2:#2c4434;
+        --mist:#e7ebe8; --paper:#f6f7f4;
+        --lime:#c6f35c; --lime2:#a9dd3a;
+        --glass:rgba(244,247,243,.16); --line:rgba(255,255,255,.28);
+        --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+        --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+      }
+      *{ box-sizing:border-box; margin:0; padding:0; }
+      html, body{ background:var(--mist); }
+      /* overflow-x:clip, NOT hidden: hidden on body turns it into a
+         scroll container in iOS Safari / WKWebView, which silently
+         breaks position:sticky — the stage then scrolls away with the
+         first screen and the whole 640vh story below it is blank.
+         clip prevents sideways scroll without creating a scroll
+         container, so the sticky stage stays pinned on phones. */
+      html, body{ overflow-x:clip; }
+      body{ font-family:var(--sans); color:var(--ink); -webkit-font-smoothing:antialiased; }
+      a{ color:inherit; text-decoration:none; }
+      .mono{ font-family:var(--mono); text-transform:uppercase; letter-spacing:.14em; font-size:11px; }
+      .chip{ display:inline-flex; align-items:center; justify-content:center; height:22px; padding:0 9px;
+        background:var(--lime); color:var(--ink); border-radius:3px; font-family:var(--mono);
+        font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; white-space:nowrap; }
+
+      /* ---------- Nav ---------- */
+      nav{ position:fixed; top:0; left:0; right:0; z-index:50; display:flex;
+        justify-content:space-between; align-items:center; gap:16px; padding:14px 34px;
+        background:rgba(231,235,232,.88); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+        border-bottom:1px solid rgba(16,41,26,.10); box-shadow:0 10px 30px rgba(16,41,26,.08); }
+      body.night nav{ background:rgba(10,20,32,.88); border-bottom-color:rgba(255,255,255,.14);
+        box-shadow:0 10px 30px rgba(0,0,0,.35); }
+      .logo{ display:flex; align-items:center; gap:2px; font-weight:600; font-size:21px; letter-spacing:-.02em; flex:none; min-width:0; white-space:nowrap; }
+      .logo svg{ width:26px; height:26px; flex:none; }
+      .logo .thin{ font-weight:400; color:#5c6f62; margin-left:.12em; }
+      .menu{ display:flex; gap:30px; }
+      .menu a{ font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+        display:inline-flex; align-items:center; gap:7px; min-height:32px; transition:color .25s; }
+      .menu a:hover{ color:var(--lime2); }
+      .menu a .chev, .talk a .chev{ width:6px; height:6px; border-right:1.3px solid currentColor; border-bottom:1.3px solid currentColor;
+        transform:translateY(-2px) rotate(45deg); }
+      .talk{ display:inline-flex; align-items:center; gap:18px; font-family:var(--mono);
+        font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; min-height:32px; flex:none; }
+      .talk a{ display:inline-flex; align-items:center; gap:7px; min-height:32px; transition:color .25s; white-space:nowrap; }
+      .talk a:hover{ color:var(--lime2); }
+      .talk .sq{ width:20px; height:20px; background:var(--lime); border-radius:3px; color:var(--ink);
+        display:flex; align-items:center; justify-content:center; font-size:14px; transition:transform .3s; }
+      .talk:hover .sq{ transform:translateX(3px); }
+      .mode-btn{ display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px;
+        background:rgba(255,255,255,.35); border:1px solid rgba(16,41,26,.28); color:var(--ink);
+        backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); cursor:pointer;
+        font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+        transition:background .4s, color .4s, border-color .4s; }
+      .mode-btn svg{ width:13px; height:13px; flex:none; }
+      .mode-btn .ic-sun{ display:none; }
+      .mode-btn .mb-label{ display:inline-flex; align-items:center; }
+      .mode-btn[data-mode="auto"]::after{ content:""; width:6px; height:6px; border-radius:50%; background:var(--lime2); flex:none; box-shadow:0 0 0 2px rgba(169,221,58,.22); }
+      body.night .mode-btn{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.38); color:#eef4fb; }
+      body.night .mode-btn .ic-moon{ display:none; }
+      body.night .mode-btn .ic-sun{ display:inline-flex; }
+      a:focus-visible, button:focus-visible{ outline:2px solid var(--lime2); outline-offset:3px; }
+
+      /* ---------- Scroll story ---------- */
+      #story{ position:relative; height:640vh; }
+      .stage{ position:-webkit-sticky; position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden; background:#dfe3e0; }
+      .cam{ position:absolute; inset:-9% -3% -3%; will-change:transform; z-index:1; }
+      /* Night wash: one deep-blue night grade over ALL stage imagery
+         (canvas video frames, fog, rocks) so every scroll page matches
+         the first page's night look, not just the hero plate. Text
+         layers (.layer z-index 8) sit above it and stay crisp. */
+      .night-wash{ position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0; transition:opacity .6s;
+        background:
+          radial-gradient(120% 90% at 50% 0%, rgba(20,48,96,.20), rgba(20,48,96,0) 60%),
+          linear-gradient(180deg, rgba(6,15,32,.34), rgba(9,22,46,.28) 42%, rgba(4,10,22,.40)); }
+      body.night .night-wash{ opacity:.8; }
+      .cam canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+      .cam .plate{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+      .mist{ position:absolute; inset:-10%; pointer-events:none; will-change:transform;
+        background:
+          radial-gradient(40% 30% at 20% 80%, rgba(255,255,255,.55), transparent 70%),
+          radial-gradient(35% 25% at 85% 30%, rgba(255,255,255,.4), transparent 70%);
+        animation:drift 18s ease-in-out infinite alternate; }
+      @keyframes drift{ to{ transform:translate3d(4%,-2%,0); } }
+
+      /* Drifting clouds */
+      .clouds{ position:absolute; inset:0; pointer-events:none; }
+      .cloud{ position:absolute; left:0; border-radius:50%; will-change:transform;
+        filter:blur(7px) drop-shadow(0 14px 16px rgba(88,110,124,.28));
+        background:
+          radial-gradient(38% 62% at 32% 58%, rgba(255,255,255,.98), rgba(255,255,255,0) 70%),
+          radial-gradient(30% 55% at 55% 42%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+          radial-gradient(34% 58% at 74% 60%, rgba(255,255,255,.97), rgba(255,255,255,0) 70%),
+          radial-gradient(46% 52% at 50% 72%, rgba(178,198,212,.65), rgba(178,198,212,0) 72%);
+        animation:cloudDrift linear infinite; }
+      .cl1{ top:3%;  width:46vw; height:21vh; opacity:.95; animation-duration:46s; animation-delay:-9s; }
+      .cl2{ top:15%; width:32vw; height:15vh; opacity:.88; animation-duration:34s; animation-delay:-21s; }
+      .cl3{ top:30%; width:54vw; height:23vh; opacity:.92; animation-duration:58s; animation-delay:-37s; }
+      .cl4{ top:56%; width:38vw; height:17vh; opacity:.78; animation-duration:40s; animation-delay:-14s; }
+      .cl5{ top:76%; width:50vw; height:21vh; opacity:.85; animation-duration:52s; animation-delay:-30s; }
+      @keyframes cloudDrift{
+        from{ transform:translate3d(-58vw,0,0); }
+        50%{ transform:translate3d(28vw,-1.6vh,0); }
+        to{ transform:translate3d(114vw,0,0); } }
+      /* Decoder-friendly size, parked behind the camera layer (z-index:1):
+         a 2x2 opacity:0 video can be throttled / never decoded by iOS
+         Safari & WKWebView, which starves the frame cache below */
+      #push{ position:absolute; left:0; bottom:0; width:320px; height:180px; opacity:.01; z-index:0; pointer-events:none; }
+      .layer{ position:absolute; inset:0; pointer-events:none; z-index:8; }
+      .layer > *{ pointer-events:auto; }
+
+      /* Fog bank */
+       .fog{ will-change:transform,opacity; position:absolute; left:-8vw; top:-6vh; width:56vw; height:60vh; visibility:hidden; opacity:0; pointer-events:none; z-index:3;
+        -webkit-mask-image:radial-gradient(ellipse 52% 48% at 46% 46%, #000 44%, rgba(0,0,0,.7) 64%, transparent 100%);
+        mask-image:radial-gradient(ellipse 52% 48% at 46% 46%, #000 44%, rgba(0,0,0,.7) 64%, transparent 100%); }
+      .fog div{ position:absolute; inset:0; }
+      .fog .f0{ background:radial-gradient(60% 55% at 40% 45%, #d9dddd, #cfd4d4 60%, #c9cfcf); filter:blur(10px); }
+      .fog .f1{ inset:-20%; opacity:.55; filter:blur(14px); will-change:transform; animation:fogA 26s ease-in-out infinite alternate;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='460'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.014' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.74 0 0 0 0 0.78 0 0 0 0 0.79 0 0 0 1.4 -0.7'/%3E%3C/filter%3E%3Crect width='700' height='460' filter='url(%23n)'/%3E%3C/svg%3E"); }
+      .fog .f2{ inset:-20%; opacity:.9; filter:blur(8px); will-change:transform; animation:fogB 19s ease-in-out infinite alternate;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='460'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.009' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.92 0 0 0 0 0.92 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='700' height='460' filter='url(%23n)'/%3E%3C/svg%3E"); }
+      @keyframes fogA{ to{ transform:translate3d(6%,3%,0) scale(1.08); } }
+      @keyframes fogB{ to{ transform:translate3d(-7%,-2%,0) scale(1.12); } }
+
+      /* Floating rocks */
+      .rock{ position:absolute; overflow:hidden; pointer-events:none; z-index:3; will-change:transform; }
+      .rock .bob{ position:absolute; inset:0; will-change:transform; animation:bob 7s ease-in-out infinite alternate; }
+      /* Each rock is its own transparent PNG cutout (no sprite sheet, no
+         WebP alpha) so phones can never paint a black box behind it */
+      .rock img{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+      @keyframes bob{ from{ transform:translateY(-1.2%) rotate(-1.2deg); } to{ transform:translateY(1.6%) rotate(1.4deg); } }
+      .rk1{ left:auto; right:4.5%; top:10%; width:7.5vw; aspect-ratio:260/295; }
+      .rk1 .bob{ animation-duration:6s; }
+      .rk3{ left:80%; top:58%; width:14vw; aspect-ratio:265/270; }
+      .rk3 .bob{ animation-duration:8.5s; animation-delay:-3s; }
+
+      /* Hero */
+      .hero-copy{ position:absolute; left:34px; right:auto; width:max-content; max-width:46vw; text-align:left; will-change:transform,opacity; }
+      .hero-copy h1{ font-weight:500; line-height:.92; letter-spacing:-.045em; margin-top:18px; color:var(--ink); }
+      .hero-copy h1 .line{ display:block; overflow:hidden; padding-bottom:.14em; margin-bottom:-.08em; white-space:nowrap; }
+      .hero-copy h1 .line > span{ display:inline-block; transform:translateY(112%); animation:rise 1.1s cubic-bezier(.2,.8,.2,1) .15s forwards; }
+      @keyframes rise{ to{ transform:none; } }
+      .hud{ position:absolute; left:53.5%; top:62%; will-change:transform,opacity; }
+      .hud .cross{ position:absolute; left:-44px; top:4px; width:22px; height:22px; }
+      .hud .cross::before, .hud .cross::after{ content:""; position:absolute; background:#fff; }
+      .hud .cross::before{ left:50%; top:0; width:1px; height:100%; }
+      .hud .cross::after{ top:50%; left:0; height:1px; width:100%; }
+      .hud .frame{ position:absolute; left:-8px; top:-8px; right:-14px; bottom:-10px; border:1px solid rgba(255,255,255,.55);
+        clip-path:polygon(0 0,14px 0,14px 1px,1px 1px,1px 14px,0 14px, 0 100%,14px 100%,14px calc(100% - 1px),1px calc(100% - 1px),1px calc(100% - 14px),0 calc(100% - 14px), 100% 100%,calc(100% - 14px) 100%,calc(100% - 14px) calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(100% - 14px),100% calc(100% - 14px), 100% 0,calc(100% - 14px) 0,calc(100% - 14px) 1px,calc(100% - 1px) 1px,calc(100% - 1px) 14px,100% 14px); }
+      .hud pre{ font-family:var(--mono); font-size:11px; letter-spacing:.12em; line-height:1.65; color:#fff;
+        text-shadow:0 1px 6px rgba(0,0,0,.35); margin-top:12px; font-weight:400; }
+
+      .caption{ position:absolute; left:34px; bottom:34px; padding-left:16px; border-left:2px solid var(--lime);
+        font-family:var(--mono); font-size:11.5px; line-height:1.75; letter-spacing:.13em; text-transform:uppercase; color:var(--ink2);
+        text-shadow:0 0 14px rgba(255,255,255,.9), 0 0 4px rgba(255,255,255,.9); }
+      .hint{ position:absolute; right:34px; bottom:36px; display:flex; align-items:center; gap:12px;
+        font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink2); }
+      .hint .circ{ width:20px; height:20px; border:1.3px solid var(--ink2); border-radius:50%;
+        display:flex; align-items:center; justify-content:center; }
+      .hint .circ i{ width:5px; height:5px; border-right:1.3px solid var(--ink2); border-bottom:1.3px solid var(--ink2);
+        transform:rotate(45deg); animation:nudge 1.6s ease-in-out infinite; }
+      @keyframes nudge{ 0%,100%{ transform:rotate(45deg) translate(0,0); } 50%{ transform:rotate(45deg) translate(2px,2px); } }
+
+      /* Vision */
+      .vision{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(820px,90vw);
+        text-align:center; color:#fff; visibility:hidden; }
+      .vision h2{ font-weight:500; font-size:clamp(34px,4.6vw,70px); line-height:1; letter-spacing:-.04em; margin:18px 0 20px;
+        text-shadow:0 2px 40px rgba(10,30,15,.55), 0 1px 3px rgba(10,30,15,.3); }
+      .vision h2 .w{ display:inline-block; will-change:transform,opacity; }
+      .vision p{ font-size:16px; line-height:1.45; text-shadow:0 1px 14px rgba(10,30,15,.7); }
+
+      /* Accounting + hotspots */
+      .acct{ position:absolute; left:34px; top:14vh; width:min(560px,86vw); color:var(--ink);
+        font-size:clamp(20px,1.9vw,29px); line-height:1.16; letter-spacing:-.02em; font-weight:500;
+        text-shadow:0 0 24px rgba(255,255,255,.8); visibility:hidden; }
+      .acct .w{ display:inline-block; }
+      .chain{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; visibility:hidden; }
+      .chain polyline{ fill:none; stroke-linecap:round; stroke-linejoin:round; }
+      .chain .glow{ stroke:rgba(228,244,232,.30); stroke-width:7; }
+      .chain .core{ stroke:#f0f7ef; stroke-width:2; filter:drop-shadow(0 0 5px rgba(235,250,238,.95)); }
+      .hot{ position:absolute; display:flex; align-items:center; gap:0; visibility:hidden; will-change:transform; }
+      .h1{ left:9%; top:57%; } .h2{ left:29%; top:51%; } .h3{ left:50%; top:48%; }
+      .h4{ left:57%; top:71%; } .h5{ left:66%; top:57%; }
+      .hot .dot[hidden]{ display:none; }
+      .hot .dot{ width:22px; height:22px; flex:none; border-radius:50%; background:var(--lime); cursor:pointer;
+        border:2px solid rgba(234,255,247,.92); box-shadow:0 0 10px rgba(235,250,238,.9), 0 0 22px rgba(198,243,92,.5);
+        position:relative; display:flex; align-items:center; justify-content:center; padding:0; min-height:22px;
+        animation:ping 2.4s ease-out infinite; transition:transform .25s; }
+      .hot .dot::before, .hot .dot::after{ content:""; position:absolute; background:var(--ink); }
+      .hot .dot::before{ width:10px; height:1.4px; }
+      .hot .dot::after{ width:1.4px; height:10px; }
+      .hot .dot:hover{ transform:scale(1.15); }
+      @keyframes ping{ 0%{ box-shadow:0 0 0 0 rgba(235,250,238,.55), 0 0 10px rgba(235,250,238,.9); } 70%{ box-shadow:0 0 0 14px rgba(235,250,238,0), 0 0 10px rgba(235,250,238,.9); } 100%{ box-shadow:0 0 0 0 rgba(235,250,238,0), 0 0 10px rgba(235,250,238,.9); } }
+      .hot .wire{ width:18px; height:2px; flex:none; border-radius:2px;
+        background:linear-gradient(90deg,#f0f7ef,#c6f35c); box-shadow:0 0 7px rgba(235,250,238,.9); }
+      .hot.flip .wire{ background:linear-gradient(90deg,#c6f35c,#f0f7ef); }
+      .hot{ width:max-content; max-width:calc(100vw - 16px); }
+      .hot .lab{ background:rgba(246,248,245,.72); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+        border-radius:4px; padding:6px 9px; min-height:30px; display:flex; flex-direction:column; justify-content:center;
+        width:max-content; flex:none;
+        font-family:var(--mono); font-size:10.5px; letter-spacing:.14em;
+        text-transform:uppercase; color:var(--ink); overflow:hidden; white-space:nowrap; }
+      .hot.flip{ flex-direction:row-reverse; }
+      /* Sublabel collapsed in BOTH dimensions: with only max-height:0 its
+         long nowrap text still set the label width, stretching every label
+         into a wide empty bar that overlapped its neighbour (Max phone
+         screenshot 2026-12-15). Collapsed = title-width only. */
+      .hot .lab em{ display:block; font-style:normal; color:#4f8a12; max-height:0; max-width:0; opacity:0;
+        overflow:hidden; transition:max-height .45s, max-width .45s, opacity .3s; white-space:nowrap; }
+      @media (min-width:1024px){
+        .hot:hover .lab em, .hot.on .lab em{ max-height:20px; max-width:260px; opacity:1; }
+      }
+
+      /* Station */
+      .cred{ position:absolute; left:34px; top:13vh; max-width:380px; color:var(--ink);
+        font-size:clamp(22px,2vw,30px); line-height:1.08; letter-spacing:-.025em; font-weight:500;
+        text-shadow:0 0 24px rgba(255,255,255,.8); visibility:hidden; will-change:transform,opacity; }
+      .cred .tag{ display:flex; width:max-content; background:var(--lime); color:var(--ink); font-family:var(--mono);
+        font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; padding:4px 8px; border-radius:3px; margin-bottom:14px; }
+      .card{ position:absolute; left:38%; top:38vh; width:250px; padding:18px; border-radius:12px; color:#fff; overflow:hidden;
+        background:rgba(26,42,32,.48); border:1px solid rgba(255,255,255,.45);
+        box-shadow:0 16px 36px rgba(10,26,16,.22), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(255,255,255,.14);
+        visibility:hidden; will-change:transform,opacity; }
+      .card h3{ font-size:15px; font-weight:500; line-height:1.25; }
+      .card .note{ font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; opacity:.7; margin-top:5px; }
+      .card .big{ font-size:46px; font-weight:500; letter-spacing:-.04em; margin-top:10px; line-height:1; }
+      .card .big small{ font-family:var(--mono); font-size:10px; letter-spacing:.1em; margin-left:4px; }
+      .card .plus{ position:absolute; right:16px; top:96px; background:var(--lime); color:var(--ink); border-radius:3px;
+        font-family:var(--mono); font-size:10px; letter-spacing:.1em; padding:3px 7px; }
+      /* The sparkline always fits the card's inner width — its fixed
+         220px attribute width used to spill past the right edge on
+         narrow cards (phones/tablets), taking the line out of the box */
+      .card svg{ display:block; width:100%; max-width:100%; height:auto; margin-top:12px; overflow:hidden; }
+      .card .foot{ font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; opacity:.75; margin-top:8px;
+        display:flex; justify-content:space-between; }
+      .feats{ position:absolute; right:34px; top:30vh; width:min(400px,36vw); padding:6px 16px; border-radius:12px;
+        background:rgba(246,248,245,.55);
+        border:1px solid rgba(255,255,255,.65);
+        box-shadow:0 16px 36px rgba(16,41,26,.16), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.2); }
+      .feats .row{ display:grid; grid-template-columns:30px 1fr 16px; gap:8px; align-items:center; width:100%;
+        padding:11px 0; border-bottom:1px solid rgba(16,41,26,.14); font-family:var(--mono); font-size:11px;
+        letter-spacing:.12em; text-transform:uppercase; color:var(--ink); background:none; border-top:none; border-left:none; border-right:none;
+        text-align:left; cursor:pointer; transition:color .3s, padding-left .3s; }
+      .feats .row:last-child{ border-bottom:none; }
+      .feats .row .idx{ opacity:.6; }
+      .feats .row .arr{ transition:transform .3s; }
+      .feats .row:hover, .feats .row.on{ color:#4f8a12; padding-left:6px; }
+      .feats .row:hover .arr, .feats .row.on .arr{ transform:translateX(4px); }
+
+      .prog{ position:absolute; left:50%; bottom:22px; transform:translateX(-50%); width:120px; height:2px; z-index:9;
+        background:rgba(16,41,26,.18); border-radius:2px; overflow:hidden; }
+      .prog i{ display:block; height:100%; background:var(--lime2); transform-origin:left; transform:scaleX(0); }
+
+      /* ---------- Solutions ---------- */
+      #sol{ position:relative; z-index:5; margin-top:-30vh; background:#fff; border-radius:22px 22px 0 0;
+        padding:104px 34px 40px; box-shadow:0 -30px 60px rgba(16,41,26,.12); scroll-margin-top:72px; }
+      .sol-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; }
+      .sol-head h2{ font-weight:500; font-size:clamp(34px,3.9vw,58px); line-height:1; letter-spacing:-.04em;
+        max-width:640px; margin-top:20px; color:var(--ink); }
+      .sol-head p{ font-size:15px; line-height:1.55; max-width:360px; color:#4a5a4f; }
+      .now-head{ margin-top:88px; scroll-margin-top:96px; }
+      .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:54px; }
+      .scard{ position:relative; height:440px; border-radius:14px; overflow:hidden; background:#1b3122; color:#fff;
+        display:block;
+        border:1px solid rgba(255,255,255,.5);
+        box-shadow:0 18px 40px rgba(16,41,26,.20), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.14); }
+      .scard .bg{ position:absolute; inset:0; background-size:cover; background-position:50% 50%; transition:transform 1.2s cubic-bezier(.2,.8,.2,1); }
+      .scard:hover .bg{ transform:scale(1.07); }
+      /* Clear glass layer over the photo (transparent tint, no frost) */
+      .scard .shade{ position:absolute; inset:0;
+        background:linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.03) 38%, rgba(10,25,15,.26) 62%, rgba(10,25,15,.68)); }
+      .scard .top{ position:absolute; top:18px; left:18px; right:18px; display:flex; justify-content:space-between; align-items:center; }
+      .scard .bracket{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+      .scard .go{ width:28px; height:28px; border-radius:50%; background:var(--lime); color:var(--ink);
+        display:flex; align-items:center; justify-content:center; font-size:15px; transition:transform .4s; }
+      .scard:hover .go{ transform:rotate(-45deg); }
+      .scard .bot{ position:absolute; left:18px; right:18px; bottom:16px; padding:0;
+        background:transparent; border:none; box-shadow:none; border-radius:0; }
+      body.night .scard .bot{ background:transparent; border:none; box-shadow:none; }
+      .scard h3{ font-size:25px; font-weight:500; letter-spacing:-.03em; line-height:1.05;
+        text-shadow:0 1px 10px rgba(0,0,0,.55), 0 2px 28px rgba(0,0,0,.45); }
+      .scard .bot p{ text-shadow:0 1px 8px rgba(0,0,0,.6), 0 1px 20px rgba(0,0,0,.45); }
+      .scard .bot p{ font-size:13.5px; line-height:1.5; max-height:0; overflow:hidden; opacity:0; transition:max-height .6s, opacity .6s, margin .6s; }
+      .scard:hover .bot p, .scard:focus-within .bot p{ max-height:80px; opacity:.92; margin-top:10px; }
+      .projects{ display:grid; grid-template-columns:repeat(3,1fr); gap:0 48px; margin-top:60px; border-top:1px solid #e0e5e0; }
+      .proj{ display:grid; grid-template-columns:44px 1fr; gap:14px; padding:26px 0 24px; border-bottom:1px solid #e0e5e0; }
+      .proj .pidx{ font-family:var(--mono); font-size:12px; letter-spacing:.12em; color:#4f8a12; padding-top:7px; }
+      .proj h3{ font-size:24px; font-weight:500; letter-spacing:-.03em; color:var(--ink); }
+      .proj p{ font-size:14.5px; line-height:1.55; color:#4a5a4f; margin-top:7px; max-width:440px; }
+
+      /* ---------- Who / How / Now / FAQ / CTA ---------- */
+      .sec-head{ margin-top:96px; scroll-margin-top:96px; }
+      .who{ margin-top:48px; border-top:1px solid #e0e5e0; }
+      .who-row{ display:grid; grid-template-columns:44px 1fr 1.1fr 1.3fr; gap:14px 32px;
+        padding:30px 0 28px; border-bottom:1px solid #e0e5e0; align-items:start; }
+      .who-row .pidx{ font-family:var(--mono); font-size:12px; letter-spacing:.12em; color:#4f8a12; padding-top:8px; }
+      .who-row h3{ font-size:24px; font-weight:500; letter-spacing:-.03em; line-height:1.1; color:var(--ink); }
+      .who-row .prob{ font-size:15px; line-height:1.55; color:#4a5a4f; padding-top:3px; }
+      .who-row .fix{ font-size:15px; line-height:1.55; color:var(--ink2); padding-top:3px; }
+      .who-row .fix span{ display:block; font-family:var(--mono); font-size:10px; letter-spacing:.14em;
+        text-transform:uppercase; color:#4f8a12; margin-bottom:7px; }
+      .steps{ list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+        margin-top:52px; border-top:1px solid #e0e5e0; }
+      .steps li{ padding:28px 28px 6px 0; position:relative; }
+      .steps li::before{ content:""; position:absolute; top:-1px; left:0; width:44px; height:2px; background:var(--lime2); }
+      .steps .sidx{ font-family:var(--mono); font-size:12px; letter-spacing:.12em; color:#4f8a12; }
+      .steps h3{ font-size:26px; font-weight:500; letter-spacing:-.03em; color:var(--ink); margin:12px 0 9px; }
+      .steps p{ font-size:14.5px; line-height:1.55; color:#4a5a4f; }
+      .now-strip{ margin-top:88px; display:flex; align-items:center; gap:28px; flex-wrap:wrap;
+        padding:22px 26px; border-radius:14px; background:#eef3ea; border:1px solid #dde6d8; }
+      .now-strip ul{ list-style:none; display:flex; gap:14px 36px; flex-wrap:wrap; }
+      .now-strip li{ display:flex; align-items:center; gap:10px; font-size:14.5px; color:var(--ink2); }
+      .now-strip li i{ width:7px; height:7px; border-radius:50%; background:var(--lime2); flex:none;
+        box-shadow:0 0 0 3px rgba(169,221,58,.25); }
+      .faq{ margin-top:44px; border-top:1px solid #e0e5e0; max-width:920px; }
+      .faq details{ border-bottom:1px solid #e0e5e0; }
+      .faq summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+        gap:20px; padding:22px 2px; font-size:19px; font-weight:500; letter-spacing:-.02em; color:var(--ink); }
+      .faq summary::-webkit-details-marker{ display:none; }
+      .faq summary:hover{ color:#4f8a12; }
+      .faq .fx{ position:relative; width:26px; height:26px; flex:none; border-radius:50%;
+        border:1px solid rgba(16,41,26,.28); transition:transform .35s, background .35s; }
+      .faq .fx::before, .faq .fx::after{ content:""; position:absolute; left:50%; top:50%; background:var(--ink); }
+      .faq .fx::before{ width:11px; height:1.4px; transform:translate(-50%,-50%); }
+      .faq .fx::after{ width:1.4px; height:11px; transform:translate(-50%,-50%); }
+      .faq details[open] .fx{ transform:rotate(45deg); background:var(--lime); border-color:var(--lime); }
+      .faq details p{ font-size:15px; line-height:1.6; color:#4a5a4f; max-width:720px; padding:0 46px 24px 2px; }
+      .cta{ margin-top:96px; padding:64px 48px; border-radius:18px;
+        background:linear-gradient(160deg,#1b3122,#10291a); color:#f2f7ec; overflow:hidden; position:relative;
+        display:grid; grid-template-columns:1fr 1.1fr; gap:28px 64px; align-items:center; scroll-margin-top:96px; }
+      .cta::before{ content:""; position:absolute; inset:0; pointer-events:none;
+        background:radial-gradient(55% 80% at 18% 0%, rgba(198,243,92,.20), transparent 70%); }
+      .cta-copy{ position:relative; }
+      .cta h2{ font-weight:500; font-size:clamp(30px,3.6vw,52px); line-height:1.02; letter-spacing:-.04em; }
+      .cta-copy p{ margin-top:16px; font-size:15.5px; line-height:1.55; color:#c9d8c4; max-width:400px; }
+      /* Inquiry form — floating labels: the label sits inside the box
+         while it is empty, then floats up small onto the top border
+         (border notched behind it) on focus / once filled */
+      .inq{ position:relative; background:#fff; border-radius:14px; padding:30px 28px 24px; color:var(--ink);
+        box-shadow:0 24px 50px rgba(4,14,8,.35); }
+      .inq h3{ font-size:20px; font-weight:500; letter-spacing:-.02em; }
+      .inq .inq-sub{ font-size:13.5px; line-height:1.5; color:#4a5a4f; margin:6px 0 22px; }
+      .field{ position:relative; margin-bottom:18px; }
+      .field input, .field select, .field textarea{ width:100%; font-family:var(--sans); font-size:15.5px;
+        color:var(--ink); background:#fff; border:1.5px solid #ccd6cc; border-radius:9px;
+        padding:15px 14px; outline:none; transition:border-color .25s; appearance:none; -webkit-appearance:none; }
+      .field textarea{ min-height:96px; resize:vertical; line-height:1.45; }
+      .field input:focus, .field select:focus, .field textarea:focus{ border-color:#7fb32e; }
+      .field label{ position:absolute; left:9px; top:50%; transform:translateY(-50%); padding:0 5px;
+        font-size:15px; color:#6a7a6f; background:#fff; pointer-events:none; white-space:nowrap;
+        transition:top .22s, font-size .22s, color .22s, letter-spacing .22s; }
+      .field textarea + label{ top:24px; }
+      .field input:focus + label, .field input:not(:placeholder-shown) + label,
+      .field textarea:focus + label, .field textarea:not(:placeholder-shown) + label,
+      .field select + label{ top:0; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+        font-family:var(--mono); color:#4f8a12; }
+      .field select{ cursor:pointer; padding-right:38px; }
+      .field .sel-chev{ position:absolute; right:15px; top:50%; width:8px; height:8px; pointer-events:none;
+        border-right:1.6px solid #4a5a4f; border-bottom:1.6px solid #4a5a4f; transform:translateY(-70%) rotate(45deg); }
+      .inq-btn{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+        padding:16px 28px; border:none; border-radius:999px; background:var(--lime); color:var(--ink);
+        font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+        cursor:pointer; transition:background .35s, transform .35s, opacity .35s, filter .35s, box-shadow .45s; }
+      .inq-btn:hover:not(:disabled){ background:#d6ff7a; transform:translateY(-2px); }
+      .inq-btn:disabled{ opacity:.38; cursor:not-allowed; transform:none; filter:grayscale(.55); }
+      .inq-btn:not(:disabled){ background:#d6ff7a; box-shadow:0 0 0 1px rgba(198,243,92,.65), 0 8px 28px rgba(198,243,92,.45), 0 0 22px rgba(198,243,92,.55); }
+      .inq-btn.lit{ animation:inqLit .9s ease-out 1; }
+      @keyframes inqLit{ 0%{ box-shadow:0 0 0 0 rgba(214,255,122,.0), 0 0 0 rgba(214,255,122,0); transform:scale(1); }
+        35%{ box-shadow:0 0 0 6px rgba(214,255,122,.35), 0 10px 36px rgba(214,255,122,.75), 0 0 42px rgba(214,255,122,.9); transform:scale(1.018); }
+        100%{ box-shadow:0 0 0 1px rgba(198,243,92,.65), 0 8px 28px rgba(198,243,92,.45), 0 0 22px rgba(198,243,92,.55); transform:scale(1); } }
+      @media (prefers-reduced-motion: reduce){ .inq-btn.lit{ animation:none; } }
+      .inq-note{ margin-top:14px; font-size:12.5px; line-height:1.5; color:#6a7a6f; text-align:center; }
+      .inq-fallback{ margin-top:12px; text-align:center; }
+      .inq-fallback[hidden]{ display:none; }
+      .inq-fallback p{ font-size:12.5px; line-height:1.5; color:#6a7a6f; margin-bottom:10px; }
+      .inq-copy{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border-radius:999px; border:1px solid rgba(20,40,30,.25); background:transparent; color:inherit; font:inherit; font-size:13px; cursor:pointer; }
+      body.night .inq-fallback p{ color:#8fa6ba; }
+      body.night .inq-copy{ border-color:rgba(255,255,255,.35); }
+      body.night .inq{ background:#101c2a; color:#eef4fb; }
+      body.night .inq .inq-sub{ color:#a9bfd2; }
+      body.night .field input, body.night .field select, body.night .field textarea{
+        background:#101c2a; color:#eef4fb; border-color:rgba(255,255,255,.28); }
+      body.night .field label{ background:#101c2a; color:#8fa6ba; }
+      body.night .field input:focus + label, body.night .field input:not(:placeholder-shown) + label,
+      body.night .field textarea:focus + label, body.night .field textarea:not(:placeholder-shown) + label,
+      body.night .field select + label{ color:#a9dd3a; }
+      body.night .field .sel-chev{ border-color:#a9bfd2; }
+      body.night .inq-note{ color:#8fa6ba; }
+      /* SAMPLE 0824: inquiry variants A/B, brand card box removed */
+      .variant-tag{ position:absolute; top:18px; left:18px; z-index:2; display:inline-flex; align-items:center; gap:8px;
+        font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+        background:var(--lime); color:var(--ink); border-radius:999px; padding:7px 12px; font-weight:600; }
+      .cta.variant{ padding-top:76px; }
+      .cta.variant + .cta.variant{ margin-top:28px; }
+      .cta-info{ position:relative; color:#c9d8c4; font-size:15px; line-height:1.65; }
+      .cta-info .co{ color:#f2f7ec; font-size:20px; font-weight:500; letter-spacing:-.02em; margin-bottom:6px; }
+      .cta-info p{ margin-top:14px; }
+      .talk-btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; margin-top:26px;
+        padding:16px 30px; border-radius:999px; background:var(--lime); color:var(--ink); text-decoration:none;
+        font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:600;
+        transition:background .3s, transform .3s; }
+      .talk-btn:hover{ background:#d6ff7a; transform:translateY(-2px); }
+      .cta-form{ position:relative; }
+      .cta-form h3{ font-size:20px; font-weight:500; letter-spacing:-.02em; color:#f2f7ec; }
+      .cta-form .form-sub{ font-size:13.5px; line-height:1.5; color:#c9d8c4; margin:6px 0 22px; }
+      .cta-form .field input, .cta-form .field textarea{
+        background:rgba(255,255,255,.06); color:#f2f7ec; border-color:rgba(255,255,255,.32); }
+      .cta-form .field input:focus, .cta-form .field textarea:focus{ border-color:var(--lime2); }
+      .cta-form .field label{ background:#17301f; color:#b9cdb2; }
+      .cta-form .field input:focus + label, .cta-form .field input:not(:placeholder-shown) + label,
+      .cta-form .field textarea:focus + label, .cta-form .field textarea:not(:placeholder-shown) + label{ color:var(--lime); }
+      .cta-form .inq-note{ color:#b9cdb2; }
+      .cta-form .inq-fallback p{ color:#b9cdb2; }
+      .cta-form .inq-copy{ border-color:rgba(255,255,255,.4); color:#f2f7ec; }
+      body.night .cta-form .field input, body.night .cta-form .field textarea{
+        background:rgba(255,255,255,.06); color:#f2f7ec; border-color:rgba(255,255,255,.32); }
+      body.night .cta-form .field label{ background:#17301f; color:#b9cdb2; }
+      body.night .cta-form .field input:focus + label, body.night .cta-form .field input:not(:placeholder-shown) + label,
+      body.night .cta-form .field textarea:focus + label, body.night .cta-form .field textarea:not(:placeholder-shown) + label{ color:var(--lime); }
+      @media (max-width:820px){ .cta.variant{ padding-top:72px; } }
+
+      body.night .who, body.night .who-row, body.night .steps, body.night .faq, body.night .faq details{ border-color:rgba(255,255,255,.14); }
+      body.night .who-row h3, body.night .steps h3, body.night .faq summary{ color:#eef4fb; }
+      body.night .who-row .prob, body.night .steps p, body.night .faq details p{ color:#a9bfd2; }
+      body.night .who-row .fix{ color:#d7e5d2; }
+      body.night .who-row .pidx, body.night .steps .sidx, body.night .who-row .fix span{ color:#a9dd3a; }
+      body.night .faq summary:hover{ color:#a9dd3a; }
+      body.night .faq .fx{ border-color:rgba(255,255,255,.35); }
+      body.night .faq .fx::before, body.night .faq .fx::after{ background:#eef4fb; }
+      body.night .faq details[open] .fx::before, body.night .faq details[open] .fx::after{ background:var(--ink); }
+      body.night .now-strip{ background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.14); }
+      body.night .now-strip li{ color:#dbe7f2; }
+      footer{ margin-top:56px; padding:22px 0 26px; border-top:1px solid #e0e5e0; display:flex; justify-content:space-between;
+        gap:16px; flex-wrap:wrap; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:#6a7a6f; }
+
+      /* ---------- Night mode ---------- */
+      .plate-night{ opacity:0; visibility:hidden; }
+      /* SAMPLE 1745 tablet defect: day scene rendered dark with white
+         cloud blobs on Max's Android tablet — a night plate layer was
+         painting over the day plate (clouds sit above plates, so they
+         stayed bright white over the dark layer). Hard-isolate modes:
+         opposite-mode plates and the night wash can never paint,
+         whatever inline opacity a stale frame wrote. */
+      body:not(.night) .plate-night, body:not(.night) .plate-end-night,
+      body:not(.night) .night-wash{ opacity:0 !important; visibility:hidden !important; }
+      /* 1800: #plate by id, NOT .plate — plateNight/plateEndNight also
+         carry class "plate", so body.night .plate hid the night island
+         itself (Max's tablet: night hero empty, only rocks/text; the
+         canvas video frame masked it in VM tests). */
+      body.night #plate, body.night .plate-end{ opacity:0 !important; visibility:hidden !important; }
+      /* Tablet widths: day clouds at desktop size/opacity read as huge
+         white blobs; soften them there (phone/desktop unchanged) */
+      @media (min-width:561px) and (max-width:1400px){
+        .cloud{ opacity:.55 !important; filter:blur(10px); }
+        body.night .cloud{ opacity:.28 !important; filter:blur(9px) brightness(.55); }
+      }
+      /* Final-page plate: the moss scene with the weather station removed,
+         crossfaded over the video's last frames (which still show it) */
+      .plate-end{ opacity:0; visibility:hidden; }
+      body.night .plate-end{ filter:brightness(.62) saturate(.72) hue-rotate(14deg) contrast(1.08); }
+      /* SAMPLE 1422 — ONE change on the clean 1145+1215 base.
+         Max 2026-12-15: night is the SAME daytime site changed to
+         night, no generated video. So night page 2 scrubs the same
+         push.mp4 camera dolly as daytime, night-graded by us:
+         deep-blue grade on the canvas (below) + deep-blue night
+         wash, moss greens kept alive with saturation/contrast —
+         NOT the old grey brightness(.46) wash, NOT a still plate
+         scaled (1356 moss close-up). Foreground rocks + fog pass
+         through page 2 like daytime. Day unchanged. */
+      .plate-end-night{ opacity:0; visibility:hidden; }
+      /* 0045: night end plate gets the hero-night brightness lift —
+         under the .72 night wash it read as a dark moss close-up
+         filling the desktop screen (Max screenshot 2026-12-16) */
+      body.night .plate-end-night{ filter:brightness(1.38) saturate(1.18) contrast(1.06); } /* 0100: was 1.22, still black void on wide desktop */
+      body.night .rk1{ right:auto; left:5%; top:20%; width:17vw; }
+      /* 1820: phone night rock sat on the WHAT WE DO label and over
+         the towers (Max iPhone screenshot) — park it bottom-right,
+         clear of both; pass-by travel/dissolve unchanged */
+      body.night .rk3{ left:78%; top:72%; width:20vw; }
+      @media (min-width:821px){
+        body.night .rk1{ left:9%; top:16%; width:9vw; }
+        body.night .rk3{ left:74%; top:58%; width:15vw; }
+      }
+      body.night .fog{ top:50vh; left:-24vw; width:92vw; height:46vh; }
+      body.night .night-wash{ opacity:.72;
+        background:
+          radial-gradient(130% 95% at 50% 0%, rgba(10,30,80,.40), rgba(10,30,80,0) 62%),
+          linear-gradient(180deg, rgba(3,9,28,.46), rgba(5,15,42,.24) 42%, rgba(2,5,18,.42)); } /* 0100: less black mass */
+      body.night .plate-night{ filter:brightness(1.14) saturate(1.14) contrast(1.06); }
+      body{ transition:background-color .6s; }
+      body.night{ background:#0a1420; }
+      body.night .stage{ background:#0a1420; transition:background-color .6s; }
+      /* SAMPLE 1422 perf: NO filter on the canvas in either mode.
+         The night grade is baked into push-night.mp4 offline
+         (same curves as 1405's SVG grade), so night scrub cost
+         equals daytime. 1405's per-frame SVG filter was the lag. */
+      body.night .cloud{ opacity:.10 !important; }
+      body.night .mist{ opacity:.18; }
+      body.night .stage .fog{ filter:brightness(.40) saturate(.75) hue-rotate(18deg); }
+      body.night .cloud{ opacity:.28; filter:blur(20px) brightness(.6); }
+      body.night .mist{ opacity:.45; }
+      body.night .rock img{ filter:brightness(.62) saturate(1.25) hue-rotate(11deg) contrast(1.12); }
+      body.night .logo{ color:#eef4fb; }
+      body.night .logo .thin{ color:#9db4c8; }
+      body.night .menu a, body.night .talk{ color:#dbe7f2; }
+      body.night .hero-copy h1{ color:#f2f7fc; }
+      body.night .caption, body.night .hint{ color:#c3d4e4; text-shadow:0 1px 10px rgba(2,8,16,.8); }
+      body.night .hint .circ{ border-color:#c3d4e4; }
+      body.night .hint .circ i{ border-color:#c3d4e4; }
+      body.night .acct, body.night .cred{ color:#e8f1f9; text-shadow:0 1px 18px rgba(2,8,16,.75); }
+      body.night .hot .lab{ background:rgba(11,20,32,.78); color:#e8f1f9; }
+      body.night .hot .lab em{ color:#a9dd3a; }
+      body.night .feats{ background:rgba(11,20,32,.48); border-color:rgba(255,255,255,.22);
+        box-shadow:0 16px 36px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.22); }
+      body.night .feats .row{ color:#e8f1f9; border-bottom-color:rgba(255,255,255,.16); }
+      body.night .prog{ background:rgba(255,255,255,.18); }
+      body.night #sol{ background:#0d1622; box-shadow:0 -30px 60px rgba(0,0,0,.45); }
+      body.night .sol-head h2{ color:#eef4fb; }
+      body.night .sol-head p{ color:#a9bfd2; }
+      body.night .projects{ border-top-color:rgba(255,255,255,.14); }
+      body.night .proj{ border-bottom-color:rgba(255,255,255,.14); }
+      body.night .proj h3{ color:#eef4fb; }
+      body.night .proj p{ color:#a9bfd2; }
+      body.night footer{ border-top-color:rgba(255,255,255,.14); color:#7e93a8; }
+      /* Audit fix: footer link tap target >=44px; negative margin keeps layout/visual position unchanged */
+      footer a{ display:inline-flex; align-items:center; min-height:44px; padding:0 6px; margin:-15px -6px; }
+      /* Night reaches every section, not just the hero */
+      html.night{ background:#0a1420; }
+      /* Capability card images stay at full day brightness at night —
+         no darkening filter and no night shade over them; the day
+         shade alone keeps the card text readable */
+      body.night .scard .bg{ filter:none; }
+      body.night .fog{ filter:brightness(.52) saturate(.6) hue-rotate(20deg); }
+      /* The fog bank itself turns deep blue at night, not grey mist */
+      body.night .fog .f0{ background:radial-gradient(60% 55% at 40% 45%, #33465e, #27374c 60%, #1e2c40); }
+      body.night .card{ background:rgba(8,16,26,.55); border-color:rgba(255,255,255,.16); }
+      body.night .cloud{ opacity:.38; filter:blur(9px) brightness(.55); }
+      body.night .vision h2{ text-shadow:0 2px 40px rgba(0,0,0,.8), 0 1px 3px rgba(0,0,0,.5); }
+      body.night .proj .pidx{ color:#a9dd3a; }
+
+      /* ---------- Desktop only: bigger station panels + project lists ----------
+         Phones keep the base sizes above (see max-width:820px below, untouched).
+         On computers — especially wide monitors — the 01–05 project list, the
+         focus card and the lower project rows scale up so they no longer
+         read tiny next to the full-width island. */
+      @media (min-width:821px){
+        .cred{ max-width:480px; }
+        .card{ width:330px; padding:24px; border-radius:16px; }
+        .card h3{ font-size:19px; }
+        .card .note{ font-size:10.5px; }
+        .card .big{ font-size:62px; margin-top:14px; }
+        .card .big small{ font-size:11px; }
+        .card svg{ width:100%; height:auto; margin-top:16px; }
+        .card .foot{ font-size:10.5px; }
+        .feats{ width:min(540px,38vw); padding:10px 22px; border-radius:16px; }
+        .feats .row{ grid-template-columns:38px 1fr 20px; gap:12px; padding:16px 0; font-size:13.5px; }
+        .projects{ gap:0 56px; }
+        .proj h3{ font-size:27px; }
+        .proj p{ font-size:15.5px; }
+        .who-row h3{ font-size:27px; }
+        .who-row .prob, .who-row .fix{ font-size:16px; }
+        .steps p{ font-size:15.5px; }
+        .faq summary{ font-size:21px; }
+        .faq details p{ font-size:16px; }
+      }
+      @media (min-width:1600px){
+        .cred{ max-width:540px; font-size:34px; }
+        .card{ width:390px; padding:28px; }
+        .card h3{ font-size:22px; }
+        .card .big{ font-size:74px; }
+        .feats{ width:620px; padding:12px 26px; right:48px; }
+        .feats .row{ padding:19px 0; font-size:15px; grid-template-columns:42px 1fr 22px; }
+        #sol{ padding:120px 54px 56px; }
+        .sol-head h2{ font-size:64px; max-width:760px; }
+        .sol-head p{ font-size:17px; max-width:430px; }
+        .scard{ height:520px; }
+        .scard h3{ font-size:32px; }
+        .scard .bot p{ font-size:15px; }
+        .who-row{ padding:38px 0 34px; }
+        .who-row h3{ font-size:31px; }
+        .who-row .prob, .who-row .fix{ font-size:17.5px; }
+        .steps h3{ font-size:30px; }
+        .steps p{ font-size:16.5px; }
+        .now-strip li{ font-size:16px; }
+        .faq summary{ font-size:23px; }
+        .faq details p{ font-size:17px; }
+        .proj{ padding:32px 0 30px; }
+        .proj h3{ font-size:31px; }
+        .proj p{ font-size:17px; max-width:520px; }
+        .proj .pidx{ font-size:13px; }
+      }
+      @media (min-width:2100px){
+        .feats{ width:700px; }
+        .feats .row{ padding:22px 0; font-size:16.5px; }
+        .card{ width:440px; padding:32px; }
+        .card .big{ font-size:84px; }
+        .scard{ height:580px; }
+      }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width:820px){
+        /* Slightly denser glass + smaller blur radius on phones: at this
+           opacity the look is the same, but the fixed nav no longer
+           re-blurs the whole moving stage at full radius every frame */
+        nav{ padding:12px 14px; gap:10px; background:rgba(231,235,232,.92);
+          backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+        body.night nav{ background:rgba(10,20,32,.92); }
+        .hot .lab{ background:rgba(246,248,245,.8);
+          backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+        .logo{ font-size:18px; }
+        .talk{ font-size:10.5px; letter-spacing:.08em; gap:12px; }
+        .mode-btn{ padding:5px 9px; }
+        .mode-btn .mb-label{ display:none !important; }
+        /* Push the whole island down on phones so the three landmarks
+           sit below the headline instead of behind it; feather the top
+           edge so the island's sky melts into the page instead of a hard line */
+        .cam{ inset:12vh -3% -3%;
+          -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 6%);
+          mask-image:linear-gradient(to bottom, transparent 0, #000 6%); }
+        .hero-copy{ left:18px; max-width:78vw; }
+        .hero-copy .chip{ font-size:9px; letter-spacing:.07em; padding:0 7px; }
+        .rk1{ width:11vw; top:13.5%; right:4%; }
+        .rk3{ width:30vw; top:70%; }
+        .hero-copy h1 .line{ white-space:normal; }
+        .hud{ left:42%; top:64%; }
+        .hud pre{ font-size:10px; }
+        .caption{ left:18px; right:18px; bottom:76px; }
+        .hint{ right:18px; bottom:44px; }
+        .acct{ left:18px; top:11vh; font-size:19px; line-height:1.22; width:88vw; }
+        .h1{ left:7%; top:60%; } .h2{ left:30%; top:53%; } .h3{ left:57%; top:47%; }
+        .h4{ left:40%; top:78%; } .h5{ left:44%; top:66%; }
+        .hot .lab{ font-size:9.5px; min-height:26px; padding:4px 8px; letter-spacing:.1em; }
+        .hot .wire{ width:12px; }
+        .cred{ left:18px; top:11vh; max-width:80vw; }
+        .card{ left:18px; top:auto; bottom:6vh; width:210px; }
+        .card .big{ font-size:36px; }
+        .feats{ right:18px; top:33vh; bottom:auto; width:46vw; }
+        .feats .row{ font-size:9.5px; grid-template-columns:22px 1fr; }
+        .feats .row .arr{ display:none; }
+        #sol{ padding:88px 18px 30px; }
+        .cards{ grid-template-columns:1fr; }
+        .scard{ height:340px; }
+        .scard .bot p{ max-height:96px; opacity:.94; margin-top:10px; }
+        .projects{ grid-template-columns:1fr; }
+        .sec-head{ margin-top:72px; }
+        .who-row{ grid-template-columns:32px 1fr; gap:8px 12px; padding:24px 0 22px; }
+        .who-row h3{ font-size:21px; }
+        .who-row .prob, .who-row .fix{ grid-column:2; font-size:14.5px; }
+        .steps{ grid-template-columns:1fr 1fr; gap:34px 22px; }
+        .steps li{ padding:22px 0 0; }
+        .steps h3{ font-size:22px; }
+        .now-strip{ margin-top:64px; padding:20px; gap:16px; }
+        .now-strip ul{ flex-direction:column; gap:12px; }
+        .faq summary{ font-size:16.5px; padding:18px 2px; }
+        .faq details p{ padding:0 2px 20px; font-size:14.5px; }
+        .cta{ margin-top:72px; padding:44px 20px 24px; grid-template-columns:1fr; gap:30px; }
+        .inq{ padding:26px 20px 20px; }
+      }
+      /* Intermediate widths: the centred desktop card (left:38%) plus the
+         wide feats panel overlap below ~1450px — pull the card left and
+         narrow the panel so a clear gap always remains between them */
+      @media (min-width:821px) and (max-width:1450px){
+        .card{ left:27%; width:290px; }
+        .feats{ width:min(430px,32vw); }
+      }
+      /* Landscape phones (short viewport): keep the station panels anchored
+         to the edges instead of drifting into the middle of the stage */
+      @media (orientation:landscape) and (max-height:900px){
+        /* Short landscape screens (phones held sideways) fall outside the
+           portrait rules and used to inherit the desktop camera: its -9%
+           top overscan pushed the Petronas spires off the top of the
+           first screen. Anchor the camera below the fixed nav and pin the
+           plates to their top edge so the twin towers — tips included —
+           stay fully in frame, clear of the nav. The canvas video frames
+           get the same top bias in JS (fitY). */
+        .cam{ inset:56px -3% -3%; }
+        .cam .plate{ object-position:50% 0%; }
+        .cred{ top:14vh; max-width:320px; font-size:20px; }
+        .card{ left:24px; right:auto; top:auto; bottom:4vh; width:218px; padding:14px; }
+        .card .big{ font-size:34px; margin-top:6px; }
+        .card svg{ width:186px; height:auto; margin-top:8px; }
+        .feats{ right:24px; left:auto; top:20vh; width:min(360px,38vw); padding:2px 14px; }
+        .feats .row{ padding:8px 0; font-size:10.5px; }
+        .acct{ top:15vh; font-size:17px; line-height:1.2; width:min(500px,82vw); }
+        .vision h2{ font-size:clamp(28px,6vh,44px); }
+        .caption{ bottom:64px; }
+      }
+      /* Landscape tablets / foldables up to 1500px wide and 950px tall:
+         same anchoring — card left, panel right, never centred/overlapping */
+      @media (orientation:landscape) and (max-width:1500px) and (max-height:950px){
+        .card{ left:24px; right:auto; }
+        .feats{ right:24px; left:auto; width:min(380px,38vw); }
+      }
+      /* Desktop / large landscape: the base camera's -9% top overscan
+         pushed the Petronas spire needles up behind the fixed nav
+         (at 1920×1080 the tips sat ~55px from the top, under the
+         ~61px nav bar, so the tower heads looked cut off). Pull the
+         camera down to a -3% top overscan and bias the plates toward
+         their top edge, so the full spires — needles included — sit
+         clear below the nav on the first screen, day and night.
+         Short landscape phones (height ≤600px) keep the 56px anchoring
+         above; the canvas frames get the same 10% top bias in JS. */
+      @media (min-width:821px) and (min-height:601px){
+        .cam{ inset:-3% -3% -3%; }
+        .cam .plate{ object-position:50% 10%; }
+      }
+      /* Portrait phones: the 210px focus card (bottom-left) and the
+         46vw 01–05 panel (right, top:33vh) overlapped in the middle
+         of the stage, hiding the 05 row behind the card. Separate
+         them vertically instead — panel higher and wider (rows wrap
+         less, so it is shorter), card lower — with a clear gap at
+         every phone height, parallax included. dvh units match the
+         100dvh stage when the browser chrome is showing. */
+      @media (max-width:560px) and (orientation:portrait){
+        .cred{ top:10dvh; max-width:86vw; }
+        .feats{ right:18px; top:28dvh; width:min(320px,62vw); padding:6px 16px;
+          background:rgba(246,248,245,.74); }
+        body.night .feats{ background:rgba(11,20,32,.62); }
+        .feats .row{ padding:8px 0; line-height:1.35; }
+        .card{ left:18px; bottom:5dvh; width:min(240px,58vw); padding:16px; }
+        .card svg{ width:100%; height:auto; }
+      }
+      /* Short portrait viewports (browser bars showing): compact both
+         panels so the vertical gap between them survives */
+      @media (max-width:560px) and (orientation:portrait) and (max-height:700px){
+        .cred{ top:9dvh; font-size:20px; }
+        .feats{ top:27dvh; padding:4px 14px; }
+        .feats .row{ padding:6px 0; }
+        .card{ bottom:30px; padding:13px 14px; }
+        .card h3{ font-size:14px; }
+        .card .big{ font-size:32px; margin-top:6px; }
+        .card svg{ width:84%; margin-top:8px; }
+      }
+      @media (max-width:560px) and (orientation:portrait) and (max-height:580px){
+        .cred{ top:8dvh; font-size:18px; }
+        .feats{ top:25dvh; }
+        .feats .row{ padding:4.5px 0; font-size:9px; }
+        .card{ bottom:28px; padding:11px 13px; }
+        .card .big{ font-size:28px; }
+        .card svg{ width:72%; }
+      }
+      @media (max-width:420px){
+        nav{ padding:10px 12px; gap:8px; }
+        .logo{ font-size:17px; }
+        .talk{ gap:10px; font-size:10px; letter-spacing:.06em; }
+        .talk a{ gap:4px; }
+        .talk a .chev{ width:5px; height:5px; }
+        .mode-btn{ padding:5px 8px; }
+      }
+      /* Ambient stage animation pauses while the story is off screen or
+         covered by the content section, so scrolling the lower page never
+         competes with clouds/fog/rocks nobody can see. Pausing (not
+         removing) keeps every animation exactly where it left off. */
+      body.story-off .cloud, body.story-off .mist, body.story-off .fog div,
+      body.story-off .rock .bob, body.story-off .hot .dot,
+      body.story-off .hint .circ i{ animation-play-state:paused; }
+      /* 1422: ambient drift pauses while the scroll loop is actively
+         scrubbing (both modes) — the compositor budget goes to the
+         canvas push; drift resumes the moment scrolling settles. */
+      body.scrubbing .cloud, body.scrubbing .mist, body.scrubbing .fog div,
+      body.scrubbing .rock .bob, body.scrubbing .hot .dot,
+      body.scrubbing .hint .circ i{ animation-play-state:paused; }
+      @media (prefers-reduced-motion: reduce){
+        .mist, .fog .f1, .fog .f2, .rock .bob, .hot .dot, .hint .circ i, .cloud{ animation:none !important; }
+        .hero-copy h1 .line > span{ animation:none; transform:none; }
+      }
+          /* Gradient fade (2026-12-13, Max approved): bottom gradient fade, no hard dividing line */
+      .stage::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:42vh; z-index:6; pointer-events:none;
+        background:linear-gradient(to bottom, rgba(223,227,224,0) 0%, rgba(223,227,224,.55) 55%, #dfe3e0 100%); }
+      body.night .stage::after{ background:linear-gradient(to bottom, rgba(10,20,32,0) 0%, rgba(10,20,32,.38) 55%, rgba(10,20,32,.82) 100%); } /* 0100 */
+
+      /* Gradient melt: melt into next section, no edge line */
+      #sol{ border-radius:0; box-shadow:none; background:linear-gradient(to bottom,rgba(255,255,255,0) 0,#ffffff 420px); }
+      body.night #sol{ background:linear-gradient(to bottom,rgba(13,22,34,0) 0,#0d1622 420px); box-shadow:none; }
+
+      /* Seam clouds: clouds drifting across the seam */
+      .stage::before{ content:""; position:absolute; left:-10%; right:-10%; bottom:-60px; height:380px; z-index:6; -webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%,#000 100%); mask-image:linear-gradient(to bottom,transparent,#000 45%,#000 100%); pointer-events:none; z-index:1;
+        background:
+          radial-gradient(ellipse 34% 62% at 18% 62%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+          radial-gradient(ellipse 42% 70% at 48% 48%, rgba(255,255,255,.65), rgba(255,255,255,0) 70%),
+          radial-gradient(ellipse 36% 60% at 80% 60%, rgba(255,255,255,.7), rgba(255,255,255,0) 70%);
+        filter:blur(26px); animation:seamCloud 26s ease-in-out infinite alternate; }
+      body.night .stage::before{ background:
+          radial-gradient(ellipse 34% 62% at 18% 62%, rgba(150,175,205,.34), rgba(150,175,205,0) 70%),
+          radial-gradient(ellipse 42% 70% at 48% 48%, rgba(150,175,205,.28), rgba(150,175,205,0) 70%),
+          radial-gradient(ellipse 36% 60% at 80% 60%, rgba(150,175,205,.32), rgba(150,175,205,0) 70%); }
+      @keyframes seamCloud{ from{ transform:translateX(-2.5%);} to{ transform:translateX(2.5%);} }
+      @media (prefers-reduced-motion: reduce){ .stage::before{ animation:none; } }
+
+
+@media (min-width:821px){ .faq{ max-width:none; } .faq details p{ max-width:860px; } }
+@media (min-width:821px){ .sol-head{ display:grid; grid-template-columns:1.15fr .85fr; align-items:end; } .sol-head p{ max-width:none; } }
+@media (min-width:821px){ .sol-head{ align-items:start; } .sol-head p{ font-size:16px; line-height:1.65; padding-left:22px; border-left:2px solid #a9dd3a; margin-top:34px; } }
+@media (min-width:1024px) and (max-width:1400px){ .layer .h1{ left:4%; top:64%; } .layer .h2{ left:27%; top:50%; } .layer .h3{ left:52%; top:63%; } .layer .h5{ left:64%; top:50%; } }
+/* Phone + tablet labels = desktop layout, exact (Max 2026-12-15:
+   "phone and tablet labels must match desktop"). Dot centres and
+   tops identical to the measured desktop percentages — dot x
+   19/34/56/85%, tops 61/53/47/62% — no shift up or down. The -11px
+   (half the 22px dot) puts the dot centre, not the container edge, on
+   the percentage; h5 is flip (dot at the container's right end), so it
+   is right-anchored at 15% - 11px to land its dot centre on 85% with
+   the compact label in screen. Compact label + short wire keep all
+   four labels clear of each other down to 360px wide. */
+@media (max-width:1023px){
+  .layer .h1{ left:calc(19% - 11px); top:61%; }
+  .layer .h2{ left:calc(34% - 11px); top:53%; }
+  .layer .h3{ left:calc(56% - 11px); top:47%; }
+  .layer .h5{ left:auto; right:calc(15% - 11px); top:62%; }
+  .hot .lab{ font-size:9.5px; min-height:26px; padding:4px 7px; letter-spacing:.1em; }
+  .hot .wire{ width:10px; }
+}
+</style>
+  </head>
+  <body>
+
+    <nav>
+      <a class="logo" href="#top" aria-label="MaxAI One home">
+        MaxAI<span class="thin">One</span>
+      </a>
+      <span class="talk">
+        <a href="#sol">About <span class="chev"></span></a>
+        <a href="#how">Philosophy <span class="chev"></span></a>
+        <button class="mode-btn" id="modeBtn" type="button" data-mode="auto" aria-pressed="false" aria-label="Auto mode — night from 7pm to 7am" title="Auto: night 7pm–7am local time · Tap to cycle Auto → Night → Day">
+          <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 0 0 10.8 10.8Z" fill="currentColor" /></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" /><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" /></g></svg>
+          <span class="mb-label" id="modeLabel">Auto</span>
+        </button>
+      </span>
+    </nav>
+
+    <main id="top">
+      <section id="story" aria-label="MaxAI One — scroll to fly in">
+        <div class="stage" id="stage">
+          <div class="cam" id="camBack">
+            <canvas id="cv"></canvas>
+            <img class="plate" id="plate" src="../assets/hero-island.webp" srcset="../assets/hero-island-960.webp 960w, ../assets/hero-island-1440.webp 1440w, ../assets/hero-island.webp 1920w" sizes="(orientation: portrait) 177vh, 100vw" fetchpriority="high" decoding="async" alt="A floating island of moss-covered rock drifting in a misty sky — clean miniature Marina Bay Sands, Supertrees and Petronas Twin Towers stand on the moss, with fine lines of green light running through the greenery" />
+            <!-- Later/night plates load on idle or just before they are
+                 needed (see ensurePlate), not in the first paint -->
+            <img class="plate plate-night" id="plateNight" data-src="../assets/hero-island-night.webp" data-srcset="../assets/hero-island-night-960.webp 960w, ../assets/hero-island-night-1440.webp 1440w, ../assets/hero-island-night.webp 1920w" sizes="(orientation: portrait) 177vh, 100vw" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+            <img class="plate plate-end" id="plateEnd" data-src="../assets/island-end.webp" data-srcset="../assets/island-end-960.webp 960w, ../assets/island-end-1440.webp 1440w, ../assets/island-end.webp 1920w" sizes="(orientation: portrait) 177vh, 100vw" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+            <img class="plate plate-end-night" id="plateEndNight" data-src="../assets/island-end-night.webp" data-srcset="../assets/island-end-night-960.webp 960w, ../assets/island-end-night-1440.webp 1440w, ../assets/island-end-night.webp 1920w" sizes="(orientation: portrait) 177vh, 100vw" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+            <div class="mist"></div>
+            <div class="clouds" aria-hidden="true">
+              <div class="cloud cl1"></div>
+              <div class="cloud cl2"></div>
+              <div class="cloud cl3"></div>
+              <div class="cloud cl4"></div>
+              <div class="cloud cl5"></div>
+            </div>
+          </div>
+
+          <video id="push" data-src-day="../assets/push-day.mp4" data-src-night="../assets/push-night.mp4" data-src-fallback="../assets/push.mp4" data-poster="../assets/push-poster.webp" muted playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-hidden="true"></video>
+
+          <div class="fog" id="fog"><div class="f0"></div><div class="f1"></div><div class="f2"></div></div>
+
+          <div class="layer" id="L0">
+            <div class="hero-copy" id="heroCopy">
+              <span class="chip">Digital Design &amp; Technology</span>
+              <h1><span class="line"><span>Design. Build.</span></span><span class="line"><span style="animation-delay:.28s">Create.</span></span></h1>
+            </div>
+          </div>
+
+          <div class="rock rk1" data-x="-0.3" data-y="-0.6" data-d="1.3"><div class="bob"><img src="../assets/rock-1.webp" srcset="../assets/rock-1-260.webp 260w, ../assets/rock-1-390.webp 390w, ../assets/rock-1.webp 520w" sizes="(max-width: 820px) 11vw, 7.5vw" fetchpriority="low" decoding="async" alt="" /></div></div>
+          <div class="rock rk3" data-x="1" data-y="0.55" data-d="1.8"><div class="bob"><img src="../assets/rock-3.webp" srcset="../assets/rock-3-260.webp 260w, ../assets/rock-3-390.webp 390w, ../assets/rock-3.webp 530w" sizes="(max-width: 820px) 30vw, 14vw" fetchpriority="low" decoding="async" alt="" /></div></div>
+
+          <div class="night-wash" aria-hidden="true"></div>
+
+          <div class="layer" id="L1">
+            <div class="hud" id="hud">
+              <span class="cross"></span><span class="frame"></span>
+              <span class="chip">MaxAI One</span>
+              <pre>DESIGN · SOFTWARE
+WEBSITES · CONTENT
+AI EXPLORATION</pre>
+            </div>
+            <p class="caption" id="caption">A Singapore-based digital<br />technology company.</p>
+            <div class="hint" id="hint"><span>Scroll to explore</span><span class="circ"><i></i></span></div>
+          </div>
+
+          <div class="layer" id="L2">
+            <div class="vision" id="vision">
+              <span class="chip" id="visionChip">Our philosophy</span>
+              <h2>
+                <span class="w">Where</span> <span class="w">creativity</span><br />
+                <span class="w">meets</span> <span class="w">technology.</span>
+              </h2>
+              <p id="visionP">Our focus is digital design, software and creative experiences. As technology evolves, we are also exploring how AI can be applied in useful, everyday ways.</p>
+            </div>
+          </div>
+
+          <div class="layer" id="L3">
+            <p class="acct" id="acct">MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI.</p>
+            <svg class="chain" id="chain" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><polyline class="glow" id="chainGlow" points="" vector-effect="non-scaling-stroke" /><polyline class="core" id="chainLine" points="" vector-effect="non-scaling-stroke" /></svg>
+            <div class="hot h1"><button class="dot" type="button" disabled hidden aria-label="Software details"></button><span class="wire"></span><span class="lab">Software<em>Websites &amp; platforms</em></span></div>
+            <div class="hot h2"><button class="dot" type="button" disabled hidden aria-label="Design details"></button><span class="wire"></span><span class="lab">Design<em>Images &amp; content</em></span></div>
+            <div class="hot h3"><button class="dot" type="button" disabled hidden aria-label="AI exploration details"></button><span class="wire"></span><span class="lab">AI<em>Exploration &amp; learning</em></span></div>
+            <div class="hot flip h5"><button class="dot" type="button" disabled hidden aria-label="Singapore details"></button><span class="wire"></span><span class="lab">Singapore<em>Based in Singapore</em></span></div>
+          </div>
+
+          <div class="layer" id="L4">
+            <div class="cred" id="cred">
+              <span class="tag">✕ Base camp · Singapore</span>
+              Digital Design &amp; Technology
+            </div>
+            <div class="card" id="card">
+              <h3>Explore. Design.<br />Build. Evolve.</h3>
+              <p class="note">Our philosophy</p>
+              <p class="big"><span id="cardNum">0</span><small>DIRECTIONS</small></p>
+              <svg width="220" height="70" viewBox="0 0 220 70" aria-hidden="true">
+                <polyline id="spark" points="2,60 30,55 60,57 90,44 120,46 150,30 180,24 210,10" fill="none" stroke="#c6f35c" stroke-width="1.6" />
+                <circle cx="90" cy="44" r="2.4" fill="#fff" /><circle cx="150" cy="30" r="2.4" fill="#fff" />
+                <circle cx="210" cy="10" r="3.4" fill="#c6f35c" />
+              </svg>
+              <p class="foot"><span>SOFTWARE</span><span>DESIGN</span><span>AI</span></p>
+            </div>
+            <div class="feats" id="feats" style="display:none">
+              <button class="row" type="button"><span class="idx">01</span><span>Software, Websites &amp; Platforms</span><span class="arr">→</span></button>
+              <button class="row" type="button"><span class="idx">02</span><span>Design, Images &amp; Content</span><span class="arr">→</span></button>
+              <button class="row" type="button"><span class="idx">03</span><span>AI Exploration &amp; Learning</span><span class="arr">→</span></button>
+              <button class="row" type="button"><span class="idx">04</span><span>Explore. Design. Build. Evolve.</span><span class="arr">→</span></button>
+              <button class="row" type="button"><span class="idx">05</span><span>Singapore — Kuala Lumpur</span><span class="arr">→</span></button>
+            </div>
+          </div>
+
+          <div class="prog"><i id="progBar"></i></div>
+        </div>
+      </section>
+
+      <section id="sol">
+        <div class="sol-head">
+          <div>
+            <span class="chip">About MaxAI One</span>
+            <h2>Where creativity meets technology.</h2>
+          </div>
+          <p>Our focus is digital design, software and creative experiences. As technology evolves, we are also exploring how AI can be applied in useful, everyday ways.</p>
+        </div>
+
+        <div class="cards">
+          <div class="scard">
+            <div class="bg" data-bg="../assets/card-websites.webp" data-bg-sm="../assets/card-websites-800.webp"></div>
+            <div class="shade"></div>
+            <div class="top"><span class="bracket">[ Build ]</span><span class="go">→</span></div>
+            <div class="bot"><h3>Software, Websites<br />&amp; Platforms</h3>
+              <p>Exploring ideas for websites, digital tools, software and thoughtfully designed online experiences.</p></div>
+          </div>
+          <div class="scard">
+            <div class="bg" data-bg="../assets/card-design.webp" data-bg-sm="../assets/card-design-800.webp"></div>
+            <div class="shade"></div>
+            <div class="top"><span class="bracket">[ Create ]</span><span class="go">→</span></div>
+            <div class="bot"><h3>Design, Images<br />&amp; Content</h3>
+              <p>Exploring visual design, images, video and digital creative concepts, with attention to how ideas are communicated.</p></div>
+          </div>
+          <div class="scard">
+            <div class="bg" data-bg="../assets/card-training.webp" data-bg-sm="../assets/card-training-800.webp"></div>
+            <div class="shade"></div>
+            <div class="top"><span class="bracket">[ Learn ]</span><span class="go">→</span></div>
+            <div class="bot"><h3>AI Exploration<br />&amp; Learning</h3>
+              <p>Learning about the practical uses of AI in everyday tools and workflows, and experimenting with new possibilities as they emerge.</p></div>
+          </div>
+        </div>
+
+
+        <div class="sol-head sec-head" id="who">
+          <div>
+            <span class="chip">Our philosophy</span>
+            <h2>Explore. Design. Build. Evolve.</h2>
+          </div>
+          <p>Our philosophy is simple: stay curious, explore ideas thoughtfully and build our understanding as technology evolves.</p>
+        </div>
+
+        <div class="who">
+          <div class="who-row">
+            <span class="pidx">01</span>
+            <h3>Explore</h3>
+            <p class="prob">Stay curious about how design, software and technology are changing.</p>
+            <p class="fix"><span>Our approach</span>Explore ideas thoughtfully, and keep learning as new possibilities emerge.</p>
+          </div>
+          <div class="who-row">
+            <span class="pidx">02</span>
+            <h3>Design &amp; Build</h3>
+            <p class="prob">Turn ideas into websites, digital tools and creative experiences.</p>
+            <p class="fix"><span>Our approach</span>Design with attention to how ideas are communicated, then build step by step.</p>
+          </div>
+          <div class="who-row">
+            <span class="pidx">03</span>
+            <h3>Evolve</h3>
+            <p class="prob">Technology keeps evolving, and so does our understanding of it.</p>
+            <p class="fix"><span>Our approach</span>Keep experimenting, keep learning, and let each idea teach us something new.</p>
+          </div>
+        </div>
+
+        <div class="sol-head sec-head" id="how">
+          <div>
+            <span class="chip">How we explore</span>
+            <h2>Curiosity first, in four steps</h2>
+          </div>
+          <p>Explore. Design. Build. Evolve. A simple way of thinking about ideas, design and technology.</p>
+        </div>
+
+        <ol class="steps">
+          <li><span class="sidx">01</span><h3>Explore</h3>
+            <p>Stay curious. Look at how design, software and AI are being used in everyday ways.</p></li>
+          <li><span class="sidx">02</span><h3>Design</h3>
+            <p>Shape ideas thoughtfully, with attention to how they are communicated.</p></li>
+          <li><span class="sidx">03</span><h3>Build</h3>
+            <p>Build websites, digital tools and creative experiences, step by step.</p></li>
+          <li><span class="sidx">04</span><h3>Evolve</h3>
+            <p>Keep learning as technology evolves, and let our understanding grow with it.</p></li>
+        </ol>
+
+        <div class="now-strip" id="now">
+          <span class="chip">Our focus</span>
+          <ul>
+            <li><i></i>Software, websites &amp; platforms</li>
+            <li><i></i>Design, images &amp; content</li>
+            <li><i></i>AI exploration &amp; learning</li>
+          </ul>
+        </div>
+
+        <div class="sol-head sec-head" id="faq">
+          <div>
+            <span class="chip">About</span>
+            <h2>Questions about MaxAI One</h2>
+          </div>
+          <p>MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI.</p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>What is MaxAI One?<span class="fx" aria-hidden="true"></span></summary>
+            <p>MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI.</p>
+          </details>
+          <details>
+            <summary>What does MaxAI One focus on?<span class="fx" aria-hidden="true"></span></summary>
+            <p>Our focus is digital design, software and creative experiences. As technology evolves, we are also exploring how AI can be applied in useful, everyday ways.</p>
+          </details>
+          <details>
+            <summary>What are you exploring?<span class="fx" aria-hidden="true"></span></summary>
+            <p>Software, websites and platforms; design, images and content; and the practical uses of AI in everyday tools and workflows.</p>
+          </details>
+          <details>
+            <summary>Where is MaxAI One based?<span class="fx" aria-hidden="true"></span></summary>
+            <p>MaxAI One is based in Singapore. Digital Design &amp; Technology.</p>
+          </details>
+        </div>
+
+        <div class="cta variant" id="contact">
+          <div class="cta-copy">
+            <h2>Curiosity. Creativity. Technology.</h2>
+            <p>Design. Build. Create.</p>
+            <p>MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI.</p>
+          </div>
+          <form class="cta-form" id="inqForm" novalidate>
+            <h3>Send an enquiry</h3>
+            <p class="form-sub">Tell us a little about what you have in mind. This opens WhatsApp with your message ready to send.</p>
+            <div class="field">
+              <input id="inqName" name="name" type="text" placeholder=" " autocomplete="name" />
+              <label for="inqName">Your name</label>
+            </div>
+            <div class="field">
+              <input id="inqContact" name="contact" type="text" placeholder=" " autocomplete="email" />
+              <label for="inqContact">Email or phone</label>
+            </div>
+            <div class="field">
+              <textarea id="inqMsg" name="message" placeholder=" "></textarea>
+              <label for="inqMsg">Your message</label>
+            </div>
+            <button class="inq-btn" id="inqBtn" type="submit" disabled aria-disabled="true">Send via WhatsApp</button>
+            <p class="inq-note" id="inqNote" role="alert" aria-live="polite"></p>
+            <div class="inq-fallback" id="inqFallback" hidden>
+              <p>WhatsApp did not open. Copy your message and paste it into WhatsApp instead.</p>
+              <button class="inq-copy" id="inqCopy" type="button">Copy message</button>
+            </div>
+          </form>
+        </div>
+
+        <footer>
+          <span>© 2026 MaxAI One</span>
+          <span style="text-transform:none;letter-spacing:.08em">MaxAI One · UEN 53537291D</span>
+          <span>Singapore · Malaysia</span>
+          <span>maxaione.com</span>
+          <span style="text-transform:none;letter-spacing:.08em"><a href="../privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy &amp; Terms</a></span>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+    (function(){
+      "use strict";
+      var clamp = function(v,a,b){ return v<a?a:(v>b?b:v); };
+      var seg = function(p,a,b){ return clamp((p-a)/(b-a),0,1); };
+      var ease = function(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; };
+      /* Quantize animated values before writing them: a style write whose
+         value has not visibly changed still costs a style recalc, so every
+         write below goes through setS() and is skipped when unchanged.
+         Steps are sub-pixel / half-pixel-blur — the picture is identical. */
+      var q = function(v,d){ return Math.round(v*d)/d; };
+      var setS = function(el, prop, val){
+        var c = el._s || (el._s = {});
+        if(c[prop] !== val){ c[prop] = val; el.style[prop] = val; }
+      };
+      var setO = function(el, v){ setS(el, "opacity", q(v,500)); };
+      var setBlur = function(el, v){
+        /* 1820: no filter-blur on phone text words — iOS Safari paints
+           a bright magenta line artifact across blurred word spans
+           mid-scroll (Max screenshot, word "image"); opacity alone
+           carries the reveal on phone, rest state identical */
+        if(window.innerWidth <= 820 && el.classList && el.classList.contains("w")) v = 0;
+        var b = q(window.innerWidth <= 820 ? Math.min(v,4) : v,1); /* 1422: 1px steps; phone blur capped 4px (rest state identical) */
+        setS(el, "filter", b <= 0 ? "none" : "blur("+b+"px)");
+      };
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var story = document.getElementById("story");
+      var stage = document.getElementById("stage");
+      var sol = document.getElementById("sol");
+      var cv = document.getElementById("cv");
+      var ctx = cv.getContext("2d");
+      var plate = document.getElementById("plate");
+      var plateNight = document.getElementById("plateNight");
+      var plateEnd = document.getElementById("plateEnd");
+      var plateEndNight = document.getElementById("plateEndNight");
+      var night = false;
+      var video = document.getElementById("push");
+      var camBack = document.getElementById("camBack");
+      var fog = document.getElementById("fog");
+      var heroCopy = document.getElementById("heroCopy");
+      var hud = document.getElementById("hud");
+      var caption = document.getElementById("caption");
+      var hint = document.getElementById("hint");
+      var L0 = document.getElementById("L0"), L1 = document.getElementById("L1");
+      var vision = document.getElementById("vision");
+      var vWords = vision.querySelectorAll(".w");
+      var vChip = document.getElementById("visionChip");
+      var vP = document.getElementById("visionP");
+      var acct = document.getElementById("acct");
+      var hots = Array.prototype.slice.call(document.querySelectorAll(".hot"));
+      var hotDots = hots.map(function(h){ return h.querySelector(".dot"); });
+      var chain = document.getElementById("chain");
+      var chainLine = document.getElementById("chainLine");
+      var chainGlow = document.getElementById("chainGlow");
+      var cred = document.getElementById("cred");
+      var card = document.getElementById("card");
+      var cardNum = document.getElementById("cardNum");
+      var spark = document.getElementById("spark");
+      var feats = document.getElementById("feats");
+      var featRows = Array.prototype.slice.call(document.querySelectorAll("#feats .row"));
+      var progBar = document.getElementById("progBar");
+      var rocks = Array.prototype.slice.call(document.querySelectorAll(".rock"));
+
+      /* ---------- Deferred imagery ----------
+         Only the hero plate loads with the page. Night/end plates and the
+         capability-card photos load on idle, on first scroll, or just
+         before the scroll reaches them — whichever comes first — so the
+         first paint and the first scroll never compete with ~3.5MB of
+         images nobody is looking at yet. */
+      function ensurePlate(img){
+        if(img && !img.src && img.getAttribute("data-src")){
+          var ss = img.getAttribute("data-srcset");
+          /* 1800: a plate being ensured is needed NOW (mode toggle) —
+             never let loading="lazy" defer it behind the empty hero */
+          img.loading = "eager";
+          if(ss) img.srcset = ss;
+          img.src = img.getAttribute("data-src");
+          if(img.decode) img.decode().then(function(){ wake(); }).catch(function(){});
+        }
+      }
+      var cardBgs = Array.prototype.slice.call(document.querySelectorAll(".scard .bg"));
+      function loadBg(el){
+        if(el && !el._bgLoaded){
+          el._bgLoaded = true;
+          var need = (el.clientWidth || 0) * Math.min(window.devicePixelRatio || 1, 2);
+          var bg = (need && need <= 850 && el.getAttribute("data-bg-sm")) ? el.getAttribute("data-bg-sm") : el.getAttribute("data-bg");
+          el.style.backgroundImage = "url('"+bg+"')";
+          var pre = new Image(); pre.src = bg;
+          if(pre.decode) pre.decode().catch(function(){});
+        }
+      }
+      function loadAllBgs(){ cardBgs.forEach(loadBg); }
+      if(window.IntersectionObserver){
+        var bgIO = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if(en.isIntersecting){ loadBg(en.target); bgIO.unobserve(en.target); }
+          });
+        }, { rootMargin:"1000px" });
+        cardBgs.forEach(function(el){ bgIO.observe(el); });
+      } else { loadAllBgs(); }
+      /* SAMPLE 1422: day and night each scrub their own pre-graded
+         push video (dense keyframes, every 12 frames, for smooth
+         iOS seek-stepping; night grade baked in offline, no canvas
+         filter). Only the active mode's video is fetched — the
+         other loads lazily if/when the visitor switches. Videos
+         are binary mp4 assets (assets/push-day.mp4 /
+         assets/push-night.mp4). */
+      var videoMode = null, videoBlobUrl = null, videoGen = 0;
+      function loadVideo(){
+        if(!video) return;
+        var wantMode = night ? "night" : "day";
+        if(videoMode === wantMode) return;
+        videoMode = wantMode;
+        videoGen++; /* 1745: stale async frames from the other mode
+                       must never store/draw after a switch */
+        try{ ctx.clearRect(0, 0, cv.width, cv.height); }catch(e){}
+        frames = []; cached = 0; NF = 0; shown = -1; busy = false;
+        seekMode = false; seekBusy = false; seekTarget = -1;
+        videoInited = false; primed = false;
+        if(video.getAttribute("data-poster")) video.poster = video.getAttribute("data-poster");
+        video.preload = "auto";
+        var url = video.getAttribute(wantMode === "night" ? "data-src-night" : "data-src-day");
+        video.src = url;
+        try{ video.load(); }catch(e){}
+      }
+      ["pointerdown","touchstart","wheel","keydown"].forEach(function(ev){
+        window.addEventListener(ev, loadVideo, { passive:true, once:true });
+      });
+      var idleScheduled = false;
+      function scheduleIdleLoad(){
+        if(idleScheduled) return;
+        idleScheduled = true;
+        var conn = navigator.connection;
+        if(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+        var phase2 = function(){
+          /* 1745: only fetch the active mode's plates — a decoded
+             opposite-mode plate is one stale style write away from
+             painting over the scene (tablet defect) */
+          if(night){ ensurePlate(plateNight); ensurePlate(plateEndNight); }
+          else { ensurePlate(plateEnd); }
+          loadAllBgs();
+        };
+        var run = function(){
+          loadVideo(); /* frame cache first — it is on the scroll path */
+          if(window.requestIdleCallback) requestIdleCallback(phase2, { timeout:3500 });
+          else setTimeout(phase2, 2500);
+        };
+        if(window.requestIdleCallback) requestIdleCallback(run, { timeout:900 });
+        else setTimeout(run, 600);
+      }
+      scheduleIdleLoad();
+
+      /* Split the accounting paragraph into word spans */
+      var aWords = [];
+      (function(){
+        var words = acct.textContent.trim().split(/\s+/);
+        acct.textContent = "";
+        words.forEach(function(w,i){
+          var s = document.createElement("span");
+          s.className = "w"; s.textContent = w;
+          acct.appendChild(s);
+          if(i < words.length-1) acct.appendChild(document.createTextNode(" "));
+          aWords.push(s);
+        });
+      })();
+
+      /* Sparkline length */
+      var sparkLen = 300;
+      try{ sparkLen = spark.getTotalLength(); }catch(e){}
+      spark.style.strokeDasharray = sparkLen;
+      spark.style.strokeDashoffset = sparkLen;
+
+      /* ---------- Cached geometry ----------
+         Scroll progress used to read getBoundingClientRect + offsetHeight
+         every frame (forced layout after style writes). Geometry only
+         changes on a real resize, so it is measured then and the loop
+         just reads scrollY. */
+      var storyTop = 0, total = 1, solTop = Infinity;
+      var stageW = 1, stageH = 1;
+      function measureGeo(){
+        storyTop = story.offsetTop;
+        total = Math.max(1, story.offsetHeight - window.innerHeight);
+        solTop = sol.offsetTop;
+        stageW = Math.max(1, stage.clientWidth);
+        stageH = Math.max(1, stage.clientHeight);
+      }
+      /* Hotspot boxes, measured once per layout. The chain line is then
+         computed from these numbers each frame instead of reading four
+         getBoundingClientRect()s after writing transforms. */
+      var hotGeo = [];
+      function measureChain(){
+        /* Dots are hidden until their act; unhide to measure true boxes */
+        hotDots.forEach(function(d){ d.hidden = false; });
+        var sr = stage.getBoundingClientRect();
+        stageW = Math.max(1, sr.width); stageH = Math.max(1, sr.height);
+        hotGeo = hots.map(function(ht){
+          var saved = ht.style.transform;
+          ht.style.transform = "none";
+          var r = ht.getBoundingClientRect();
+          ht.style.transform = saved;
+          if(ht._s) delete ht._s.transform;
+          return { left:r.left-sr.left, top:r.top-sr.top, w:r.width, h:r.height,
+                   flip:ht.classList.contains("flip") };
+        });
+        hotDots.forEach(function(d){ d.hidden = d.disabled; });
+      }
+
+      /* ---------- Loop wake/stop ----------
+         The rAF loop only runs while something is actually moving:
+         scroll easing, pointer parallax, or a fresh wake. When settled
+         it stops completely (no per-frame style writes while reading
+         the lower page); scroll / pointer / resize / mode changes and
+         the story re-entering the viewport wake it again. */
+      var running = false, storyVisible = true, last = performance.now();
+      function updateAmbient(){
+        document.body.classList.toggle("story-off",
+          !storyVisible || window.scrollY >= solTop - 2);
+      }
+      function wake(){
+        if(running || !storyVisible) return;
+        running = true;
+        last = performance.now();
+        requestAnimationFrame(frame);
+      }
+      if(window.IntersectionObserver){
+        new IntersectionObserver(function(entries){
+          storyVisible = entries[0].isIntersecting;
+          updateAmbient();
+          if(storyVisible) wake();
+        }, { threshold:0 }).observe(story);
+      }
+      var firstScroll = true;
+      window.addEventListener("scroll", function(){
+        if(firstScroll){ firstScroll = false; loadVideo(); }
+        wake();
+      }, { passive:true });
+
+      /* ---------- Video frame cache ---------- */
+      var FPS = 24, NF = 0, frames = [], cached = 0;
+      /* Frame-cache resolution: full size on desktop; slightly smaller on
+         phones, where the portrait crop throws most of the width away and
+         every scroll step pays a JPEG decode of the cached frame */
+      var GW = window.innerWidth <= 820 ? 1280 : 1600, GH = GW*9/16;
+      var grab = document.createElement("canvas"); grab.width = GW; grab.height = GH;
+      var gtx = grab.getContext("2d");
+      var want = 0, shown = -1, busy = false;
+      /* Vertical crop bias for the video frames, matching the plates'
+         object-position in each layout so the plate-to-video hand-off
+         never jumps: centred on portrait phones, top-anchored on short
+         landscape screens, and a 10% top bias on desktop / large
+         landscape — where the camera also sits lower (see CSS) so the
+         Petronas spire needles clear the fixed nav instead of hiding
+         behind it */
+      var fitY = .5;
+      function updateFit(){
+        if(window.matchMedia("(min-width: 821px) and (min-height: 601px)").matches) fitY = .1;
+        else if(window.matchMedia("(orientation: landscape) and (max-height: 900px)").matches) fitY = 0;
+        else fitY = .5;
+      }
+
+      function storeFrame(i, qlty){
+        if(frames[i]) return;
+        var gen = videoGen;
+        try{
+          gtx.drawImage(video, 0, 0, GW, GH);
+          if(grab.toBlob){
+            grab.toBlob(function(b){ if(gen !== videoGen) return; if(b && !frames[i]){ frames[i]=b; cached++; } if(i===want) drawWant(); }, "image/jpeg", qlty);
+          }
+        }catch(e){}
+      }
+      function nearest(i){
+        if(frames[i]) return i;
+        for(var k=1;k<NF;k++){
+          if(i-k>=0 && frames[i-k]) return i-k;
+          if(i+k<NF && frames[i+k]) return i+k;
+        }
+        return -1;
+      }
+      /* Seek-stepping fallback (iOS Safari / WKWebView): if autoplay
+         is refused, requestVideoFrameCallback never delivers, or the
+         frame cache / createImageBitmap path fails, the canvas is
+         scrubbed by seeking the video itself to the scroll position
+         and drawing that frame directly. One seek in flight at a
+         time; the target coalesces to the latest scroll position, so
+         scrolling down pushes in and scrolling up pulls back even
+         with no cached frames at all. Frames landed on are stored,
+         so revisiting a position gets faster. */
+      var seekMode = false, seekBusy = false, seekTarget = -1, seekTimer = null;
+      var bitmapOK = typeof createImageBitmap === "function";
+      function drawVideoFrame(i){
+        if(!video.videoWidth) return;
+        var cw = cv.width, ch = cv.height;
+        var s = Math.max(cw/video.videoWidth, ch/video.videoHeight);
+        var dw = video.videoWidth*s, dh = video.videoHeight*s;
+        try{ ctx.drawImage(video, (cw-dw)/2, (ch-dh)*fitY, dw, dh); }catch(e){ return; }
+        shown = i;
+        storeFrame(i, .82);
+        wake(); /* plate hand-off opacity depends on `shown` */
+      }
+      function requestSeek(){
+        if(!seekMode || seekBusy || !NF) return;
+        if(Math.abs(want-shown) <= 1 && shown >= 0) return;
+        /* Step in 2-frame increments: half the seeks on a 2-keyframe
+           file, no visible loss in a photographic push-in */
+        var target = want >= NF-1 ? NF-1 : want - (want % 2);
+        if(target === shown) return;
+        var t = Math.min(target/FPS, Math.max(0, video.duration-.04));
+        if(Math.abs(video.currentTime - t) < .02 && video.readyState >= 2){
+          drawVideoFrame(target);
+          return;
+        }
+        seekBusy = true; seekTarget = target;
+        clearTimeout(seekTimer);
+        seekTimer = setTimeout(function(){
+          /* `seeked` never fired (stalled decoder): release the gate
+             and retry against the current scroll position */
+          if(seekBusy){ seekBusy = false; seekTarget = -1; requestSeek(); }
+        }, 1400);
+        try{ video.currentTime = t; }
+        catch(e){ seekBusy = false; seekTarget = -1; }
+      }
+      video.addEventListener("seeked", function(){
+        if(!seekMode) return;
+        clearTimeout(seekTimer);
+        seekBusy = false;
+        var i = seekTarget >= 0 ? seekTarget : Math.round(video.currentTime*FPS);
+        seekTarget = -1;
+        drawVideoFrame(Math.min(NF-1, Math.max(0, i)));
+        if(Math.abs(want-shown) > 1) requestSeek();
+      });
+      function enterSeekMode(){
+        if(seekMode || !NF) return;
+        if(cached >= NF*.9 && bitmapOK) return; /* cache is effectively complete */
+        seekMode = true;
+        try{ video.pause(); }catch(e){}
+        drawWant();
+      }
+      function drawWant(){
+        if(busy || !NF) return;
+        var n = nearest(want);
+        /* A cached frame at (or next to) the target always wins —
+           it is instant in both modes */
+        if(n >= 0 && n !== shown && bitmapOK && (!seekMode || Math.abs(n-want) <= 2)){
+          busy = true;
+          var gen = videoGen;
+          createImageBitmap(frames[n]).then(function(bm){
+            if(gen !== videoGen){ bm.close(); busy = false; drawWant(); return; }
+            var cw = cv.width, ch = cv.height;
+            var s = Math.max(cw/bm.width, ch/bm.height);
+            var dw = bm.width*s, dh = bm.height*s;
+            ctx.drawImage(bm, (cw-dw)/2, (ch-dh)*fitY, dw, dh);
+            bm.close(); shown = n; busy = false;
+            wake(); /* plate hand-off opacity depends on `shown` */
+            if(Math.abs(want-shown) > 1) drawWant();
+          }).catch(function(){
+            busy = false; bitmapOK = false; enterSeekMode();
+          });
+          return;
+        }
+        if(seekMode) requestSeek();
+        else if(!bitmapOK) enterSeekMode();
+      }
+      var videoInited = false;
+      function initVideo(){
+        if(videoInited || !video.duration) return;
+        videoInited = true;
+        NF = Math.max(2, Math.round(video.duration*FPS));
+        frames = new Array(NF);
+        if(video.readyState >= 2) storeFrame(0, .86);
+        if(video.requestVideoFrameCallback){
+          var cb = function(now, meta){
+            var i = Math.min(NF-1, Math.round(meta.mediaTime*FPS));
+            if(i>0 && !frames[i]) storeFrame(i, .82);
+            if(i===want) drawWant();
+            if(!video.ended && !seekMode) video.requestVideoFrameCallback(cb);
+          };
+          video.requestVideoFrameCallback(cb);
+          video.addEventListener("ended", function(){
+            if(cached < NF*.9) enterSeekMode(); else drawWant();
+          });
+          var pr = video.play();
+          if(pr && pr.catch) pr.catch(function(){ enterSeekMode(); });
+          /* Watchdog: autoplay silently refused / decoder throttled
+             (hidden video in WKWebView) leaves `cached` near zero
+             with no error — fall back to seek-stepping instead of
+             freezing on frame 0 */
+          var checks = 0;
+          var watch = function(){
+            if(seekMode || cached >= NF*.9) return;
+            checks++;
+            if((video.paused || video.ended) && cached < NF*.9){ enterSeekMode(); return; }
+            if(checks >= 3 && cached < NF*.5){ enterSeekMode(); return; }
+            if(checks < 6) setTimeout(watch, 2500);
+          };
+          setTimeout(watch, 2500);
+        } else {
+          /* No requestVideoFrameCallback: seek-step from the start */
+          enterSeekMode();
+        }
+        drawWant();
+      }
+      if(video.readyState >= 2) initVideo();
+      else video.addEventListener("loadeddata", initVideo);
+      video.addEventListener("error", function(){ NF = 0; });
+      /* iOS unlock: the first touch/pointer primes the decoder with a
+         muted play-then-pause inside the gesture, so seek-stepping
+         can actually decode frames afterwards */
+      var primed = false;
+      function primeVideo(){
+        if(primed) return;
+        loadVideo();
+        if(!seekMode) return; /* don't consume the prime before it's needed */
+        primed = true;
+        var pr;
+        try{ pr = video.play(); }catch(e){ return; }
+        if(pr && pr.then) pr.then(function(){
+          try{ video.pause(); }catch(e){}
+          requestSeek();
+        }).catch(function(){ requestSeek(); });
+        else requestSeek();
+      }
+      window.addEventListener("touchstart", primeVideo, { passive:true });
+      window.addEventListener("pointerdown", primeVideo, { passive:true });
+
+      /* ---------- Canvas size ---------- */
+      function sizeCanvas(){
+        updateFit();
+        /* Cap the backing store: past ~1.35x on a phone the extra pixels
+           are invisible in a photographic background but every scrubbed
+           frame pays to fill them */
+        var cap = window.innerWidth <= 820 ? 1.15 : 1.3; /* 1422 */
+        var dpr = Math.min(window.devicePixelRatio||1, cap);
+        cv.width = Math.max(1, Math.round(cv.clientWidth*dpr));
+        cv.height = Math.max(1, Math.round(cv.clientHeight*dpr));
+        shown = -1; drawWant();
+      }
+
+      /* ---------- Hero layout (fern tips on the lower half of the letters) ---------- */
+      var h1 = heroCopy.querySelector("h1");
+      function layoutHero(){
+        var W = window.innerWidth, H = window.innerHeight;
+        if(W <= 820){ heroCopy.style.top = "13vh"; h1.style.fontSize = "clamp(38px,11vw,64px)"; return; }
+        /* Headline sits on the left over open sky, clear of the island's three landmarks */
+        var fs = Math.min(112, W*.072);
+        h1.style.fontSize = fs+"px";
+        var maxW = W*.27, w = 0;
+        h1.querySelectorAll(".line").forEach(function(l){ w = Math.max(w, l.scrollWidth); });
+        if(w > maxW){ fs = fs * maxW/w; h1.style.fontSize = fs+"px"; }
+        heroCopy.style.top = (H*.15)+"px";
+      }
+
+      /* ---------- Pointer ---------- */
+      var mx = 0, my = 0, sx = 0, sy = 0;
+      window.addEventListener("pointermove", function(e){
+        mx = e.clientX/window.innerWidth - .5;
+        my = e.clientY/window.innerHeight - .5;
+        if(window.scrollY < solTop) wake();
+      }, { passive:true });
+
+      /* ---------- Day / night — AUTO by local time ---------- */
+      /* Auto schedule (visitor's local time): night 19:00–06:59,
+         day 07:00–18:59. Page opens in Auto and re-checks every
+         30 seconds (and when the tab becomes visible again), so it
+         flips on its own at 7pm / 7am without a reload. Tapping the
+         button cycles Auto → Night → Day → Auto, so a manual choice
+         is always one or two taps away and Auto is never lost. */
+      var NIGHT_START = 19, NIGHT_END = 7;
+      var mode = "auto"; /* "auto" | "night" | "day" */
+      var modeBtn = document.getElementById("modeBtn");
+      var modeLabel = document.getElementById("modeLabel");
+      function isNightTime(d){
+        var h = (d || new Date()).getHours();
+        return h >= NIGHT_START || h < NIGHT_END;
+      }
+      function applyMode(){
+        night = mode === "night" || (mode === "auto" && isNightTime());
+        document.body.classList.toggle("night", night);
+        document.documentElement.classList.toggle("night", night);
+        /* No vision plate in either mode — the canvas scrub pushes
+           the island into the moss day and night alike */
+        if(night){ ensurePlate(plateNight); ensurePlate(plateEndNight); }
+        else if(videoMode){ ensurePlate(plateEnd); }
+        if(videoMode && videoMode !== (night ? "night" : "day")) loadVideo();
+        modeBtn.setAttribute("data-mode", mode);
+        modeBtn.setAttribute("aria-pressed", night ? "true" : "false");
+        if(modeLabel) modeLabel.textContent = mode === "auto" ? "Auto" : (mode === "night" ? "Night" : "Day");
+        var nextLabel = mode === "auto" ? "Night" : (mode === "night" ? "Day" : "Auto");
+        modeBtn.setAttribute("aria-label",
+          mode === "auto"
+            ? "Auto mode, currently " + (night ? "night" : "day") + " — night runs 7pm to 7am local time. Switch to " + nextLabel + " mode"
+            : mode + " mode on. Switch to " + nextLabel + " mode");
+        modeBtn.setAttribute("title",
+          "Auto: night 7pm–7am local time · Now: " + (night ? "Night" : "Day") + " (" + mode + ") · Tap for " + nextLabel);
+        wake();
+      }
+      modeBtn.addEventListener("click", function(){
+        mode = mode === "auto" ? "night" : (mode === "night" ? "day" : "auto");
+        applyMode();
+        loadVideo(); /* fetch the newly chosen mode's push video */
+      });
+      applyMode();
+      setInterval(function(){ if(mode === "auto") applyMode(); }, 30000);
+      document.addEventListener("visibilitychange", function(){
+        if(!document.hidden && mode === "auto") applyMode();
+        if(!document.hidden) wake();
+      });
+
+      /* ---------- Interactions ---------- */
+      hots.forEach(function(h){
+        h.querySelector(".dot").addEventListener("click", function(){
+          var was = h.classList.contains("on");
+          hots.forEach(function(o){ o.classList.remove("on"); });
+          if(!was) h.classList.add("on");
+          /* Label height animates open/closed, moving the dot — refresh
+             the cached chain geometry once it settles */
+          setTimeout(function(){ measureChain(); wake(); }, 480);
+        });
+        h.addEventListener("mouseenter", function(){
+          setTimeout(function(){ measureChain(); wake(); }, 480);
+        });
+        h.addEventListener("mouseleave", function(){
+          setTimeout(function(){ measureChain(); wake(); }, 480);
+        });
+      });
+      featRows.forEach(function(r){
+        r.addEventListener("click", function(){
+          var was = r.classList.contains("on");
+          featRows.forEach(function(o){ o.classList.remove("on"); });
+          if(!was) r.classList.add("on");
+        });
+      });
+      document.querySelectorAll(".scard").forEach(function(c){
+        var rect = null;
+        c.addEventListener("pointerenter", function(){ rect = c.getBoundingClientRect(); });
+        c.addEventListener("pointermove", function(e){
+          if(!rect) rect = c.getBoundingClientRect();
+          var x = (e.clientX-rect.left)/rect.width - .5;
+          var y = (e.clientY-rect.top)/rect.height - .5;
+          c.style.transform = "perspective(1000px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg)";
+        });
+        c.addEventListener("pointerleave", function(){ rect = null; c.style.transform = ""; });
+      });
+
+      /* ---------- Main loop ----------
+         Same choreography and numbers as before; the difference is that
+         each act only writes styles while it is on stage (or just left
+         it), every write is value-gated, and the loop stops when the
+         scroll and pointer have settled. */
+      var sp = 0, prevSp = -1;
+      function frame(now){
+       try{
+        var dt = Math.min(now-last, 64); last = now;
+        var p = clamp((window.scrollY - storyTop)/total, 0, 1);
+        /* A big jump (fast fling, anchor tap) snaps straight to the
+           act at the real scroll position instead of easing through
+           every act underneath the content section, which read as
+           the middle of the page having vanished */
+        if(reduced || Math.abs(p-sp) > .3){ sp = p; }
+        else{
+          sp += (p-sp)*(1-Math.pow(.86, dt/16.7));
+          if(Math.abs(p-sp) < .0002) sp = p;
+        }
+        if(!reduced){ sx += (mx-sx)*.06; sy += (my-sy)*.06; } else { sx = 0; sy = 0; }
+        if(Math.abs(mx-sx) < .0004) sx = mx;
+        if(Math.abs(my-sy) < .0004) sy = my;
+        var settled = sp === p && sx === mx && sy === my;
+        if(document.body.classList.contains("scrubbing") === settled)
+          document.body.classList.toggle("scrubbing", !settled);
+        updateAmbient();
+
+        var vp = ease(seg(sp,.05,.70));
+        if(NF){ want = Math.round(vp*(NF-1)); drawWant(); }
+
+        /* Deferred plates, fetched just before their act */
+        if(sp > .38 && !night) ensurePlate(plateEnd);
+        if(night && sp > .38) ensurePlate(plateEndNight);
+
+        /* Desktop push: extra desktop camera push through acct act, returns by act end */
+        var deskPush = (window.innerWidth>=1024 && !reduced)
+          ? ease(seg(sp,.45,.62))*(1-seg(sp,.63,.68)) : 0;
+        setS(camBack, "transformOrigin", "50% "+q(50-deskPush*18,10)+"%");
+        setS(camBack, "transform",
+          "translate3d("+q(-sx*18,10)+"px, "+q(-sy*12 + (1-vp)*window.innerHeight*.06 - deskPush*window.innerHeight*.012,10)+"px, 0) scale("+q((1+.02*(1-vp))*(1+deskPush*.11),10000)+")");
+
+        /* Hand-off: plate dissolves into video frame 0 (day only) */
+        var ho = shown<0 ? 0 : (shown===0 ? seg(sp,.06,.105) : 1);
+        var plateO = 1-ho;
+        setO(plate, night ? 0 : plateO);
+        setS(plate, "visibility", (!night && plateO>0) ? "visible" : "hidden");
+
+        /* Final page (day): fade in the station-free moss plate over the video */
+        var eO = seg(sp,.64,.76);
+        setO(plateEnd, night ? 0 : eO);
+        setS(plateEnd, "visibility", (!night && eO>0) ? "visible" : "hidden");
+
+        /* Night page 2 (SAMPLE 1422): the SAME push.mp4 canvas
+           scrub as daytime carries the camera into the island and
+           back — identical movement, grade baked into push-night
+           + deep-blue wash above. Hero-night plate hands
+           off to the canvas exactly like the day plate (plateO).
+           No still plate covers the canvas mid-scroll. */
+        var hnO = night ? plateO : 0;
+        setO(plateNight, hnO);
+        setS(plateNight, "visibility", hnO>0 ? "visible" : "hidden");
+        var nightScale = 1;
+        var enO = night ? seg(sp,.64,.76) : 0;
+        setO(plateEndNight, enO);
+        setS(plateEndNight, "visibility", enO>0 ? "visible" : "hidden");
+
+        /* Hero copy + HUD (first act only) */
+        if(sp < .13 || prevSp < .13){
+          var h = seg(sp,.02,.1);
+          setS(heroCopy, "transform",
+            "translate3d("+q(-sx*10,10)+"px, "+q(-h*80 - sy*6,10)+"px, 0) scale("+q(1+h*.12,1000)+")");
+          setBlur(heroCopy, h*14);
+          setO(heroCopy, 1-h);
+          setS(L0, "visibility", h>=1 ? "hidden" : "visible");
+          setS(hud, "transform",
+            "translate3d("+q(sx*26,10)+"px, "+q(sy*18 - h*40,10)+"px, 0)");
+          var hudO = 1-seg(sp,.02,.08);
+          setO(hud, hudO);
+          var capO = 1-seg(sp,.01,.05);
+          setO(caption, capO); setO(hint, capO);
+          setS(L1, "visibility", (hudO<=0 && capO<=0) ? "hidden" : "visible");
+        }
+
+        /* Rocks fly past — foreground layer. At night the pass runs
+           through page 2, grows/blurs more, sweeping past the camera
+           edges while the island approaches behind them. Day timing
+           untouched. SAMPLE 1455: Max flagged night sp .29 — the
+           bottom-right rock sat stuck as a big blurred dark blob.
+           Cause: night travel .62 over sp .06-.44 meant scale growth
+           cancelled the outward travel, so the rock's inner edge
+           stayed pinned near 75vw while it ballooned. Fix: shorter
+           pass (sp .06-.38), further travel (.85), and the rocks
+           dissolve as they pass the camera (opacity out fp .42-.72,
+           gone by sp ~.29) instead of lingering at full opacity. */
+        if(sp < .48 || prevSp < .48){
+          var fp = night ? seg(sp,.06,.38) : seg(sp,.02,.2), fe = fp*fp;
+          var travel = night ? .85 : 1;
+          var rkO = night ? 1-seg(fp,.42,.72) : 1;
+          rocks.forEach(function(rk){
+            var dx = parseFloat(rk.getAttribute("data-x")), dy = parseFloat(rk.getAttribute("data-y")), d = parseFloat(rk.getAttribute("data-d"));
+            var rkT = "translate3d("+q(dx*fp*70*travel + sx*-24*d,100)+"vw, "+q(dy*fp*60*travel + sy*-16*d,100)+"vh, 0) scale("+q(1+fe*(night?1.9:1.6)*d,1000)+")";
+            rk.style.webkitTransform = rkT;
+            setS(rk, "transform", rkT);
+            setBlur(rk, fe*(night?7:5)*d);
+            setO(rk, rkO);
+            setS(rk, "visibility", (fp>=1 || rkO<=0) ? "hidden" : "visible");
+          });
+        }
+
+        /* Vision */
+        if((sp > .13 && sp < .45) || (prevSp > .13 && prevSp < .45)){
+          var vIn = seg(sp,.16,.27), vOut = seg(sp,.34,.42);
+          setS(vision, "visibility", (vIn>0 && vOut<1) ? "visible" : "hidden");
+          for(var i=0;i<vWords.length;i++){
+            var wk = clamp(vIn*1.6 - i*.08, 0, 1);
+            setS(vWords[i], "transform",
+              "translate3d(0, "+q((1-wk)*30 - vOut*60,10)+"px, 0)");
+            setBlur(vWords[i], (1-wk)*12 + vOut*14);
+            setO(vWords[i], wk*(1-vOut));
+          }
+          var vSide = clamp(vIn*2-.6,0,1)*(1-vOut);
+          setO(vChip, vSide); setO(vP, vSide);
+          setS(vChip, "transform", "translateY("+q(-vOut*50,10)+"px)");
+          setS(vP, "transform", "translateY("+q(-vOut*50,10)+"px)");
+        }
+
+        /* Fog bank. At night it also drifts across the foreground
+           through page 2 (sp .05-.42) — nearest parallax layer —
+           before the late fog act takes over. Day unchanged. */
+        if(sp > .03 || prevSp > .03){
+          /* 0100: Max — "the black fog issue". The late fog bank at night is a
+             huge dark blurred mass over the lower half of page 3
+             (opacity 1.0 at sp .58 in the 0045 frame sweep). Removed
+             at night entirely; day mist fades to a faint residue in
+             page 3 so it never reads as a dirty white blob either.
+             Early page-2 night fog capped low and gone by sp .42. */
+          var fgLate = night ? 0 : ease(seg(sp,.38,.47))*(1-seg(sp,.56,.68)*.82);
+          var fgEarly = night ? seg(sp,.06,.18)*(1-seg(sp,.30,.42))*.28 : 0;
+          var fg = Math.max(fgLate, fgEarly);
+          var fgX = fgEarly > fgLate ? -8 + seg(sp,.06,.46)*52 : (fgLate-1)*18;
+          setS(fog, "visibility", fg>0 ? "visible" : "hidden");
+          setO(fog, fg);
+          var fogT = "translate3d("+q(fgX + sx*-10,100)+"vw, "+q(sy*-6,10)+"px, 0)";
+          fog.style.webkitTransform = fogT;
+          setS(fog, "transform", fogT);
+        }
+
+        /* Accounting + hotspots */
+        if((sp > .42 && sp < .71) || (prevSp > .42 && prevSp < .71)){
+          var aIn = seg(sp,.45,.55), aOut = seg(sp,.63,.68);
+          setS(acct, "visibility", (aIn>0 && aOut<1) ? "visible" : "hidden");
+          var n = aWords.length;
+          for(var j=0;j<n;j++){
+            var ak = clamp(aIn*2.2 - (j/n)*1.2, 0, 1);
+            setO(aWords[j], (.15+.85*ak)*(1-aOut));
+            setBlur(aWords[j], (1-ak)*6 + aOut*10);
+          }
+          /* Desktop push: acct grows with act progress (desktop only) */
+          var desk = window.innerWidth>=1024;
+          if(desk && !reduced){
+            var grow = ease(seg(sp,.45,.60))*(1-aOut);
+            var baseFs = (window.innerHeight<=900) ? 17 : Math.min(29, Math.max(20, window.innerWidth*.019));
+            var wantFs = Math.min(44, window.innerWidth*.023);
+            var aScale = Math.min(1 + (wantFs/baseFs - 1)*grow, window.innerWidth*.62/560);
+            setS(acct, "transform", "scale("+q(aScale,1000)+")");
+          } else {
+            setS(acct, "transform", "none");
+          }
+          var tx = sx*(window.innerWidth<=820 ? -8 : -30), ty = sy*(window.innerWidth<=820 ? -6 : -20);
+          var hsList = [];
+          var litTotal = 0;
+          hots.forEach(function(ht, idx){
+            var hk = seg(sp, .49+idx*.02, .53+idx*.02);
+            var hs = hk*(1-aOut);
+            /* Desktop push: labels enlarge/light one by one (desktop only) */
+            var lit = desk ? ease(seg(sp, .495+idx*.032, .523+idx*.032)) : 0;
+            litTotal += lit;
+            hs = hs*(1+(window.innerWidth>1600?.35:window.innerWidth>1400?.25:.12)*lit);
+            var wantOn = desk && lit>.5 && aOut<1;
+            if(ht.classList.contains("on") !== wantOn) ht.classList.toggle("on", wantOn);
+            hsList.push(hs);
+            setS(ht, "transform",
+              "translate3d("+q(tx,10)+"px, "+q(ty,10)+"px, 0) scale("+q(hs,1000)+")");
+            setS(ht, "visibility", hs>0 ? "visible" : "hidden");
+            /* Dots are only operable while the scroll story shows them */
+            var dotOff = hs<=0;
+            if(hotDots[idx].disabled !== dotOff){ hotDots[idx].disabled = dotOff; hotDots[idx].hidden = dotOff; }
+          });
+          /* Chain line through the hotspot dots, in island-circuit order,
+             from cached box geometry (dot centre = box edge + 11px,
+             scaled about the box centre, plus the parallax offset) */
+          var cAmt = seg(sp,.50,.58)*(1-aOut);
+          setS(chain, "visibility", cAmt>0 ? "visible" : "hidden");
+          setO(chain, cAmt);
+          /* Desktop push: chain glow strengthens as labels light */
+          if(desk){
+            chainGlow.style.strokeWidth = q(7 + litTotal*1.1,10);
+            chainGlow.style.stroke = "rgba(198,243,92,"+q(.30+litTotal*.07,100)+")";
+            chainLine.style.strokeWidth = q(2 + litTotal*.35,100);
+          }
+          if(cAmt>0 && hotGeo.length === hots.length){
+            /* 1820: only connect dots that have actually appeared —
+               points for not-yet-shown labels drew a large stray
+               triangle across the scene (Max phone screenshot) */
+            var pts = hots.map(function(ht, idx){
+              var g = hotGeo[idx], hs = hsList[idx];
+              if(hs <= .05) return null;
+              var cx0 = g.left + (g.flip ? g.w-11 : 11), cy0 = g.top + g.h/2;
+              var cx = g.left + g.w/2 + tx + (cx0 - (g.left + g.w/2))*hs;
+              var cy = g.top + g.h/2 + ty + (cy0 - (g.top + g.h/2))*hs;
+              return q(cx/stageW*1000,10)+","+q(cy/stageH*1000,10);
+            }).filter(Boolean).join(" ");
+            if(chain._pts !== pts){
+              chain._pts = pts;
+              chainLine.setAttribute("points", pts);
+              chainGlow.setAttribute("points", pts);
+            }
+          }
+        }
+
+        /* Station — 0100 dense frame sweep of 0045 (sp .58-.98 step
+           .01, 1440/1920/2560/3440, day+night) still found EMPTY
+           frames sp .67-.70 (acct gone, cred/card/feats barely in)
+           and sp .97-.98 (station faded out .925-.985), weak .66/.96.
+           Now cred is fully in by .67 as acct exits .63-.68, card and
+           feats follow immediately, and the exit moves to .97-1.0 so
+           every page-3 frame has readable content. Same panels, same
+           end state. */
+        if(sp > .58 || prevSp > .58){
+          var sIn = seg(sp,.61,.67)*(1-seg(sp,.97,1));
+          setS(cred, "visibility", sIn>0 ? "visible" : "hidden");
+          setO(cred, sIn);
+          setS(cred, "transform", "translateY("+q((1-sIn)*30,10)+"px)");
+          setBlur(cred, (1-sIn)*4);
+          var cIn = ease(seg(sp,.63,.73))*(1-seg(sp,.97,1));
+          setS(card, "visibility", cIn>0 ? "visible" : "hidden");
+          setO(card, cIn);
+          setS(card, "transform",
+            "translate3d("+q(sx*-14,10)+"px, "+q((1-cIn)*60 + sy*-10,10)+"px, 0) rotateY("+q(sx*8,100)+"deg) rotateX("+q(-sy*8,100)+"deg)");
+          var num = String(Math.round(3*seg(sp,.70,.86)));
+          if(cardNum.textContent !== num) cardNum.textContent = num;
+          var dash = q(sparkLen*(1-seg(sp,.71,.88)),10);
+          if(spark._dash !== dash){ spark._dash = dash; spark.style.strokeDashoffset = dash; }
+          featRows.forEach(function(row, idx){
+            var fk = ease(seg(sp, .65+idx*.02, .71+idx*.02))*(1-seg(sp,.97,1));
+            setO(row, fk);
+            setS(row, "transform", "translateX("+q((1-fk)*40,10)+"px)");
+          });
+          setS(feats, "display", seg(sp,.65,.71)>0 ? "" : "none");
+        }
+
+        setS(progBar, "transform", "scaleX("+q(sp,1000)+")");
+
+        prevSp = sp;
+        if(settled){ running = false; }
+        else requestAnimationFrame(frame);
+       }catch(e){
+        /* Never let one bad frame kill the loop for good: with
+           running stuck true, wake() would no-op forever and every
+           middle act would stay hidden. Reset so the next scroll
+           wakes a fresh frame. */
+        running = false;
+       }
+      }
+
+      /* Resize: debounce, and ignore the small height-only changes from
+         mobile browser chrome showing/hiding mid-scroll — reallocating
+         the canvas and re-measuring then is a classic source of scroll
+         stutter, and the picture does not change. A real size change
+         (rotation, window resize) re-measures everything. */
+      var lastW = window.innerWidth, lastH = window.innerHeight, rzT = null;
+      window.addEventListener("resize", function(){
+        clearTimeout(rzT);
+        rzT = setTimeout(function(){
+          var W = window.innerWidth, H = window.innerHeight;
+          if(W === lastW && Math.abs(H-lastH) < 140){ wake(); return; }
+          lastW = W; lastH = H;
+          measureGeo(); sizeCanvas(); layoutHero(); measureChain();
+          prevSp = -1; /* repaint every act once at the new size */
+          updateAmbient(); wake();
+        }, 120);
+      });
+
+      measureGeo(); sizeCanvas(); layoutHero(); measureChain();
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
+        layoutHero(); measureChain(); prevSp = -1; wake();
+      });
+      wake();
+    })();
+    </script>
+
+  <div aria-hidden="true" style="position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;background:#111;color:#fff;font:600 12px/1 monospace;letter-spacing:.08em;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.65);box-shadow:0 2px 12px rgba(0,0,0,.35)" id="sampleStamp">SAMPLE 0824</div>
+  <script>
+    /* SAMPLE 0824 variant B: compact enquiry form -> WhatsApp */
+    (function(){
+      var form=document.getElementById('inqForm'); if(!form) return;
+      var note=document.getElementById('inqNote');
+      var fallback=document.getElementById('inqFallback');
+      var copyBtn=document.getElementById('inqCopy');
+      var lastMsg='';
+      var btn=document.getElementById('inqBtn');
+      var fields=['inqName','inqContact','inqMsg'].map(function(id){return document.getElementById(id);});
+      function validate(){
+        var ok=fields.every(function(f){return f.value.trim().length>0;});
+        var wasDisabled=btn.disabled;
+        btn.disabled=!ok;
+        if(ok&&wasDisabled){ btn.classList.remove('lit'); void btn.offsetWidth; btn.classList.add('lit'); }
+        if(!ok){ btn.classList.remove('lit'); }
+        btn.setAttribute('aria-disabled', String(!ok));
+        return ok;
+      }
+      fields.forEach(function(f){
+        f.addEventListener('input',validate);
+        f.addEventListener('change',validate);
+      });
+      validate();
+      form.addEventListener('submit',function(ev){
+        ev.preventDefault();
+        var name=document.getElementById('inqName').value.trim();
+        var contact=document.getElementById('inqContact').value.trim();
+        var msg=document.getElementById('inqMsg').value.trim();
+        if(!validate()){ note.textContent='Please fill in all fields first.'; var first=fields.filter(function(f){return !f.value.trim();})[0]; if(first) first.focus(); return; }
+        note.textContent='';
+        lastMsg='Hello MaxAI One, I would like to make an enquiry.\n\nName: '+name+(contact?'\nContact: '+contact:'')+'\n\n'+msg;
+        var url='https://wa.me/6589786104?text='+encodeURIComponent(lastMsg);
+        var win=window.open(url,'_blank','noopener');
+        if(!win){ fallback.hidden=false; }
+      });
+      copyBtn.addEventListener('click',function(){
+        if(!lastMsg) return;
+        function done(){ copyBtn.textContent='Copied - paste it into WhatsApp'; }
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(lastMsg).then(done,function(){ fallbackCopy(); });
+        } else fallbackCopy();
+        function fallbackCopy(){
+          var ta=document.createElement('textarea'); ta.value=lastMsg; document.body.appendChild(ta);
+          ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done();
+        }
+      });
+    })();
+</script>
+</body>
+</html>
