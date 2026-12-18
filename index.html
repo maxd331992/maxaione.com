@@ -262,6 +262,36 @@
         .hot:hover .lab em, .hot.on .lab em{ max-height:20px; max-width:260px; opacity:1; }
       }
 
+      /* SAMPLE 1501: natural-tech vein values */
+      .chain path{ fill:none; stroke-linecap:round; stroke-linejoin:round; }
+      .chain .glow{ stroke:rgba(198,243,92,.34); stroke-width:6; }
+      .chain .core{ stroke:#a8dc4a; stroke-width:2.2; filter:drop-shadow(0 0 5px rgba(198,243,92,.75)); }
+      .chain .vein-branch{ stroke:rgba(240,247,239,.55); stroke-width:1.4; }
+      .h1{ left:15%; top:63%; } .h2{ left:57%; top:40%; } .h3{ left:64%; top:68%; }
+      .hot .dot{ width:34px; height:34px; min-height:34px; border:3px solid rgba(255,255,255,.95);
+        box-shadow:0 0 0 10px rgba(198,243,92,.22), 0 0 24px rgba(198,243,92,.65); animation:veinPing 2.8s ease-out infinite; }
+      .hot .dot::before{ width:9px; height:9px; border-radius:50%; background:#17301f; }
+      .hot .dot::after{ display:none; }
+      @keyframes veinPing{ 0%{ box-shadow:0 0 0 6px rgba(198,243,92,.28),0 0 22px rgba(198,243,92,.6);} 70%{ box-shadow:0 0 0 18px rgba(198,243,92,0),0 0 22px rgba(198,243,92,.6);} 100%{ box-shadow:0 0 0 6px rgba(198,243,92,0),0 0 22px rgba(198,243,92,.6);} }
+      .hot .wire{ display:none; }
+      .hot .lab{ position:absolute; left:22px; bottom:26px; background:rgba(250,252,248,.78);
+        backdrop-filter:blur(14px) saturate(1.25); -webkit-backdrop-filter:blur(14px) saturate(1.25);
+        border:1px solid rgba(255,255,255,.72); border-radius:16px; padding:13px 18px 12px; min-height:0;
+        box-shadow:0 14px 34px rgba(18,42,24,.16), inset 0 1px 0 rgba(255,255,255,.85);
+        font-family:inherit; font-size:15px; font-weight:650; letter-spacing:.16em; color:#17301f; }
+      .hot .lab em{ max-height:22px; max-width:none; opacity:1; margin-top:4px; color:#5c7161;
+        font-size:13px; font-weight:450; letter-spacing:.01em; text-transform:none; }
+      .h3 .lab{ bottom:auto; top:30px; left:8px; }
+      body.night .hot .lab{ background:rgba(240,248,242,.84); }
+      @media (max-width:820px){
+        .h1{ left:8%; top:68%; } .h2{ left:44%; top:48%; } .h3{ left:70%; top:60%; }
+        .h2 .lab{ left:-64px; } .h3 .lab{ left:-92px; }
+        .hot .dot{ width:28px; height:28px; min-height:28px; }
+        .hot .lab{ left:14px; bottom:22px; padding:9px 12px 8px; border-radius:13px; font-size:11.5px; letter-spacing:.13em; }
+        .hot .lab em{ font-size:11px; margin-top:2px; }
+        .h3 .lab{ top:24px; left:2px; }
+      }
+
       /* Station */
       .cred{ position:absolute; left:34px; top:13vh; max-width:380px; color:var(--ink);
         font-size:clamp(22px,2vw,30px); line-height:1.08; letter-spacing:-.025em; font-weight:500;
@@ -297,6 +327,29 @@
       .feats .row .arr{ transition:transform .3s; }
       .feats .row:hover, .feats .row.on{ color:#4f8a12; padding-left:6px; }
       .feats .row:hover .arr, .feats .row.on .arr{ transform:translateX(4px); }
+      /* SAMPLE 1501: focus list hierarchy + compact footer */
+      .feats .row.focus-head,.feats .row.focus-foot{ grid-template-columns:1fr; cursor:default; }
+      .feats .row.focus-head:hover,.feats .row.focus-foot:hover{ color:var(--ink); padding-left:0; }
+      body.night .feats .row.focus-head:hover,body.night .feats .row.focus-foot:hover{ color:#e8f1f9; }
+      .feats .focus-head span{ opacity:.62; }
+      .feats .focus-foot{ gap:3px; }
+      .feats .focus-foot .motto{ text-transform:none; letter-spacing:.02em; font-size:1.18em; white-space:nowrap; }
+      @media (max-width:560px){ .feats .focus-foot .motto{ font-size:10px; } }
+      .feats .focus-foot .dirs{ opacity:.62; font-size:.88em; }
+      .card .tri-label{ font-family:var(--mono); font-size:8px; letter-spacing:.22em; fill:rgba(255,255,255,.82); }
+      .card .tri-num{ font-family:var(--mono); font-size:7.5px; letter-spacing:.08em; fill:rgba(16,41,26,.78); font-weight:600; }
+      .card .eco-one{ font-family:var(--sans,inherit); font-size:21px; font-weight:700; letter-spacing:.14em; fill:#fff; }
+      .card .eco-sub{ font-family:var(--mono); font-size:7.5px; letter-spacing:.42em; fill:rgba(255,255,255,.72); }
+      footer{ letter-spacing:.06em; }
+      footer .f-brand{ font-family:inherit; }
+      footer .f-left{ display:flex; flex-direction:column; gap:5px; }
+      footer .f-name{ font-family:var(--sans,inherit); font-size:16px; font-weight:600; letter-spacing:-.01em; text-transform:none; color:var(--ink); line-height:1.1; }
+      footer .f-name .thin{ font-weight:400; color:#5c6f62; margin-left:.12em; }
+      body.night footer .f-name{ color:#eef4fb; }
+      body.night footer .f-name .thin{ color:#9db4c8; }
+      footer .f-line{ text-transform:none; letter-spacing:.04em; }
+      footer .f-privacy{ text-transform:none; letter-spacing:.04em; }
+
 
       .prog{ position:absolute; left:50%; bottom:22px; transform:translateX(-50%); width:120px; height:2px; z-index:9;
         background:rgba(16,41,26,.18); border-radius:2px; overflow:hidden; }
@@ -437,7 +490,7 @@
       body.night .field select + label{ color:#a9dd3a; }
       body.night .field .sel-chev{ border-color:#a9bfd2; }
       body.night .inq-note{ color:#8fa6ba; }
-      /* SAMPLE 0824: inquiry variants A/B, brand card box removed */
+      /* SAMPLE 1501: inquiry variants A/B, brand card box removed */
       .variant-tag{ position:absolute; top:18px; left:18px; z-index:2; display:inline-flex; align-items:center; gap:8px;
         font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
         background:var(--lime); color:var(--ink); border-radius:999px; padding:7px 12px; font-weight:600; }
@@ -861,7 +914,21 @@
   .hot .wire{ width:10px; }
 }
 </style>
-  </head>
+  
+<style>
+/* SAMPLE 1501 final overrides: vein labels + HUD toggle */
+body.night .hot.on .lab{ background:rgba(240,248,242,.88); }
+.hot .lab{height:auto!important;min-height:0!important;color:#17301f!important;background:rgba(250,252,248,.82)!important}
+.hot .lab em{max-height:24px!important;opacity:1!important;color:#5c7161!important}
+.h3 .lab{bottom:auto!important}
+@media (max-width:820px){
+  .layer .h1{ left:8%; top:68%; } .layer .h2{ left:44%; top:48%; } .layer .h3{ left:70%; top:60%; }
+  .hot .lab{ font-size:11.5px; padding:9px 12px 8px; letter-spacing:.13em; min-height:0; }
+  .hot .lab em{ font-size:11px; }
+  .h2 .lab{ left:-64px; } .h3 .lab{ left:-92px; top:24px; bottom:auto; }
+}
+</style>
+</head>
   <body>
 
     <nav>
@@ -917,13 +984,6 @@
           <div class="night-wash" aria-hidden="true"></div>
 
           <div class="layer" id="L1">
-            <div class="hud" id="hud">
-              <span class="cross"></span><span class="frame"></span>
-              <span class="chip">MaxAI One</span>
-              <pre>DESIGN · SOFTWARE
-WEBSITES · CONTENT
-AI EXPLORATION</pre>
-            </div>
             <p class="caption" id="caption">A Singapore-based digital<br />technology company.</p>
             <div class="hint" id="hint"><span>Scroll to explore</span><span class="circ"><i></i></span></div>
           </div>
@@ -941,11 +1001,10 @@ AI EXPLORATION</pre>
 
           <div class="layer" id="L3">
             <p class="acct" id="acct">MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI.</p>
-            <svg class="chain" id="chain" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><polyline class="glow" id="chainGlow" points="" vector-effect="non-scaling-stroke" /><polyline class="core" id="chainLine" points="" vector-effect="non-scaling-stroke" /></svg>
-            <div class="hot h1"><button class="dot" type="button" disabled hidden aria-label="Software details"></button><span class="wire"></span><span class="lab">Software<em>Websites &amp; platforms</em></span></div>
-            <div class="hot h2"><button class="dot" type="button" disabled hidden aria-label="Design details"></button><span class="wire"></span><span class="lab">Design<em>Images &amp; content</em></span></div>
-            <div class="hot h3"><button class="dot" type="button" disabled hidden aria-label="AI exploration details"></button><span class="wire"></span><span class="lab">AI<em>Exploration &amp; learning</em></span></div>
-            <div class="hot flip h5"><button class="dot" type="button" disabled hidden aria-label="Singapore details"></button><span class="wire"></span><span class="lab">Singapore<em>Based in Singapore</em></span></div>
+            <svg class="chain" id="chain" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="vein-branch" id="chainBranch" d="" vector-effect="non-scaling-stroke" /><path class="glow" id="chainGlow" d="" vector-effect="non-scaling-stroke" /><path class="core" id="chainLine" d="" vector-effect="non-scaling-stroke" /></svg>
+            <div class="hot h1"><button class="dot" type="button" disabled hidden aria-label="Clarity value"></button><span class="wire"></span><span class="lab">CLARITY<em>Keep things simple.</em></span></div>
+            <div class="hot h2"><button class="dot" type="button" disabled hidden aria-label="Purpose value"></button><span class="wire"></span><span class="lab">PURPOSE<em>Make it meaningful.</em></span></div>
+            <div class="hot h3"><button class="dot" type="button" disabled hidden aria-label="Curiosity value"></button><span class="wire"></span><span class="lab">CURIOSITY<em>Stay curious.</em></span></div>
           </div>
 
           <div class="layer" id="L4">
@@ -954,22 +1013,57 @@ AI EXPLORATION</pre>
               Digital Design &amp; Technology
             </div>
             <div class="card" id="card">
-              <h3>Explore. Design.<br />Build. Evolve.</h3>
-              <p class="note">Our philosophy</p>
-              <p class="big"><span id="cardNum">0</span><small>DIRECTIONS</small></p>
-              <svg width="220" height="70" viewBox="0 0 220 70" aria-hidden="true">
-                <polyline id="spark" points="2,60 30,55 60,57 90,44 120,46 150,30 180,24 210,10" fill="none" stroke="#c6f35c" stroke-width="1.6" />
-                <circle cx="90" cy="44" r="2.4" fill="#fff" /><circle cx="150" cy="30" r="2.4" fill="#fff" />
-                <circle cx="210" cy="10" r="3.4" fill="#c6f35c" />
+              <svg width="220" height="190" viewBox="0 0 220 190" role="img" aria-label="One ecosystem connecting software, design and AI">
+                <defs>
+                  <linearGradient id="triGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#c6f35c" stop-opacity=".75" />
+                    <stop offset=".55" stop-color="#d9ff8a" />
+                    <stop offset="1" stop-color="#c6f35c" />
+                  </linearGradient>
+                  <radialGradient id="nodeHalo">
+                    <stop offset="0" stop-color="#d9ff8a" stop-opacity=".8" />
+                    <stop offset=".45" stop-color="#c6f35c" stop-opacity=".25" />
+                    <stop offset="1" stop-color="#c6f35c" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="nodeCore">
+                    <stop offset="0" stop-color="#f4ffd8" />
+                    <stop offset=".7" stop-color="#c6f35c" />
+                    <stop offset="1" stop-color="#9fd63e" />
+                  </radialGradient>
+                  <filter id="triGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="3" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                </defs>
+                <circle cx="110" cy="94" r="47" fill="none" stroke="rgba(255,255,255,.38)" stroke-width=".8" />
+                <circle cx="110" cy="94" r="58" fill="none" stroke="rgba(255,255,255,.14)" stroke-width=".7" />
+                <path id="sparkGlow" d="M124.0,37.7 A58,58 0 0 1 165.8,110.0 M151.7,134.3 A58,58 0 0 1 68.3,134.3 M54.2,110.0 A58,58 0 0 1 96.0,37.7" fill="none" stroke="#c6f35c" stroke-width="4" stroke-linecap="round" opacity=".2" filter="url(#triGlow)" />
+                <path id="spark" d="M124.0,37.7 A58,58 0 0 1 165.8,110.0 M151.7,134.3 A58,58 0 0 1 68.3,134.3 M54.2,110.0 A58,58 0 0 1 96.0,37.7" fill="none" stroke="url(#triGrad)" stroke-width="2.1" stroke-linecap="round" />
+                <circle cx="110" cy="36" r="15" fill="url(#nodeHalo)"><animate attributeName="r" values="13;17;13" dur="3.6s" repeatCount="indefinite" /><animate attributeName="opacity" values=".65;1;.65" dur="3.6s" repeatCount="indefinite" /></circle>
+                <circle cx="160.2" cy="123" r="15" fill="url(#nodeHalo)"><animate attributeName="r" values="13;17;13" dur="3.9s" repeatCount="indefinite" /><animate attributeName="opacity" values=".65;1;.65" dur="3.9s" repeatCount="indefinite" /></circle>
+                <circle cx="59.8" cy="123" r="15" fill="url(#nodeHalo)"><animate attributeName="r" values="13;17;13" dur="4.2s" repeatCount="indefinite" /><animate attributeName="opacity" values=".65;1;.65" dur="4.2s" repeatCount="indefinite" /></circle>
+                <circle cx="110" cy="36" r="8" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".7" />
+                <circle cx="110" cy="36" r="5.6" fill="url(#nodeCore)" />
+                <circle cx="108.3" cy="34.3" r="1.5" fill="rgba(255,255,255,.9)" />
+                <circle cx="160.2" cy="123" r="8" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".7" />
+                <circle cx="160.2" cy="123" r="5.6" fill="url(#nodeCore)" />
+                <circle cx="158.5" cy="121.3" r="1.5" fill="rgba(255,255,255,.9)" />
+                <circle cx="59.8" cy="123" r="8" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".7" />
+                <circle cx="59.8" cy="123" r="5.6" fill="url(#nodeCore)" />
+                <circle cx="58.099999999999994" cy="121.3" r="1.5" fill="rgba(255,255,255,.9)" />
+                <text class="eco-one" x="110" y="97" text-anchor="middle">ONE</text>
+                <text class="eco-sub" x="112" y="113" text-anchor="middle">ECOSYSTEM</text>
+                <text class="tri-label" x="111" y="16" text-anchor="middle">SOFTWARE</text>
+                <text class="tri-label" x="38" y="146" text-anchor="middle">DESIGN</text>
+                <text class="tri-label" x="184" y="146" text-anchor="middle">AI</text>
               </svg>
-              <p class="foot"><span>SOFTWARE</span><span>DESIGN</span><span>AI</span></p>
             </div>
             <div class="feats" id="feats" style="display:none">
-              <button class="row" type="button"><span class="idx">01</span><span>Software, Websites &amp; Platforms</span><span class="arr">→</span></button>
-              <button class="row" type="button"><span class="idx">02</span><span>Design, Images &amp; Content</span><span class="arr">→</span></button>
-              <button class="row" type="button"><span class="idx">03</span><span>AI Exploration &amp; Learning</span><span class="arr">→</span></button>
-              <button class="row" type="button"><span class="idx">04</span><span>Explore. Design. Build. Evolve.</span><span class="arr">→</span></button>
-              <button class="row" type="button"><span class="idx">05</span><span>Singapore — Kuala Lumpur</span><span class="arr">→</span></button>
+              <div class="row focus-head"><span>Our Focus</span></div>
+              <button class="row" type="button"><span class="idx">01</span><span>Software &amp; Platforms</span><span class="arr">→</span></button>
+              <button class="row" type="button"><span class="idx">02</span><span>Design &amp; Digital Content</span><span class="arr">→</span></button>
+              <button class="row" type="button"><span class="idx">03</span><span>AI Exploration</span><span class="arr">→</span></button>
+              <div class="row focus-foot"><span class="motto">Explore. Design. Build. Evolve.</span><span class="dirs">Three Directions</span></div>
             </div>
           </div>
 
@@ -981,9 +1075,9 @@ AI EXPLORATION</pre>
         <div class="sol-head">
           <div>
             <span class="chip">About MaxAI One</span>
-            <h2>Where creativity meets technology.</h2>
+            <h2>Three directions.</h2>
           </div>
-          <p>Our focus is digital design, software and creative experiences. As technology evolves, we are also exploring how AI can be applied in useful, everyday ways.</p>
+          <p>Three directions, one way of working: explore thoughtfully, design with care, build step by step.</p>
         </div>
 
         <div class="cards">
@@ -1045,7 +1139,7 @@ AI EXPLORATION</pre>
             <span class="chip">How we explore</span>
             <h2>Curiosity first, in four steps</h2>
           </div>
-          <p>Explore. Design. Build. Evolve. A simple way of thinking about ideas, design and technology.</p>
+          <p>A simple way of thinking about ideas, design and technology.</p>
         </div>
 
         <ol class="steps">
@@ -1073,7 +1167,7 @@ AI EXPLORATION</pre>
             <span class="chip">About</span>
             <h2>Questions about MaxAI One</h2>
           </div>
-          <p>MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI.</p>
+          <p>A few things about who we are and what we are exploring.</p>
         </div>
 
         <div class="faq">
@@ -1099,7 +1193,7 @@ AI EXPLORATION</pre>
           <div class="cta-copy">
             <h2>Curiosity. Creativity. Technology.</h2>
             <p>Design. Build. Create.</p>
-            <p>MaxAI One is a Singapore-based digital technology company with a focus on design, software, web experiences and exploring practical uses of AI.</p>
+            <p>Based in Singapore. Exploring design, software and practical AI.</p>
           </div>
           <form class="cta-form" id="inqForm" novalidate>
             <h3>Send an enquiry</h3>
@@ -1126,11 +1220,13 @@ AI EXPLORATION</pre>
         </div>
 
         <footer>
-          <span>© 2026 MaxAI One</span>
-          <span style="text-transform:none;letter-spacing:.08em">MaxAI One · UEN 53537291D</span>
-          <span>Singapore · Malaysia</span>
-          <span>maxaione.com</span>
-          <span style="text-transform:none;letter-spacing:.08em"><a href="privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy &amp; Terms</a></span>
+          <div class="f-left">
+            <span class="f-name">MaxAI<span class="thin">One</span></span>
+            <span class="f-line">Digital Design &amp; Technology</span>
+            <span class="f-line">© 2026 MaxAI One · UEN 53537291D</span>
+            <span class="f-line">Singapore · Malaysia</span>
+          </div>
+          <span class="f-privacy"><a href="privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy &amp; Terms</a></span>
         </footer>
       </section>
     </main>
@@ -1192,8 +1288,8 @@ AI EXPLORATION</pre>
       var chainGlow = document.getElementById("chainGlow");
       var cred = document.getElementById("cred");
       var card = document.getElementById("card");
-      var cardNum = document.getElementById("cardNum");
       var spark = document.getElementById("spark");
+      var sparkGlow = document.getElementById("sparkGlow");
       var feats = document.getElementById("feats");
       var featRows = Array.prototype.slice.call(document.querySelectorAll("#feats .row"));
       var progBar = document.getElementById("progBar");
@@ -1307,6 +1403,7 @@ AI EXPLORATION</pre>
       try{ sparkLen = spark.getTotalLength(); }catch(e){}
       spark.style.strokeDasharray = sparkLen;
       spark.style.strokeDashoffset = sparkLen;
+      if(sparkGlow){ sparkGlow.style.strokeDasharray = sparkLen; sparkGlow.style.strokeDashoffset = sparkLen; }
 
       /* ---------- Cached geometry ----------
          Scroll progress used to read getBoundingClientRect + offsetHeight
@@ -1753,10 +1850,7 @@ AI EXPLORATION</pre>
           setBlur(heroCopy, h*14);
           setO(heroCopy, 1-h);
           setS(L0, "visibility", h>=1 ? "hidden" : "visible");
-          setS(hud, "transform",
-            "translate3d("+q(sx*26,10)+"px, "+q(sy*18 - h*40,10)+"px, 0)");
-          var hudO = 1-seg(sp,.02,.08);
-          setO(hud, hudO);
+          var hudO = 0; /* HUD removed (variant B) */
           var capO = 1-seg(sp,.01,.05);
           setO(caption, capO); setO(hint, capO);
           setS(L1, "visibility", (hudO<=0 && capO<=0) ? "hidden" : "visible");
@@ -1883,18 +1977,40 @@ AI EXPLORATION</pre>
             /* 1820: only connect dots that have actually appeared —
                points for not-yet-shown labels drew a large stray
                triangle across the scene (Max phone screenshot) */
-            var pts = hots.map(function(ht, idx){
+            var raw = hots.map(function(ht, idx){
               var g = hotGeo[idx], hs = hsList[idx];
               if(hs <= .05) return null;
-              var cx0 = g.left + (g.flip ? g.w-11 : 11), cy0 = g.top + g.h/2;
+              var cx0 = g.left + (g.flip ? g.w-17 : 17), cy0 = g.top + g.h/2;
               var cx = g.left + g.w/2 + tx + (cx0 - (g.left + g.w/2))*hs;
               var cy = g.top + g.h/2 + ty + (cy0 - (g.top + g.h/2))*hs;
-              return q(cx/stageW*1000,10)+","+q(cy/stageH*1000,10);
-            }).filter(Boolean).join(" ");
-            if(chain._pts !== pts){
-              chain._pts = pts;
-              chainLine.setAttribute("points", pts);
-              chainGlow.setAttribute("points", pts);
+              return [cx/stageW*1000, cy/stageH*1000];
+            }).filter(Boolean);
+            /* 1501 plant-vein curve: extended tails + smooth cubic
+               through the value nodes, never a straight chart line */
+            var d = "", db = "";
+            if(raw.length){
+              var P = raw.slice();
+              var head = [P[0][0]-115, P[0][1]+88], tail = [P[P.length-1][0]+125, P[P.length-1][1]-64];
+              var bent=[head];
+              for(var bi=0;bi<P.length;bi++){ bent.push(P[bi]); if(bi<P.length-1){ var vmx=(P[bi][0]+P[bi+1][0])/2, vmy=(P[bi][1]+P[bi+1][1])/2; bent.push([vmx+(bi%2?26:-18), vmy+(bi%2?-52:58)]); } }
+              bent.push(tail); var all=bent;
+              d = "M"+q(all[0][0],10)+","+q(all[0][1],10);
+              for(var vi=0; vi<all.length-1; vi++){
+                var p0=all[Math.max(0,vi-1)], p1=all[vi], p2=all[vi+1], p3=all[Math.min(all.length-1,vi+2)];
+                d += " C"+q(p1[0]+(p2[0]-p0[0])/5.2,10)+","+q(p1[1]+(p2[1]-p0[1])/5.2,10)
+                   + " "+q(p2[0]-(p3[0]-p1[0])/5.2,10)+","+q(p2[1]-(p3[1]-p1[1])/5.2,10)
+                   + " "+q(p2[0],10)+","+q(p2[1],10);
+              }
+              if(P.length>1){
+                var b0=[P[0][0]-120,P[0][1]+34], b1=P[P.length-1];
+                db = "M"+q(b0[0],10)+","+q(b0[1],10)+" C"+q(b0[0]+230,10)+","+q(b0[1]-16,10)+" "+q(b1[0]-230,10)+","+q(b1[1]+54,10)+" "+q(b1[0],10)+","+q(b1[1],10);
+              }
+            }
+            if(chain._pts !== d){
+              chain._pts = d;
+              chainLine.setAttribute("d", d);
+              chainGlow.setAttribute("d", d);
+              var br=document.getElementById("chainBranch"); if(br) br.setAttribute("d", db);
             }
           }
         }
@@ -1918,10 +2034,8 @@ AI EXPLORATION</pre>
           setO(card, cIn);
           setS(card, "transform",
             "translate3d("+q(sx*-14,10)+"px, "+q((1-cIn)*60 + sy*-10,10)+"px, 0) rotateY("+q(sx*8,100)+"deg) rotateX("+q(-sy*8,100)+"deg)");
-          var num = String(Math.round(3*seg(sp,.70,.86)));
-          if(cardNum.textContent !== num) cardNum.textContent = num;
           var dash = q(sparkLen*(1-seg(sp,.71,.88)),10);
-          if(spark._dash !== dash){ spark._dash = dash; spark.style.strokeDashoffset = dash; }
+          if(spark._dash !== dash){ spark._dash = dash; spark.style.strokeDashoffset = dash; if(sparkGlow) sparkGlow.style.strokeDashoffset = dash; }
           featRows.forEach(function(row, idx){
             var fk = ease(seg(sp, .65+idx*.02, .71+idx*.02))*(1-seg(sp,.97,1));
             setO(row, fk);
@@ -1969,8 +2083,9 @@ AI EXPLORATION</pre>
       wake();
     })();
     </script>
+
   <script>
-    /* SAMPLE 0824 variant B: compact enquiry form -> WhatsApp */
+    /* SAMPLE 1501 variant B: compact enquiry form -> WhatsApp */
     (function(){
       var form=document.getElementById('inqForm'); if(!form) return;
       var note=document.getElementById('inqNote');
